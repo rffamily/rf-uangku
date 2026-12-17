@@ -1885,6 +1885,15 @@ async function main() {
     assert.equal(parseBankNotification(raw('Top up GoPay Rp 100.000 berhasil', 'com.gojek.app')), null)
     assert.equal(parseBankNotification(raw('Saldo Anda saat ini Rp 2.000.000')), null)
     assert.equal(parseBankNotification(raw('Pembayaran QRIS di KOPI KENANGAN Rp 28.000', 'ovo.id'))?.type, 'expense')
+    // Arah uang: tidak boleh terbalik
+    assert.equal(parseBankNotification(raw('Kamu menerima pembayaran Rp 50.000 dari BUDI', 'id.dana'))?.type, 'income')
+    assert.equal(parseBankNotification(raw('Pembayaran diterima Rp 75.000 dari pelanggan', 'com.gojek.app'))?.type, 'income')
+    assert.equal(parseBankNotification(raw('Dana masuk Rp 200.000 dikirim oleh SITI', 'id.co.bri.brimo'))?.type, 'income')
+    assert.equal(parseBankNotification(raw('Saldo GoPay bertambah Rp 50.000', 'com.gojek.app'))?.type, 'income')
+    assert.equal(parseBankNotification(raw('Transfer masuk dari ANI Rp 300.000'))?.type, 'income')
+    assert.equal(parseBankNotification(raw('Transfer berhasil Rp 100.000. Terima kasih telah menggunakan BCA mobile', 'com.bca'))?.type, 'expense')
+    assert.equal(parseBankNotification(raw('Pembayaran Rp 90.000 berhasil. Terima kasih', 'id.dana'))?.type, 'expense')
+    assert.equal(parseBankNotification(raw('Transfer ke SITI Rp 50.000 berhasil dikirim'))?.type, 'expense')
     const first = parseBankNotification(raw('Pembayaran Rp 28.000 berhasil'))!
     const twin = { ...first, id: 'lain', time: first.time + 30_000 }
     const later = { ...first, id: 'nanti', time: first.time + 10 * 60_000 }

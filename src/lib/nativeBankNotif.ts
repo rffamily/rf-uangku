@@ -15,6 +15,7 @@ interface RfNotifPlugin {
   openAccessSettings(): Promise<unknown>
   openAppInfo(): Promise<unknown>
   drain(): Promise<{ items?: unknown }>
+  setPending(data: { count: number }): Promise<unknown>
 }
 
 function plugin(): RfNotifPlugin | null {
@@ -44,13 +45,24 @@ export async function getPendingNotifs(): Promise<PendingNotifTx[]> {
   return getSetting<PendingNotifTx[]>(BANK_NOTIF_PENDING_KEY, [])
 }
 
+/** Memberi tahu native berapa transaksi menunggu ditinjau; 0 menghapus pengingat di bilah notifikasi. */
+async function reportPendingCount(count: number): Promise<void> {
+  try {
+    await plugin()?.setPending({ count })
+  } catch {
+    // Pengingat bersifat tambahan.
+  }
+}
+
 export async function removePendingNotif(id: string): Promise<void> {
-  const list = await getPendingNotifs()
-  await setSetting(BANK_NOTIF_PENDING_KEY, list.filter((item) => item.id !== id))
+  const list = (await getPendingNotifs()).filter((item) => item.id !== id)
+  await setSetting(BANK_NOTIF_PENDING_KEY, list)
+  await reportPendingCount(list.length)
 }
 
 export async function clearPendingNotifs(): Promise<void> {
   await setSetting(BANK_NOTIF_PENDING_KEY, [])
+  await reportPendingCount(0)
 }
 
 /** Mengambil notifikasi baru dari antrean native, mengurai, lalu menambahkannya ke daftar tinjauan. Mengembalikan jumlah baru. */
@@ -63,9 +75,13 @@ export async function syncBankNotifications(): Promise<number> {
   const parsed = items
     .map((item) => parseBankNotification(item))
     .filter((item): item is PendingNotifTx => item !== null)
-  if (parsed.length === 0) return 0
   const existing = await getPendingNotifs()
+  if (parsed.length === 0) {
+    await reportPendingCount(existing.length)
+    return 0
+  }
   const merged = mergePending(existing, parsed)
   await setSetting(BANK_NOTIF_PENDING_KEY, merged)
+  await reportPendingCount(merged.length)
   return Math.max(0, merged.length - existing.length)
 }
