@@ -81,10 +81,27 @@ function pickAmount(text: string): number | null {
   return null
 }
 
-const INCOME_WORDS = /(terima|diterima|menerima|dana masuk|uang masuk|transfer masuk|masuk ke|kredit|gaji|refund|pengembalian dana)/i
-const EXPENSE_WORDS = /(bayar|pembayaran|pembelian|belanja|transfer (ke|berhasil|keluar)|dikirim|kirim uang|debit|penarikan|tarik tunai|keluar|checkout|qris|transaksi (di|pada|berhasil))/i
+/** Penanda tegas uang MASUK. "Terima kasih" sengaja tidak dihitung (sering ada di notifikasi uang keluar). */
+const INCOME_STRONG = /(menerima|diterima|terima (?:dana|uang|transfer|pembayaran|kiriman)|dana masuk|uang masuk|transfer masuk|saldo (?:anda |kamu )?(?:bertambah|masuk)|(?:transfer|kiriman|kirim(?:an)? uang|kirim(?:an)? dana) dari|dikirim oleh|masuk ke|pengembalian dana|refund)/i
+/** Penanda tegas uang KELUAR: arah "ke" tujuan, debit, tarik tunai. */
+const EXPENSE_STRONG = /(transfer (?:dana |uang )?ke|kirim(?:an)? (?:uang |dana )?ke|dikirim ke|pembayaran (?:ke|di|untuk)|bayar (?:ke|di|untuk)|debit|penarikan|tarik tunai|keluar)/i
+/** Kata umum: hanya dipakai bila tidak ada penanda tegas. */
+const EXPENSE_WEAK = /(bayar|pembayaran|pembelian|belanja|transfer berhasil|checkout|qris|transaksi (?:di|pada|berhasil))/i
+const INCOME_WEAK = /(kredit|gaji)/i
 /** Isi ulang saldo hanya memindahkan uang antar rekening: dilewati supaya tidak menggandakan catatan. */
 const SKIP_WORDS = /(otp|kode verifikasi|kode rahasia|top ?up|isi saldo|promo|cashback|diskon|voucher|login|masuk akun|kata sandi|password)/i
+
+/** Menentukan arah uang; bila penanda masuk dan keluar sama-sama ada, penanda yang muncul lebih dulu menang. */
+export function detectDirection(text: string): TxType | null {
+  const income = INCOME_STRONG.exec(text)
+  const expense = EXPENSE_STRONG.exec(text)
+  if (income && expense) return income.index <= expense.index ? 'income' : 'expense'
+  if (income) return 'income'
+  if (expense) return 'expense'
+  if (EXPENSE_WEAK.test(text)) return 'expense'
+  if (INCOME_WEAK.test(text)) return 'income'
+  return null
+}
 
 /** Mengurai satu notifikasi menjadi calon transaksi; null bila bukan transaksi uang yang jelas. */
 export function parseBankNotification(raw: RawBankNotif): PendingNotifTx | null {
@@ -92,11 +109,8 @@ export function parseBankNotification(raw: RawBankNotif): PendingNotifTx | null 
   if (!text || SKIP_WORDS.test(text)) return null
   const amount = pickAmount(text)
   if (amount === null) return null
-  const income = INCOME_WORDS.test(text)
-  const expense = EXPENSE_WORDS.test(text)
-  if (!income && !expense) return null
-  // Bila kedua jenis kata muncul, "transfer ke" menandakan uang keluar; selain itu anggap uang masuk.
-  const type: TxType = income && !(expense && /transfer ke|dikirim|kirim uang|pembayaran ke|bayar/i.test(text)) ? 'income' : 'expense'
+  const type = detectDirection(text)
+  if (type === null) return null
   const date = new Date(raw.time)
   const occurredAt = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
   const source = sourceName(raw.pkg)

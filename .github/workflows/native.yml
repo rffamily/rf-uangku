@@ -99,6 +99,7 @@ jobs:
                   <data android:scheme="rfuangku" android:host="auth" />
                   <data android:scheme="rfuangku" android:host="new" />
                   <data android:scheme="rfuangku" android:host="update" />
+                  <data android:scheme="rfuangku" android:host="review" />
               </intent-filter>'''
           i = s.index('</intent-filter>') + len('</intent-filter>')
           s = s[:i] + link + s[i:]

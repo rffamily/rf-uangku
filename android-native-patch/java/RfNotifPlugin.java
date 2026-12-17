@@ -53,6 +53,15 @@ public class RfNotifPlugin extends Plugin {
         call.resolve();
     }
 
+    /** Jumlah transaksi bank yang menunggu ditinjau (dari aplikasi); 0 menghapus pengingat. */
+    @PluginMethod
+    public void setPending(PluginCall call) {
+        int count = Math.max(0, call.getInt("count", 0));
+        prefs().edit().putInt("unreviewed", count).apply();
+        if (count == 0) BankNotificationListener.showReminder(getContext(), 0);
+        call.resolve();
+    }
+
     /** Mengambil dan mengosongkan antrean notifikasi yang terbaca. */
     @PluginMethod
     public void drain(PluginCall call) {
