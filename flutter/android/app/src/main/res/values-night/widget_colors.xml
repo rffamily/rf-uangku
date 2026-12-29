@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="rfw_bg_start">#E60F766E</color>
+    <color name="rfw_bg_end">#E61E1B4B</color>
+    <color name="rfw_stroke">#40FFFFFF</color>
+    <color name="rfw_text">#FFFFFF</color>
+    <color name="rfw_text_dim">#CBD5E1</color>
+    <color name="rfw_hot">#FDA4AF</color>
+    <color name="rfw_good">#86EFAC</color>
+    <color name="rfw_text_faint">#80FFFFFF</color>
+    <color name="rfw_chip">#33FFFFFF</color>
+    <color name="rfw_chip_stroke">#55FFFFFF</color>
+    <color name="rfw_progress_fill">#34D399</color>
+</resources>

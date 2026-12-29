@@ -60,3 +60,32 @@ secret kunci di atas, tambahkan dua secret agar sinkronisasi Supabase aktif:
 Di Supabase → **Authentication → URL Configuration → Redirect URLs**, tambahkan `rfuangku://auth`
 agar login Google bisa kembali ke aplikasi. Data aplikasi native terpisah dari versi web/TWA;
 samakan lewat sinkronisasi atau backup JSON.
+
+## Aplikasi native Flutter — `Build APK Flutter`
+
+APK Flutter murni dengan ID `app.rf_uangku` (berdampingan dengan `com.rf_uangku.app`), versi
+`1.4.0+1` di `flutter/pubspec.yaml`, terpisah dari versi web. Sumber ada di folder `flutter/`,
+dibangun oleh `.github/workflows/flutter.yml` dengan secret yang sama seperti bagian Capacitor:
+empat secret kunci tanda tangan + `SUPABASE_URL` + `SUPABASE_ANON_KEY`.
+
+Isi APK ini mencakup dashboard, transaksi, rencana (budget, berulang, target, hutang, KPR),
+laporan PDF/CSV, impor CSV, foto struk, AI Groq, PIN/biometrik, backup JSON terenkripsi,
+sinkronisasi Supabase Google, notifikasi bank, notifikasi pengingat, dan lima widget layar utama
+(saldo, ringkas, rekening, tren, jatuh tempo). Widget memakai `SharedPreferences` `rf_widget`
+dengan kunci `hidden` yang sama dengan aplikasi native sebelumnya.
+
+Cara rilis: **Actions → Build APK Flutter → Run workflow** (branch `main`). Workflow menjalankan
+`flutter analyze`, `flutter test`, membangun APK universal dan arm64, memverifikasi tanda tangan
+terhadap keystore rilis, lalu menerbitkan `rf-uangku-flutter.apk`,
+`rf-uangku-flutter-arm64.apk`, dan `SHA256SUMS.txt` di Releases dengan tag
+`flutter-v<versi>-<nomor run>`. Bila secret kunci belum diisi, hasil hanya menjadi artifact uji
+coba dan tidak dirilis.
+
+Data lokal lama tidak direset atau dimigrasi secara destruktif. Untuk memindahkan data dari web
+atau APK lama, pakai sinkronisasi Supabase atau backup JSON. Sinkronisasi tetap kompatibel mundur:
+klien lama yang tidak mengenal field baru tidak menghapus data baru di server.
+
+### Status rilis
+
+Belum ada rilis Flutter yang diterbitkan. Setelah CI hijau, catat di sini: tag release, tautan
+CI, checksum SHA-256 APK universal dan arm64, serta sidik jari signing yang terverifikasi.

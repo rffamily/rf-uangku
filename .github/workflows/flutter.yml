@@ -1,0 +1,147 @@
+name: Build APK Flutter
+
+# APK native Flutter dengan ID app.rf_uangku, terpisah dari APK TWA dan APK Capacitor.
+# Jalankan manual: Actions > Build APK Flutter > Run workflow. Panduan: docs/ANDROID.md
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'flutter/**'
+      - '.github/workflows/flutter.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  flutter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    defaults:
+      run:
+        working-directory: flutter
+    env:
+      PUBLISH: ${{ github.ref_name == github.event.repository.default_branch }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.50.1'
+          cache: true
+
+      - name: Pasang dependensi
+        run: flutter pub get
+
+      - name: Analisis kode
+        run: flutter analyze --no-pub --no-fatal-infos
+
+      - name: Uji unit dan widget
+        run: flutter test --no-pub
+
+      - name: Tolak kunci rahasia Supabase
+        env:
+          KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          if printf '%s' "$KEY" | grep -q '^sb_secret_'; then
+            echo "::error::SUPABASE_ANON_KEY berisi kunci SECRET (sb_secret_...). Pakai kunci anon/publishable."; exit 1
+          fi
+          payload=$(printf '%s' "$KEY" | cut -d. -f2 | tr '_-' '/+')
+          pad=$(( (4 - ${#payload} % 4) % 4 ))
+          payload="$payload$(printf '=%.0s' $(seq 1 $pad))"
+          if [ "$pad" -lt 4 ] && printf '%s' "$payload" | base64 -d 2>/dev/null | grep -q '"role":"service_role"'; then
+            echo "::error::SUPABASE_ANON_KEY berisi kunci service_role. Pakai kunci anon/publishable."; exit 1
+          fi
+
+      - name: Siapkan kunci tanda tangan
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ] && [ -n "$KEYSTORE_PASSWORD" ] && [ -n "$KEY_ALIAS" ]; then
+            printf '%s' "$KEYSTORE_B64" | tr -d ' \n\r' | base64 -d > android/app/signing.keystore
+            [ -n "$KEY_PASSWORD" ] || KEY_PASSWORD="$KEYSTORE_PASSWORD"
+          else
+            echo "::warning::Secret kunci belum diisi. APK memakai kunci sementara (hanya uji coba, tidak dirilis)."
+            KEYSTORE_PASSWORD="sementara-$RANDOM$RANDOM"
+            KEY_PASSWORD="$KEYSTORE_PASSWORD"
+            KEY_ALIAS="android"
+            keytool -genkeypair -keystore android/app/signing.keystore -alias "$KEY_ALIAS" -keyalg RSA -keysize 2048 \
+              -validity 10000 -storepass "$KEYSTORE_PASSWORD" -keypass "$KEY_PASSWORD" \
+              -dname "CN=RF Uangku sementara" > /dev/null
+            echo "TEMP_KEY=1" >> "$GITHUB_ENV"
+          fi
+          echo "::add-mask::$KEYSTORE_PASSWORD"
+          echo "::add-mask::$KEY_PASSWORD"
+          {
+            echo "storeFile=signing.keystore"
+            echo "storePassword=$KEYSTORE_PASSWORD"
+            echo "keyAlias=$KEY_ALIAS"
+            echo "keyPassword=$KEY_PASSWORD"
+          } > android/key.properties
+          keytool -list -v -keystore android/app/signing.keystore -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" \
+            | grep 'SHA256:' | sed 's/.*SHA256: *//; s/://g; s/ //g' > "$GITHUB_WORKSPACE/fingerprint.txt"
+          echo "Sidik jari SHA-256 kunci tersedia (tidak ditampilkan)."
+
+      - name: Bangun APK universal dan per ABI
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          DEFINES="--dart-define=SUPABASE_URL=$SUPABASE_URL --dart-define=SUPABASE_ANON_KEY=$SUPABASE_ANON_KEY"
+          flutter build apk --release $DEFINES
+          flutter build apk --release --split-per-abi $DEFINES
+
+      - name: Verifikasi tanda tangan dan checksum
+        run: |
+          BUILD_TOOLS="$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -n 1)"
+          APK_UNIVERSAL=build/app/outputs/flutter-apk/app-release.apk
+          APK_ARM64=build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
+          for apk in "$APK_UNIVERSAL" "$APK_ARM64"; do
+            "$BUILD_TOOLS/apksigner" verify --print-certs "$apk" | head -n 3
+          done
+          if [ -z "$TEMP_KEY" ]; then
+            FP=$(tr '[:lower:]' '[:upper:]' < "$GITHUB_WORKSPACE/fingerprint.txt")
+            SIGNED=$("$BUILD_TOOLS/apksigner" verify --print-certs "$APK_UNIVERSAL" | grep -i 'SHA-256 certificate digest' | sed 's/.*: *//; s/://g; s/ //g' | tr '[:lower:]' '[:upper:]')
+            if [ "$FP" != "$SIGNED" ]; then
+              echo "::error::Sidik jari APK tidak cocok dengan keystore rilis."; exit 1
+            fi
+            echo "Sidik jari APK cocok dengan keystore rilis."
+          fi
+          sha256sum "$APK_UNIVERSAL" "$APK_ARM64" > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Unggah hasil
+        uses: actions/upload-artifact@v4
+        with:
+          name: rf-uangku-flutter-apk
+          path: |
+            flutter/build/app/outputs/flutter-apk/app-release.apk
+            flutter/build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
+            flutter/SHA256SUMS.txt
+          retention-days: 30
+
+      - name: Terbitkan ke Releases
+        if: env.PUBLISH == 'true' && env.TEMP_KEY != '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          VERSION=$(grep -m1 '^version:' pubspec.yaml | awk '{print $2}' | cut -d+ -f1)
+          cp build/app/outputs/flutter-apk/app-release.apk rf-uangku-flutter.apk
+          cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk rf-uangku-flutter-arm64.apk
+          FIXED="Aplikasi Android native Flutter, ID app.rf_uangku. Berisi APK universal dan arm64; verifikasi dengan SHA256SUMS.txt. Data disamakan lewat sinkronisasi Supabase atau backup JSON."
+          CHANGES="$(printf '%s' "$COMMIT_MESSAGE" | grep -v -i -E '^(co-authored-by|claude-session|🤖|https?://)' || true)"
+          if [ -n "$CHANGES" ]; then NOTES="$CHANGES"$'\n\n---\n'"$FIXED"; else NOTES="$FIXED"; fi
+          gh release create "flutter-v${VERSION}-${GITHUB_RUN_NUMBER}" \
+            rf-uangku-flutter.apk rf-uangku-flutter-arm64.apk SHA256SUMS.txt \
+            --title "RF Uangku Flutter v${VERSION} (#${GITHUB_RUN_NUMBER})" \
+            --latest \
+            --notes "$NOTES"
