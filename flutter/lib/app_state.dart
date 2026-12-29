@@ -342,6 +342,22 @@ class AppState extends ChangeNotifier {
   Future<bool> isBiometricEnabled() async =>
       (await store.getSetting(_biometricKey, false)) == true;
 
+  Future<String?> biometricAvailability() async {
+    try {
+      final auth = LocalAuthentication();
+      final supported = await auth.isDeviceSupported();
+      if (!supported) return 'Perangkat tidak mendukung biometrik.';
+      final canCheck = await auth.canCheckBiometrics;
+      final enrolled = await auth.getAvailableBiometrics();
+      if (!canCheck || enrolled.isEmpty) {
+        return 'Belum ada sidik jari atau biometrik yang terdaftar di perangkat.';
+      }
+      return null;
+    } catch (_) {
+      return 'Biometrik tidak tersedia di perangkat ini.';
+    }
+  }
+
   Future<void> setPin(String pin) async {
     final salt = uuidV4();
     await store.setSetting(_pinKey, '$salt:${hashPin(pin, salt)}');
@@ -366,7 +382,10 @@ class AppState extends ChangeNotifier {
 
   Future<bool> authenticateBiometric() async {
     try {
-      return await LocalAuthentication().authenticate(
+      final auth = LocalAuthentication();
+      final supported = await auth.isDeviceSupported();
+      if (!supported) return false;
+      return await auth.authenticate(
         localizedReason: 'Buka RF Uangku',
         options: const AuthenticationOptions(
             biometricOnly: true, stickyAuth: true),

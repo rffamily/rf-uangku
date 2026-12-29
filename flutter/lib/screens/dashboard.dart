@@ -33,7 +33,12 @@ class DashboardScreen extends StatelessWidget {
     final accountNames = {for (final a in state.accounts) a.id: a.name};
     final categoryNames = {for (final c in state.categories) c.id: categoryLabel(c, state.categories)};
 
-    return ListView(
+    return RefreshIndicator(
+      onRefresh: () async {
+        await state.runDueRecurring();
+        await state.checkNotifications();
+      },
+      child: ListView(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
       children: [
         Card(
@@ -45,53 +50,69 @@ class DashboardScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text('Saldo keseluruhan',
-                    style: TextStyle(fontSize: 13, color: scheme.onPrimaryContainer)),
+                    style: TextStyle(fontSize: 13, color: scheme.onPrimaryContainer.withValues(alpha: 0.88))),
                 const SizedBox(height: 6),
                 Text(formatRupiah(balance),
                     style: TextStyle(
-                        fontSize: 28,
+                        fontSize: 30,
                         fontWeight: FontWeight.w800,
                         color: scheme.onPrimaryContainer,
+                        height: 1.2,
                         fontFeatures: const [FontFeature.tabularFigures()])),
-                const SizedBox(height: 14),
-                Row(
-                  children: [
-                    Expanded(
-                      child: _MiniTotal(
-                        label: 'Masuk bulan ini',
-                        value: formatCompactRupiah(totals.income),
-                        color: scheme.onPrimaryContainer,
-                        onPrimary: scheme.onPrimaryContainer,
+                const SizedBox(height: 4),
+                Text(month.label,
+                    style: TextStyle(fontSize: 12, color: scheme.onPrimaryContainer.withValues(alpha: 0.8))),
+                const SizedBox(height: 16),
+                Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: scheme.onPrimaryContainer.withValues(alpha: 0.08),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: _MiniTotal(
+                          label: 'Masuk bulan ini',
+                          value: formatCompactRupiah(totals.income),
+                          color: scheme.onPrimaryContainer,
+                          onPrimary: scheme.onPrimaryContainer.withValues(alpha: 0.88),
+                        ),
                       ),
-                    ),
-                    Expanded(
-                      child: _MiniTotal(
-                        label: 'Keluar bulan ini',
-                        value: formatCompactRupiah(totals.expense),
-                        color: scheme.onPrimaryContainer,
-                        onPrimary: scheme.onPrimaryContainer,
+                      Container(width: 1, height: 32, color: scheme.onPrimaryContainer.withValues(alpha: 0.2)),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: _MiniTotal(
+                          label: 'Keluar bulan ini',
+                          value: formatCompactRupiah(totals.expense),
+                          color: scheme.onPrimaryContainer,
+                          onPrimary: scheme.onPrimaryContainer.withValues(alpha: 0.88),
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ],
             ),
           ),
         ),
         const SizedBox(height: 12),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
+        Row(
           children: [
-            FilledButton.icon(
-              onPressed: onAddTransaction,
-              icon: const Icon(Icons.add),
-              label: const Text('Catat transaksi'),
+            Expanded(
+              child: FilledButton.icon(
+                onPressed: onAddTransaction,
+                icon: const Icon(Icons.add),
+                label: const Text('Catat transaksi'),
+              ),
             ),
-            OutlinedButton.icon(
-              onPressed: () => state.runDueRecurring(),
-              icon: const Icon(Icons.event_repeat_outlined),
-              label: const Text('Jalankan berulang'),
+            const SizedBox(width: 10),
+            Expanded(
+              child: OutlinedButton.icon(
+                onPressed: () => state.runDueRecurring(),
+                icon: const Icon(Icons.event_repeat_outlined),
+                label: const Text('Jalankan berulang'),
+              ),
             ),
           ],
         ),
@@ -101,8 +122,8 @@ class DashboardScreen extends StatelessWidget {
             child: ListTile(
               leading: Icon(Icons.notifications_active_outlined, color: scheme.primary),
               title: Text('${state.pendingBankNotif.length} notifikasi bank menunggu tinjauan'),
-              subtitle: const Text('Buka Pengaturan untuk mencocokkan rekening dan kategori'),
-              onTap: () => showMessage(context, 'Tinjau notifikasi di menu Pengaturan.'),
+              subtitle: const Text('Buka Pengaturan, lalu bagian Notifikasi bank untuk meninjau.'),
+              trailing: const Icon(Icons.chevron_right),
             ),
           ),
         ],
@@ -116,7 +137,19 @@ class DashboardScreen extends StatelessWidget {
               BarChartData(
                 alignment: BarChartAlignment.spaceAround,
                 maxY: _maxY(trend),
-                barTouchData: BarTouchData(enabled: false),
+                barTouchData: BarTouchData(
+                  enabled: true,
+                  touchTooltipData: BarTouchTooltipData(
+                    getTooltipColor: (_) => scheme.surface,
+                    getTooltipItem: (group, groupIndex, rod, rodIndex) {
+                      final label = rodIndex == 0 ? 'Masuk' : 'Keluar';
+                      return BarTooltipItem(
+                        '$label\n${formatCompactRupiah(rod.toY)}',
+                        TextStyle(color: scheme.onSurface, fontSize: 12, fontWeight: FontWeight.w600),
+                      );
+                    },
+                  ),
+                ),
                 titlesData: FlTitlesData(
                   leftTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
                   topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
@@ -172,7 +205,7 @@ class DashboardScreen extends StatelessWidget {
           subtitle: month.label,
           child: Column(
             children: [
-              _Row('Saldo bersih', formatRupiah(totals.net)),
+              _Row('Saldo bersih', formatRupiah(totals.net), emphasize: true),
               _Row('Total budget', formatRupiah(budgetSum.limit)),
               _Row('Terpakai dari budget',
                   '${formatRupiah(budgetSum.spent)} (${budgetSum.percentage.round()}%)'),
@@ -295,6 +328,7 @@ class DashboardScreen extends StatelessWidget {
                 ),
         ),
       ],
+      ),
     );
   }
 
@@ -330,25 +364,29 @@ class _MiniTotal extends StatelessWidget {
 }
 
 class _Row extends StatelessWidget {
-  const _Row(this.label, this.value);
+  const _Row(this.label, this.value, {this.emphasize = false});
   final String label;
   final String value;
+  final bool emphasize;
 
   @override
-  Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.symmetric(vertical: 5),
-        child: Row(
-          children: [
-            Expanded(
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: Row(
+        children: [
+          Expanded(
               child: Text(label,
-                  style: TextStyle(
-                      color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 14)),
-            ),
-            Text(value,
-                style: const TextStyle(
-                    fontWeight: FontWeight.w700,
-                    fontFeatures: [FontFeature.tabularFigures()])),
-          ],
-        ),
-      );
+                  style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 14))),
+          Text(value,
+              style: TextStyle(
+                  fontSize: emphasize ? 15 : 14,
+                  fontWeight: FontWeight.w700,
+                  color: scheme.onSurface,
+                  fontFeatures: const [FontFeature.tabularFigures()])),
+        ],
+      ),
+    );
+  }
 }

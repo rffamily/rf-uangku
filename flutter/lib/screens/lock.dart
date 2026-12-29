@@ -25,14 +25,20 @@ class _LockScreenState extends State<LockScreen> {
 
   Future<void> _tryBiometric() async {
     if (!await widget.state.isBiometricEnabled()) return;
-    _biometric = true;
     if (!mounted) return;
+    setState(() => _biometric = true);
+    final unavailable = await widget.state.biometricAvailability();
+    if (!mounted) return;
+    if (unavailable != null) {
+      setState(() => _error = unavailable);
+      return;
+    }
     final ok = await widget.state.authenticateBiometric();
     if (!mounted) return;
     if (ok) {
       await widget.state.unlock();
     } else {
-      setState(() => _error = 'Sidik jari tidak dikenali. Masukkan PIN.');
+      setState(() => _error = 'Sidik jari tidak dikenali atau dibatalkan. Masukkan PIN.');
     }
   }
 

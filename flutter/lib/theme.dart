@@ -89,8 +89,9 @@ ThemeData buildTheme({required bool dark}) {
       color: scheme.surface,
       elevation: 0,
       margin: EdgeInsets.zero,
+      surfaceTintColor: Colors.transparent,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(16),
         side: BorderSide(color: scheme.outlineVariant, width: 1),
       ),
     ),

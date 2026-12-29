@@ -57,13 +57,19 @@ class _SettingsScreenState extends State<SettingsScreen> {
         _aboutCard(),
       ],
     };
+    final keywords = <String, List<String>>{
+      'Akun & Keamanan': ['profil', 'nama', 'keamanan', 'pin', 'biometrik', 'sidik jari', 'kunci'],
+      'Tampilan & Notifikasi': ['tema', 'tampilan', 'notifikasi', 'pengingat', 'widget', 'bank'],
+      'AI & Sinkronisasi': ['ai', 'groq', 'sinkron', 'supabase', 'google', 'cloud'],
+      'Data & Aplikasi': ['backup', 'cadangan', 'pulihkan', 'rekening', 'kategori', 'sampah', 'tentang', 'versi', 'ekspor'],
+    };
     final filtered = <String, List<Widget>>{};
     for (final entry in groups.entries) {
-      if (entry.key.toLowerCase().contains(_query) ||
-          ['profil', 'keamanan', 'pin', 'biometrik', 'tema', 'notifikasi', 'widget',
-                  'bank', 'ai', 'groq', 'sinkron', 'backup', 'rekening', 'kategori',
-                  'sampah', 'tentang']
-              .any((k) => k.contains(_query))) {
+      final haystack = [
+        entry.key.toLowerCase(),
+        ...?keywords[entry.key]?.map((k) => k.toLowerCase()),
+      ].join(' ');
+      if (_query.isEmpty || haystack.contains(_query)) {
         filtered[entry.key] = entry.value;
       }
     }
@@ -167,9 +173,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   value: bio.data == true,
                   onChanged: (value) async {
                     if (value) {
+                      final unavailable = await widget.state.biometricAvailability();
+                      if (unavailable != null) {
+                        showMessage(context, unavailable, error: true);
+                        return;
+                      }
                       final ok = await widget.state.authenticateBiometric();
                       if (!ok) {
-                        showMessage(context, 'Biometrik tidak tersedia atau gagal.', error: true);
+                        showMessage(context,
+                            'Biometrik gagal atau dibatalkan. Pastikan sidik jari sudah terdaftar di perangkat.',
+                            error: true);
                         return;
                       }
                     }
