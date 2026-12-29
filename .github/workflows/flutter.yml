@@ -109,11 +109,13 @@ jobs:
           done
           if [ -z "$TEMP_KEY" ]; then
             FP=$(tr '[:lower:]' '[:upper:]' < "$GITHUB_WORKSPACE/fingerprint.txt")
-            SIGNED=$("$BUILD_TOOLS/apksigner" verify --print-certs "$APK_UNIVERSAL" | grep -i 'SHA-256 certificate digest' | sed 's/.*: *//; s/://g; s/ //g' | tr '[:lower:]' '[:upper:]')
-            if [ "$FP" != "$SIGNED" ]; then
-              echo "::error::Sidik jari APK tidak cocok dengan keystore rilis."; exit 1
-            fi
-            echo "Sidik jari APK cocok dengan keystore rilis."
+            for apk in "$APK_UNIVERSAL" "$APK_ARM64"; do
+              SIGNED=$("$BUILD_TOOLS/apksigner" verify --print-certs "$apk" | grep -i 'SHA-256 digest' | head -n 1 | sed 's/.*: *//; s/://g; s/ //g' | tr '[:lower:]' '[:upper:]')
+              if [ "$FP" != "$SIGNED" ]; then
+                echo "::error::Sidik jari $apk tidak cocok dengan keystore rilis."; exit 1
+              fi
+            done
+            echo "Sidik jari kedua APK cocok dengan keystore rilis."
           fi
           sha256sum "$APK_UNIVERSAL" "$APK_ARM64" > SHA256SUMS.txt
           cat SHA256SUMS.txt
