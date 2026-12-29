@@ -195,6 +195,7 @@ class _HomeShellState extends State<HomeShell> {
           _autoOpenAdd = true;
           _index = 1;
         }),
+        onOpenSettings: () => setState(() => _index = 4),
       ),
       TransactionsScreen(
         state: widget.state,

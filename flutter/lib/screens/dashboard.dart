@@ -8,9 +8,15 @@ import '../theme.dart';
 import '../ui_common.dart';
 
 class DashboardScreen extends StatelessWidget {
-  const DashboardScreen({required this.state, required this.onAddTransaction, super.key});
+  const DashboardScreen({
+    required this.state,
+    required this.onAddTransaction,
+    required this.onOpenSettings,
+    super.key,
+  });
   final AppState state;
   final VoidCallback onAddTransaction;
+  final VoidCallback onOpenSettings;
 
   @override
   Widget build(BuildContext context) {
@@ -124,6 +130,7 @@ class DashboardScreen extends StatelessWidget {
               title: Text('${state.pendingBankNotif.length} notifikasi bank menunggu tinjauan'),
               subtitle: const Text('Buka Pengaturan, lalu bagian Notifikasi bank untuk meninjau.'),
               trailing: const Icon(Icons.chevron_right),
+              onTap: onOpenSettings,
             ),
           ),
         ],
