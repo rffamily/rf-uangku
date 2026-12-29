@@ -87,5 +87,14 @@ klien lama yang tidak mengenal field baru tidak menghapus data baru di server.
 
 ### Status rilis
 
-Belum ada rilis Flutter yang diterbitkan. Setelah CI hijau, catat di sini: tag release, tautan
-CI, checksum SHA-256 APK universal dan arm64, serta sidik jari signing yang terverifikasi.
+Rilis pertama: `flutter-v1.4.0-3`, versi `1.4.0+1`, ID `app.rf_uangku`.
+
+- Release: https://github.com/rffamily/rf-uangku/releases/tag/flutter-v1.4.0-3
+- CI `Build APK Flutter` (success): https://github.com/rffamily/rf-uangku/actions/runs/52547270239
+- `rf-uangku-flutter.apk` (universal): `3e4e9ac395bd9a246b84c01d0e62597df5be199d452ed1dea8e36b8897949463`
+- `rf-uangku-flutter-arm64.apk`: `710ce62f4ff52a3898a63f80f9d06295662f411915229ad9aa08bb3469da134b`
+- Sidik jari sertifikat signing kedua APK (terverifikasi cocok dengan keystore rilis dan
+  `public/.well-known/assetlinks.json`):
+  `0D:86:32:FB:77:D4:C2:F4:78:7D:EE:F4:C1:C0:57:9B:F6:6A:9E:09:C9:0C:8A:6C:65:13:BF:1D:C0:57:28:58`
+
+`SHA256SUMS.txt` tersedia di halaman release yang sama.
