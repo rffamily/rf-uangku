@@ -87,14 +87,18 @@ klien lama yang tidak mengenal field baru tidak menghapus data baru di server.
 
 ### Status rilis
 
-Rilis pertama: `flutter-v1.4.0-3`, versi `1.4.0+1`, ID `app.rf_uangku`.
+Rilis terbaru: `flutter-v1.4.1-4`, versi `1.4.1+2`, ID `app.rf_uangku`. Ikon launcher dan
+ikon kecil notifikasi memakai logo RF Uangku yang sama dengan web (`public/logo.svg`),
+termasuk adaptive icon dengan latar `#064E3B`.
 
-- Release: https://github.com/rffamily/rf-uangku/releases/tag/flutter-v1.4.0-3
-- CI `Build APK Flutter` (success): https://github.com/rffamily/rf-uangku/actions/runs/52547270239
-- `rf-uangku-flutter.apk` (universal): `3e4e9ac395bd9a246b84c01d0e62597df5be199d452ed1dea8e36b8897949463`
-- `rf-uangku-flutter-arm64.apk`: `710ce62f4ff52a3898a63f80f9d06295662f411915229ad9aa08bb3469da134b`
+- Release: https://github.com/rffamily/rf-uangku/releases/tag/flutter-v1.4.1-4
+- CI `Build APK Flutter` (success): https://github.com/rffamily/rf-uangku/actions/runs/52552096259
+- `rf-uangku-flutter.apk` (universal): `0450d25a70aa1297541aa9cd7c317726c5a26f679dd7f0355394b126c8eea366`
+- `rf-uangku-flutter-arm64.apk`: `130bc4e404d16179aee27eb7d805a38cb1785620e7ec56dab58165be7b0b728b`
 - Sidik jari sertifikat signing kedua APK (terverifikasi cocok dengan keystore rilis dan
   `public/.well-known/assetlinks.json`):
   `0D:86:32:FB:77:D4:C2:F4:78:7D:EE:F4:C1:C0:57:9B:F6:6A:9E:09:C9:0C:8A:6C:65:13:BF:1D:C0:57:28:58`
 
-`SHA256SUMS.txt` tersedia di halaman release yang sama.
+`SHA256SUMS.txt` tersedia di halaman release yang sama. Rilis sebelumnya:
+`flutter-v1.4.0-3` (https://github.com/rffamily/rf-uangku/releases/tag/flutter-v1.4.0-3),
+yang memakai ikon bawaan templat Flutter.
