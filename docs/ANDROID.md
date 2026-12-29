@@ -87,19 +87,19 @@ klien lama yang tidak mengenal field baru tidak menghapus data baru di server.
 
 ### Status rilis
 
-Rilis terbaru: `flutter-v1.4.2-5`, versi `1.4.2+3`, ID `app.rf_uangku`. Perbaikan ini
-mengganti `MainActivity` ke `FlutterFragmentActivity` untuk prompt biometrik `local_auth`,
-menambah pengecekan ketersediaan sidik jari/pesan kesalahan yang lebih jelas, dan
-merapikan hierarki UI beranda (kartu saldo, aksi cepat, ringkasan, tarik untuk memuat ulang,
-tooltip grafik).
+Rilis terbaru: `flutter-v1.4.3-6`, versi `1.4.3+4`, ID `app.rf_uangku`. Rilis ini mencakup
+perbaikan biometrik (`FlutterFragmentActivity`, pengecekan ketersediaan sidik jari, pesan
+kesalahan yang jelas), perapian UI beranda (kartu saldo, aksi cepat, ringkasan, tarik untuk
+memuat ulang, tooltip grafik), dan tautan kartu notifikasi bank ke tab Pengaturan.
 
-- Release: https://github.com/rffamily/rf-uangku/releases/tag/flutter-v1.4.2-5
-- CI `Build APK Flutter` (success): https://github.com/rffamily/rf-uangku/actions/runs/52630870015
-- `rf-uangku-flutter.apk` (universal): `c5a323545032c6db6fc2f37e05dad109826550b57313d3db44ebb20a48ccbab3`
-- `rf-uangku-flutter-arm64.apk`: `6f5d756abead675c24776beb486fde4c609e10c6184454a3df3ef6e037e68a58`
+- Release: https://github.com/rffamily/rf-uangku/releases/tag/flutter-v1.4.3-6
+- CI `Build APK Flutter` (success): https://github.com/rffamily/rf-uangku/actions/runs/52632917630
+- `rf-uangku-flutter.apk` (universal): `7ca0eaa1e5f167387846a5bae4643a538f5744e480d8d0de0858150ff070684e`
+- `rf-uangku-flutter-arm64.apk`: `c1cbe39681b0f631cd0012ab268b78ec6c17958f079f5e50100280d7085aa33f`
 - Sidik jari sertifikat signing kedua APK (terverifikasi cocok dengan keystore rilis dan
   `public/.well-known/assetlinks.json`):
   `0D:86:32:FB:77:D4:C2:F4:78:7D:EE:F4:C1:C0:57:9B:F6:6A:9E:09:C9:0C:8A:6C:65:13:BF:1D:C0:57:28:58`
 
 `SHA256SUMS.txt` tersedia di halaman release yang sama. Rilis sebelumnya:
-`flutter-v1.4.1-4` (https://github.com/rffamily/rf-uangku/releases/tag/flutter-v1.4.1-4).
+`flutter-v1.4.2-5` (https://github.com/rffamily/rf-uangku/releases/tag/flutter-v1.4.2-5)
+dan `flutter-v1.4.1-4` (https://github.com/rffamily/rf-uangku/releases/tag/flutter-v1.4.1-4).
