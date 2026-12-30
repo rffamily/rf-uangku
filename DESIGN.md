@@ -25,3 +25,11 @@ Design Read: aplikasi keuangan pribadi untuk keluarga sendiri, gaya permukaan da
 - **Transaksi.** Kartu bertint hijau (masuk) atau rose (keluar) dan nominal dalam chip berwarna. Alasan: arah uang terbaca dari jauh, bukan hanya dari tanda plus/minus.
 - **Kartu saldo.** Tiga chip kecil (hijau, rose, sky) untuk masuk, keluar, selisih. Alasan: tiga angka berbeda arti harus dapat dibedakan tanpa membaca label.
 - **Pengaturan.** Chip ikon tiap grup berwarna bergilir. Alasan: daftar panjang lebih mudah dipindai dengan penanda warna.
+
+## Kontrol mengikuti warna bagian
+
+- **Tombol utama, chip terpilih, tombol tambah mengambang, tab Rencana.** Memakai warna bagian lewat `--accent-*`. Terang: latar 700 dengan teks putih (kontras 5:1 atau lebih). Gelap: latar 400 dengan teks hampir hitam, karena putih di atas hijau muda tidak terbaca.
+- **Judul bilah atas** memakai warna bagian supaya lokasi terbaca dari judul.
+- **Teks kecil.** Ukuran terkecil 11px (tidak ada lagi 10px). Teks bermakna yang lebih kecil dari itu tidak dipakai.
+- **Area sentuh.** Tombol ikon 36px diperluas ke 44px dengan area sentuh tak terlihat (`hit-44`); tombol kecil lain dibesarkan.
+- **Grafik.** Gaya tooltip satu sumber (`chartTheme.ts`); warna grafik KPR memakai warna masuk/keluar yang sama dengan arus kas.

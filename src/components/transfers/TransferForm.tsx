@@ -166,7 +166,7 @@ export function TransferForm({ transfer, initial, onSaved, onCancel }: TransferF
             type="button"
             onClick={swapAccounts}
             aria-label="Tukar rekening asal dan tujuan"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 text-slate-500 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 text-slate-500 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
           >
             <ArrowDownUp className="h-4 w-4" />
           </button>

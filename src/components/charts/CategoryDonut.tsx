@@ -4,6 +4,7 @@ import type { CategoryBreakdown } from '../../types'
 import { useTheme } from '../../contexts/ThemeContext'
 import { formatPercent, formatRupiah } from '../../lib/format'
 import { EmptyState } from '../ui/EmptyState'
+import { chartTooltipStyle } from '../../lib/chartTheme'
 
 interface CategoryDonutProps {
   data: CategoryBreakdown[]
@@ -51,19 +52,12 @@ export function CategoryDonut({ data, totalExpense, periodLabel }: CategoryDonut
                 </Pie>
                 <Tooltip
                   formatter={(value) => formatRupiah(Number(value))}
-                  contentStyle={{
-                    borderRadius: 12,
-                    border: `1px solid ${isDark ? '#1e293b' : '#e2e8f0'}`,
-                    background: isDark ? '#0f172a' : '#ffffff',
-                    color: isDark ? '#f1f5f9' : '#0f172a',
-                    fontSize: 12,
-                    boxShadow: '0 10px 25px rgba(15,23,42,0.12)',
-                  }}
+                  contentStyle={chartTooltipStyle(isDark)}
                 />
               </PieChart>
             </ResponsiveContainer>
             <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-              <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+              <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
                 Total
               </p>
               <p className="mt-0.5 max-w-[130px] text-center text-sm font-extrabold leading-tight text-slate-900 dark:text-slate-100">

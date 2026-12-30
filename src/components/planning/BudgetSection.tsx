@@ -159,7 +159,7 @@ export function BudgetSection() {
 
         <div className="mt-4 grid grid-cols-3 gap-2">
           <div className="rounded-xl bg-slate-50 px-3 py-2.5 dark:bg-slate-800/60">
-            <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-500">
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-500">
               Terpakai
             </p>
             <p className="mt-0.5 text-sm font-bold text-slate-800 dark:text-slate-100">
@@ -167,7 +167,7 @@ export function BudgetSection() {
             </p>
           </div>
           <div className="rounded-xl bg-slate-50 px-3 py-2.5 dark:bg-slate-800/60">
-            <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-500">
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-500">
               Sisa
             </p>
             <p
@@ -181,7 +181,7 @@ export function BudgetSection() {
             </p>
           </div>
           <div className="rounded-xl bg-slate-50 px-3 py-2.5 dark:bg-slate-800/60">
-            <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-500">
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-500">
               Terpakai
             </p>
             <p className="mt-0.5 text-sm font-bold text-slate-800 dark:text-slate-100">

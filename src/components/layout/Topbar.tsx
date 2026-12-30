@@ -28,7 +28,7 @@ export function Topbar() {
             className="h-9 w-9 shrink-0 rounded-xl shadow-sm lg:hidden"
           />
           <div className="min-w-0">
-            <h1 className="truncate text-lg font-extrabold tracking-tight text-slate-900 dark:text-slate-100">
+            <h1 className="truncate text-lg font-extrabold tracking-tight text-[rgb(var(--accent-700))] dark:text-[rgb(var(--accent-300))]">
               {title}
             </h1>
             <p className="truncate text-[11px] font-medium text-slate-500 dark:text-slate-400">
@@ -41,7 +41,7 @@ export function Topbar() {
           <SyncIndicator />
           <Link
             to="/calculator"
-            className="flex h-9 w-9 items-center justify-center rounded-xl text-slate-500 transition hover:bg-slate-100 hover:text-slate-800 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100"
+            className="hit-44 flex h-9 w-9 items-center justify-center rounded-xl text-slate-500 transition hover:bg-slate-100 hover:text-slate-800 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100"
             aria-label="Kalkulator"
             title="Kalkulator"
           >
@@ -50,7 +50,7 @@ export function Topbar() {
           <button
             type="button"
             onClick={toggleTheme}
-            className="flex h-9 w-9 items-center justify-center rounded-xl text-slate-500 transition hover:bg-slate-100 hover:text-slate-800 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100"
+            className="hit-44 flex h-9 w-9 items-center justify-center rounded-xl text-slate-500 transition hover:bg-slate-100 hover:text-slate-800 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100"
             aria-label={resolvedTheme === 'dark' ? 'Gunakan tema terang' : 'Gunakan tema gelap'}
             title={resolvedTheme === 'dark' ? 'Tema terang' : 'Tema gelap'}
           >
@@ -60,7 +60,7 @@ export function Topbar() {
             <button
               type="button"
               onClick={lock}
-              className="flex h-9 w-9 items-center justify-center rounded-xl text-slate-500 transition hover:bg-slate-100 hover:text-slate-800 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100"
+              className="hit-44 flex h-9 w-9 items-center justify-center rounded-xl text-slate-500 transition hover:bg-slate-100 hover:text-slate-800 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100"
               aria-label="Kunci aplikasi"
               title="Kunci aplikasi"
             >
@@ -69,7 +69,7 @@ export function Topbar() {
           )}
           <Link
             to="/settings#profil"
-            className="ml-1 flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-emerald-600 text-xs font-extrabold text-white shadow-sm ring-2 ring-white transition hover:ring-emerald-200 dark:ring-slate-950 dark:hover:ring-emerald-900"
+            className="ml-1 flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-emerald-600 text-xs font-extrabold text-white shadow-sm ring-2 ring-white transition hover:ring-emerald-200 dark:ring-slate-950 dark:hover:ring-emerald-900"
             aria-label={`Buka profil ${profileName}`}
             title={profileName}
           >

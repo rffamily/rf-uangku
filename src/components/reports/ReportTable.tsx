@@ -53,7 +53,7 @@ export function ReportTable({ transactions }: ReportTableProps) {
                     {transaction.note || '-'}
                   </p>
                   {transaction.tags && transaction.tags.length > 0 && (
-                    <p className="max-w-[220px] truncate text-[10px] font-semibold text-emerald-600 dark:text-emerald-400">
+                    <p className="max-w-[220px] truncate text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
                       {tagsLabel(transaction.tags)}
                     </p>
                   )}
@@ -100,7 +100,7 @@ export function ReportTable({ transactions }: ReportTableProps) {
                   {formatSignedRupiah(transaction.amount, transaction.type)}
                 </p>
               </div>
-              <p className="mt-1 text-[10px] text-slate-500 dark:text-slate-500">
+              <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-500">
                 {formatDate(transaction.occurredAt, 'dd MMM yyyy')}
                 {transaction.tags && transaction.tags.length > 0 && (
                   <span className="ml-2 font-semibold text-emerald-600 dark:text-emerald-400">

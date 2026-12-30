@@ -16,7 +16,7 @@ export function BottomNav() {
               to={item.to}
               className={({ isActive }) =>
                 cn(
-                  'flex flex-col items-center gap-0.5 rounded-full px-1 py-2 text-[10px] font-semibold transition',
+                  'flex flex-col items-center gap-0.5 rounded-full px-1 py-2 text-[11px] font-semibold transition',
                   isActive
                     ? SECTION_ACTIVE[item.tone]
                     : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200',

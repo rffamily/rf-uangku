@@ -300,7 +300,7 @@ export function LockPage() {
             </div>
           )}
 
-          <p className="mt-4 text-center text-[10px] leading-relaxed text-slate-500 dark:text-slate-500">
+          <p className="mt-4 text-center text-[11px] leading-relaxed text-slate-500 dark:text-slate-500">
             Data disimpan lokal di perangkat ini. PIN dan sidik jari / wajah hanya mengunci tampilan,
             bukan enkripsi database.
           </p>

@@ -145,7 +145,7 @@ export function DebtSection() {
         </div>
         <div className="mt-3 grid grid-cols-2 gap-2">
           <div className="rounded-xl bg-rose-50 px-3 py-2.5 dark:bg-rose-950/30">
-            <p className="text-[10px] font-semibold uppercase tracking-wide text-rose-500">
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-rose-500">
               Hutang saya
             </p>
             <p className="mt-0.5 text-sm font-bold text-rose-700 dark:text-rose-300">
@@ -153,7 +153,7 @@ export function DebtSection() {
             </p>
           </div>
           <div className="rounded-xl bg-emerald-50 px-3 py-2.5 dark:bg-emerald-950/30">
-            <p className="text-[10px] font-semibold uppercase tracking-wide text-emerald-600">
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-emerald-600">
               Piutang
             </p>
             <p className="mt-0.5 text-sm font-bold text-emerald-700 dark:text-emerald-300">
