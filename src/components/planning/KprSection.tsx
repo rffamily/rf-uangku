@@ -174,7 +174,7 @@ export function KprSection() {
 
   return (
     <div className="space-y-4">
-      <section className="rounded-3xl glass p-4 sm:p-5">
+      <section className="rounded-3xl glass tone-violet p-4 sm:p-5">
         <div className="mb-3 flex items-center gap-2">
           <Calculator className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
           <h3 className="font-bold text-slate-900 dark:text-slate-100">Simulasi KPR</h3>

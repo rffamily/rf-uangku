@@ -16,7 +16,7 @@ export function CategoryDonut({ data, totalExpense, periodLabel }: CategoryDonut
   const isDark = resolvedTheme === 'dark'
 
   return (
-    <div className="rounded-3xl glass p-4 sm:p-5">
+    <div className="rounded-3xl glass tone-rose p-4 sm:p-5">
       <div>
         <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">
           Pengeluaran per Kategori

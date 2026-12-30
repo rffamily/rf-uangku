@@ -120,7 +120,7 @@ export function AttentionCard({ backupOld, lastBackupLabel }: AttentionCardProps
   if (rows.length === 0) return null
 
   return (
-    <section className="rounded-3xl glass">
+    <section className="rounded-3xl glass tone-amber">
       <p className="px-4 pt-3 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
         Perlu perhatian
       </p>

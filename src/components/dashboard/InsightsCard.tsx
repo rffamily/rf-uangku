@@ -67,7 +67,7 @@ export function InsightsCard({ transactions, categories, monthLabel }: InsightsC
   }
 
   return (
-    <section className="min-w-0 rounded-3xl glass p-4 sm:p-5">
+    <section className="min-w-0 rounded-3xl glass tone-violet p-4 sm:p-5">
       <button
         type="button"
         onClick={() => setOpen((value) => !value)}

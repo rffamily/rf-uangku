@@ -107,7 +107,7 @@ export function BudgetSection() {
 
   return (
     <div className="space-y-4">
-      <section className="rounded-3xl glass p-4 sm:p-5">
+      <section className="rounded-3xl glass tone-rose p-4 sm:p-5">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <div className="flex items-center gap-1">

@@ -127,7 +127,7 @@ export function DebtSection() {
 
   return (
     <div className="space-y-4">
-      <section className="rounded-3xl glass p-4 sm:p-5">
+      <section className="rounded-3xl glass tone-rose p-4 sm:p-5">
         <div className="flex items-start justify-between gap-3">
           <p className="text-xs font-semibold uppercase tracking-wide text-emerald-600 dark:text-emerald-400">
             Hutang &amp; piutang
