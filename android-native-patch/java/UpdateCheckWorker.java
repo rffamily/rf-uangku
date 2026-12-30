@@ -40,7 +40,7 @@ public class UpdateCheckWorker extends Worker {
     private static final String CHANNEL = "rf_update";
     private static final int NOTIFICATION_ID = 9200;
     private static final int BUILD_OFFSET = 200; // sama dengan BUILD_OFFSET di nativeUpdate.ts
-    private static final String RELEASES_URL = "https://api.github.com/repos/aliimron1909/rf-uangku/releases/latest";
+    private static final String RELEASES_URL = "https://api.github.com/repos/rffamily/rf-uangku/releases/latest";
     private static final Pattern TAG = Pattern.compile("^native-v([\\d.]+)-(\\d+)$");
 
     public UpdateCheckWorker(@NonNull Context context, @NonNull WorkerParameters params) {

@@ -20,7 +20,9 @@ import java.net.URL;
 /** Mengunduh APK pembaruan dari Releases GitHub di dalam aplikasi, lalu membuka pemasang Android. */
 @CapacitorPlugin(name = "RfUpdate")
 public class RfUpdatePlugin extends Plugin {
-    private static final String ALLOWED_PREFIX = "https://github.com/aliimron1909/rf-uangku/releases/download/";
+    private static final String ALLOWED_PREFIX = "https://github.com/rffamily/rf-uangku/releases/download/";
+    /** Nama repo lama, masih dikenali karena GitHub mengalihkannya ke nama baru. */
+    private static final String LEGACY_PREFIX = "https://github.com/aliimron1909/rf-uangku/releases/download/";
     private static volatile String state = "idle";
     private static volatile int percent = 0;
     private static volatile String error = "";
@@ -67,7 +69,7 @@ public class RfUpdatePlugin extends Plugin {
     @PluginMethod
     public void download(final PluginCall call) {
         final String url = call.getString("url", "");
-        if (url == null || !url.startsWith(ALLOWED_PREFIX)) {
+        if (url == null || !(url.startsWith(ALLOWED_PREFIX) || url.startsWith(LEGACY_PREFIX))) {
             call.reject("Alamat unduhan tidak dikenal.");
             return;
         }

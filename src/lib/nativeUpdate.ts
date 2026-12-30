@@ -1,6 +1,6 @@
 import { isNativeApp, nativePlugin } from './native'
 
-const RELEASES_URL = 'https://api.github.com/repos/aliimron1909/rf-uangku/releases/latest'
+const RELEASES_URL = 'https://api.github.com/repos/rffamily/rf-uangku/releases/latest'
 /** versionCode APK = BUILD_OFFSET + nomor run workflow (lihat .github/workflows/native.yml). */
 export const BUILD_OFFSET = 200
 const LAST_CHECK_KEY = 'rf-native-update-check'
