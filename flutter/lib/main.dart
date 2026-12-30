@@ -17,6 +17,7 @@ import 'screens/transactions.dart';
 import 'store.dart';
 import 'sync.dart';
 import 'theme.dart';
+import 'update.dart';
 
 const MethodChannel _nativeLink = MethodChannel('app.rf_uangku/link');
 
@@ -83,6 +84,32 @@ Future<void> main() async {
   } on PlatformException catch (_) {}
 
   runApp(RfUangkuApp(state: state));
+  unawaited(_checkUpdateAtStartup(state));
+}
+
+Future<void> _checkUpdateAtStartup(AppState state) async {
+  final last = await state.getSetting('lastUpdateCheck', 0);
+  final now = DateTime.now().millisecondsSinceEpoch;
+  if (last is int && now - last < const Duration(hours: 6).inMilliseconds) return;
+  await state.setSetting('lastUpdateCheck', now);
+  try {
+    final release = await const UpdateService().check(
+      currentVersion: state.appVersionNumber,
+    );
+    if (release == null) return;
+    state.setUpdateInfo(release);
+    final messenger = RfUangkuApp.messengerKey.currentState;
+    if (messenger != null) {
+      messenger.clearSnackBars();
+      messenger.showSnackBar(SnackBar(
+        content: Text('Pembaruan tersedia: ${release.label}. Buka Pengaturan untuk memasang.'),
+        action: SnackBarAction(
+          label: 'Buka',
+          onPressed: () => state.deepLinkCommand.value = 'settings',
+        ),
+      ));
+    }
+  } catch (_) {}
 }
 
 class RfUangkuApp extends StatefulWidget {
@@ -193,6 +220,8 @@ class _HomeShellState extends State<HomeShell> {
       });
     } else if (target == 'review') {
       widget.state.checkNotifications();
+      setState(() => _index = 4);
+    } else if (target == 'settings') {
       setState(() => _index = 4);
     }
     widget.state.deepLinkCommand.value = null;

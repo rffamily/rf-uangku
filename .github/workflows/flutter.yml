@@ -137,11 +137,13 @@ jobs:
           COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
         run: |
           VERSION=$(grep -m1 '^version:' pubspec.yaml | awk '{print $2}' | cut -d+ -f1)
+          BUILD=$(grep -m1 '^version:' pubspec.yaml | awk '{print $2}' | cut -d+ -f2)
           cp build/app/outputs/flutter-apk/app-release.apk rf-uangku-flutter.apk
           cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk rf-uangku-flutter-arm64.apk
           FIXED="Aplikasi Android native Flutter, ID app.rf_uangku. Berisi APK universal dan arm64; verifikasi dengan SHA256SUMS.txt. Data disamakan lewat sinkronisasi Supabase atau backup JSON."
           CHANGES="$(printf '%s' "$COMMIT_MESSAGE" | grep -v -i -E '^(co-authored-by|claude-session|🤖|https?://)' || true)"
           if [ -n "$CHANGES" ]; then NOTES="$CHANGES"$'\n\n---\n'"$FIXED"; else NOTES="$FIXED"; fi
+          NOTES="Versi ${VERSION}+${BUILD} (rilis flutter-v${VERSION}-${GITHUB_RUN_NUMBER})"$'\n\n'"$NOTES"
           gh release create "flutter-v${VERSION}-${GITHUB_RUN_NUMBER}" \
             rf-uangku-flutter.apk rf-uangku-flutter-arm64.apk SHA256SUMS.txt \
             --title "RF Uangku Flutter v${VERSION} (#${GITHUB_RUN_NUMBER})" \

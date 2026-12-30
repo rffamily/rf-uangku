@@ -1,5 +1,8 @@
+import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 
+import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
 import 'package:url_launcher/url_launcher.dart';
 
@@ -230,6 +233,28 @@ class SupabaseRemote implements SyncRemote {
   }
 }
 
+/// Mengubah galat jaringan mentah menjadi pesan yang bisa ditindaklanjuti pengguna.
+String friendlyNetworkError(Object error, {String? host}) {
+  final text = error.toString();
+  final dns = error is SocketException ||
+      text.contains('SocketException') ||
+      text.contains('Failed host lookup') ||
+      text.contains('No address associated with hostname');
+  if (dns) {
+    final target = host ?? (error is SocketException ? error.address?.host : null);
+    final where = target != null && target.isNotEmpty ? ' ($target)' : '';
+    return 'Tidak dapat terhubung ke server RF Uangku$where. Periksa koneksi internet, '
+        'matikan Private DNS sementara jika aktif, lalu coba lagi.';
+  }
+  if (error is TimeoutException || text.contains('TimeoutException')) {
+    return 'Koneksi ke server RF Uangku terlalu lama. Periksa jaringan lalu coba lagi.';
+  }
+  if (error is HandshakeException || text.contains('HandshakeException')) {
+    return 'Sambungan aman ke server RF Uangku gagal. Periksa tanggal perangkat dan jaringan.';
+  }
+  return 'Gangguan jaringan saat menghubungi server RF Uangku. Coba lagi.';
+}
+
 class SupabaseAuth {
   SupabaseAuth(this.config, this.store);
   final SupabaseConfig config;
@@ -239,9 +264,13 @@ class SupabaseAuth {
     final url = Uri.parse(
         '${config.url}/auth/v1/authorize?provider=google&redirect_to='
         '${Uri.encodeComponent(nativeAuthRedirect)}');
-    final opened = await launchUrl(url, mode: LaunchMode.externalApplication);
-    if (!opened) {
-      throw Exception('Tidak bisa membuka browser untuk login Google.');
+    try {
+      final opened = await launchUrl(url, mode: LaunchMode.externalApplication);
+      if (!opened) {
+        throw Exception('Tidak bisa membuka browser untuk login Google.');
+      }
+    } on PlatformException catch (_) {
+      throw Exception('Tidak bisa membuka browser untuk login Google. Periksa aplikasi browser default.');
     }
   }
 
@@ -298,10 +327,16 @@ class SupabaseAuth {
       }
       return 'Login Google tidak mengembalikan token. Coba lagi dan pastikan browser menyelesaikan proses masuk.';
     }
-    final response = await http.get(
-      Uri.parse('${config.url}/auth/v1/user'),
-      headers: {'apikey': config.anonKey, 'Authorization': 'Bearer $access'},
-    );
+    final userUrl = Uri.parse('${config.url}/auth/v1/user');
+    http.Response response;
+    try {
+      response = await http.get(
+        userUrl,
+        headers: {'apikey': config.anonKey, 'Authorization': 'Bearer $access'},
+      );
+    } catch (e) {
+      return friendlyNetworkError(e, host: userUrl.host);
+    }
     if (response.statusCode != 200) {
       String reason = '';
       try {

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import 'logic.dart';
 import 'models.dart';
@@ -157,6 +158,7 @@ Future<String?> askText(
   String initial = '',
   String confirmLabel = 'Simpan',
   bool obscure = false,
+  bool numeric = false,
 }) async {
   final controller = TextEditingController(text: initial);
   return showDialog<String>(
@@ -167,6 +169,8 @@ Future<String?> askText(
         controller: controller,
         obscureText: obscure,
         autofocus: true,
+        keyboardType: numeric ? TextInputType.number : TextInputType.text,
+        inputFormatters: numeric ? [FilteringTextInputFormatter.digitsOnly] : null,
         decoration: InputDecoration(labelText: label),
       ),
       actions: [

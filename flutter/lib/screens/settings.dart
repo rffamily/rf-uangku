@@ -14,6 +14,7 @@ import '../models.dart';
 import '../services.dart';
 import '../sync.dart';
 import '../ui_common.dart';
+import '../update.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({required this.state, super.key});
@@ -51,6 +52,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         _syncCard(),
       ],
       'Data & Aplikasi': [
+        _UpdateCard(state: widget.state),
         _backupCard(),
         _masterCard(),
         _trashCard(),
@@ -61,7 +63,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       'Akun & Keamanan': ['profil', 'nama', 'keamanan', 'pin', 'biometrik', 'sidik jari', 'kunci'],
       'Tampilan & Notifikasi': ['tema', 'tampilan', 'notifikasi', 'pengingat', 'widget', 'bank'],
       'AI & Sinkronisasi': ['ai', 'groq', 'sinkron', 'supabase', 'google', 'cloud'],
-      'Data & Aplikasi': ['backup', 'cadangan', 'pulihkan', 'rekening', 'kategori', 'sampah', 'tentang', 'versi', 'ekspor'],
+      'Data & Aplikasi': ['backup', 'cadangan', 'pulihkan', 'rekening', 'kategori', 'sampah', 'tentang', 'versi', 'ekspor', 'pembaruan', 'update', 'apk'],
     };
     final filtered = <String, List<Widget>>{};
     for (final entry in groups.entries) {
@@ -141,7 +143,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 onTap: () async {
                   final current = widget.state.hasPin
                       ? await askText(context,
-                          title: 'PIN saat ini', label: 'PIN', obscure: true)
+                          title: 'PIN saat ini',
+                          label: 'PIN',
+                          obscure: true,
+                          numeric: true)
                       : '';
                   if (widget.state.hasPin && current == null) return;
                   if (widget.state.hasPin && !await widget.state.verifyPin(current!)) {
@@ -149,14 +154,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     return;
                   }
                   final pin = await askText(context,
-                      title: 'PIN baru (minimal 4 angka)', label: 'PIN', obscure: true);
+                      title: 'PIN baru (minimal 4 angka, tanpa batas panjang)',
+                      label: 'PIN',
+                      obscure: true,
+                      numeric: true);
                   if (pin == null) return;
                   if (!RegExp(r'^\d{4,}$').hasMatch(pin)) {
                     showMessage(context, 'PIN harus minimal 4 angka.', error: true);
                     return;
                   }
                   final confirm = await askText(context,
-                      title: 'Ulangi PIN baru', label: 'PIN', obscure: true);
+                      title: 'Ulangi PIN baru',
+                      label: 'PIN',
+                      obscure: true,
+                      numeric: true);
                   if (confirm != pin) {
                     showMessage(context, 'PIN tidak sama.', error: true);
                     return;
@@ -936,14 +947,167 @@ class _SettingsScreenState extends State<SettingsScreen> {
         title: 'Tentang',
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          children: const [
-            Text('RF Uangku', style: TextStyle(fontWeight: FontWeight.w700)),
-            Text('Kelola uang, tenang hidupmu.'),
-            SizedBox(height: 6),
-            Text('Versi $appVersion · Paket app.rf_uangku · Android native Flutter'),
+          children: [
+            const Text('RF Uangku', style: TextStyle(fontWeight: FontWeight.w700)),
+            const Text('Kelola uang, tenang hidupmu.'),
+            const SizedBox(height: 6),
+            Text('Versi ${widget.state.versionLabel} · Paket app.rf_uangku · Android native Flutter'),
           ],
         ),
       );
+}
+
+class _UpdateCard extends StatefulWidget {
+  const _UpdateCard({required this.state, this.service = const UpdateService()});
+  final AppState state;
+  final UpdateService service;
+
+  @override
+  State<_UpdateCard> createState() => _UpdateCardState();
+}
+
+class _UpdateCardState extends State<_UpdateCard> {
+  bool _checking = false;
+  bool _downloading = false;
+  int _received = 0;
+  int _total = 0;
+  String? _downloadPath;
+  String? _error;
+
+  Future<void> _check() async {
+    setState(() {
+      _checking = true;
+      _error = null;
+    });
+    try {
+      final release = await widget.service.check(
+        currentVersion: widget.state.appVersionNumber,
+      );
+      widget.state.setUpdateInfo(release);
+      if (!mounted) return;
+      if (release == null) {
+        showMessage(context, 'Versi ${widget.state.versionLabel} sudah yang terbaru.');
+      }
+    } catch (e) {
+      if (mounted) {
+        setState(() => _error = e.toString().replaceAll('Exception: ', ''));
+      }
+    } finally {
+      if (mounted) setState(() => _checking = false);
+    }
+  }
+
+  Future<void> _download(AppRelease release) async {
+    setState(() {
+      _downloading = true;
+      _error = null;
+      _received = 0;
+      _total = 0;
+    });
+    try {
+      final path = await widget.service.downloadAndVerify(release,
+          onProgress: (received, total) {
+        if (!mounted) return;
+        if (received - _received >= 512 * 1024 || received == total) {
+          setState(() {
+            _received = received;
+            _total = total;
+          });
+        }
+      });
+      if (!mounted) return;
+      setState(() => _downloadPath = path);
+    } catch (e) {
+      if (mounted) {
+        setState(() => _error = e.toString().replaceAll('Exception: ', ''));
+      }
+    } finally {
+      if (mounted) setState(() => _downloading = false);
+    }
+  }
+
+  Future<void> _install() async {
+    final path = _downloadPath;
+    if (path == null) return;
+    setState(() => _error = null);
+    try {
+      await widget.service.install(path);
+    } catch (e) {
+      if (mounted) {
+        setState(() => _error = e.toString().replaceAll('Exception: ', ''));
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final info = widget.state.updateInfo;
+    final notes = info == null ? '' : info.notes.split('\n---').first.trim();
+    return SectionCard(
+      title: 'Pembaruan aplikasi',
+      subtitle: 'Versi terpasang ${widget.state.versionLabel}',
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (info == null)
+            Text('Periksa dan pasang APK terbaru langsung dari aplikasi, tanpa membuka browser.',
+                style: TextStyle(fontSize: 13, color: scheme.onSurfaceVariant))
+          else ...[
+            Text('${info.label} tersedia',
+                style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: scheme.onSurface)),
+            const SizedBox(height: 6),
+            if (notes.isNotEmpty)
+              ConstrainedBox(
+                constraints: const BoxConstraints(maxHeight: 180),
+                child: SingleChildScrollView(
+                  child: Text('Catatan rilis ${info.label}:\n$notes',
+                      style: TextStyle(fontSize: 13, color: scheme.onSurfaceVariant)),
+                ),
+              ),
+            const SizedBox(height: 12),
+          ],
+          if (_downloading) ...[
+            LinearProgressIndicator(
+                value: _total > 0 ? _received / _total : null, minHeight: 6),
+            const SizedBox(height: 6),
+            Text(_total > 0
+                ? 'Mengunduh ${(_received / 1048576).toStringAsFixed(1)} dari ${(_total / 1048576).toStringAsFixed(1)} MB'
+                : 'Mengunduh ${(_received / 1048576).toStringAsFixed(1)} MB',
+                style: TextStyle(fontSize: 12, color: scheme.onSurfaceVariant)),
+            const SizedBox(height: 10),
+          ],
+          if (_error != null) ...[
+            Text(_error!, style: TextStyle(fontSize: 13, color: scheme.error)),
+            const SizedBox(height: 10),
+          ],
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              OutlinedButton.icon(
+                onPressed: _checking || _downloading ? null : _check,
+                icon: const Icon(Icons.refresh, size: 18),
+                label: Text(_checking ? 'Memeriksa...' : 'Periksa pembaruan'),
+              ),
+              if (info != null && _downloadPath == null)
+                FilledButton.icon(
+                  onPressed: _downloading ? null : () => _download(info),
+                  icon: const Icon(Icons.download_outlined, size: 18),
+                  label: Text(_downloading ? 'Mengunduh...' : 'Unduh APK'),
+                ),
+              if (info != null && _downloadPath != null)
+                FilledButton.icon(
+                  onPressed: _install,
+                  icon: const Icon(Icons.download_done_outlined, size: 18),
+                  label: const Text('Pasang pembaruan'),
+                ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 class _MasterListScreen extends StatelessWidget {

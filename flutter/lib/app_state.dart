@@ -4,12 +4,14 @@ import 'package:crypto/crypto.dart';
 import 'package:flutter/foundation.dart' hide Category;
 import 'package:flutter/services.dart';
 import 'package:local_auth/local_auth.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
 import 'logic.dart';
 import 'models.dart';
 import 'services.dart';
 import 'store.dart';
 import 'sync.dart';
+import 'update.dart';
 
 const String _pinKey = 'pinHash';
 const String _biometricKey = 'biometric';
@@ -50,6 +52,9 @@ class AppState extends ChangeNotifier {
   String? _lastSyncAt;
   bool _locked = false;
   String? _bankError;
+  String _appVersion = appVersion;
+  String _appBuild = '';
+  AppRelease? _updateInfo;
 
   bool get syncing => _syncing;
   String? get syncError => _syncError;
@@ -58,6 +63,24 @@ class AppState extends ChangeNotifier {
   String? get bankError => _bankError;
   bool get hasPin => _pinHashCache != null;
   String? _pinHashCache;
+  String get versionLabel => _appBuild.isEmpty ? _appVersion : '$_appVersion+$_appBuild';
+  String get appVersionNumber => _appVersion;
+  AppRelease? get updateInfo => _updateInfo;
+
+  void setUpdateInfo(AppRelease? release) {
+    _updateInfo = release;
+    notifyListeners();
+  }
+
+  Future<void> loadPackageInfo() async {
+    try {
+      final info = await PackageInfo.fromPlatform()
+          .timeout(const Duration(seconds: 3));
+      _appVersion = info.version;
+      _appBuild = info.buildNumber;
+      notifyListeners();
+    } catch (_) {}
+  }
 
   List<Account> get accounts => store.accounts;
   List<Category> get categories => store.categories;
@@ -75,6 +98,7 @@ class AppState extends ChangeNotifier {
   List<TrashItem> get trash => store.trash;
 
   Future<void> init() async {
+    await loadPackageInfo();
     await _seedIfEmpty();
     _pinHashCache = await store.getSetting(_pinKey, null) as String?;
     _lastSyncAt = await store.getSetting(lastSyncSetting, null) as String?;
@@ -345,13 +369,12 @@ class AppState extends ChangeNotifier {
   Future<String?> biometricAvailability() async {
     try {
       final auth = LocalAuthentication();
-      final supported = await auth.isDeviceSupported();
-      if (!supported) return 'Perangkat tidak mendukung biometrik.';
-      final canCheck = await auth.canCheckBiometrics;
-      final enrolled = await auth.getAvailableBiometrics();
-      if (!canCheck || enrolled.isEmpty) {
-        return 'Belum ada sidik jari atau biometrik yang terdaftar di perangkat.';
+      if (!await auth.isDeviceSupported()) {
+        return 'Kunci layar atau biometrik belum diatur di perangkat.';
       }
+      // Beberapa perangkat Android (misalnya Xiaomi/HyperOS) mengembalikan daftar
+      // biometrik kosong meski BiometricPrompt tetap tersedia, jadi jangan menolak
+      // hanya karena getAvailableBiometrics() kosong.
       return null;
     } catch (_) {
       return 'Biometrik tidak tersedia di perangkat ini.';
@@ -381,33 +404,53 @@ class AppState extends ChangeNotifier {
   }
 
   Future<({bool ok, String? message})> authenticateBiometricDetailed() async {
+    final auth = LocalAuthentication();
     try {
-      final auth = LocalAuthentication();
-      final supported = await auth.isDeviceSupported();
-      if (!supported) {
-        return (ok: false, message: 'Perangkat tidak mendukung biometrik.');
+      if (!await auth.isDeviceSupported()) {
+        return (ok: false, message: 'Kunci layar atau biometrik belum diatur di perangkat.');
       }
       final ok = await auth.authenticate(
         localizedReason: 'Buka RF Uangku',
         options: const AuthenticationOptions(
           biometricOnly: true,
           stickyAuth: true,
-          useErrorDialogs: true,
+          useErrorDialogs: false,
         ),
       );
-      return (ok: ok, message: ok ? null : 'Autentikasi biometrik dibatalkan atau tidak cocok.');
+      return (
+        ok: ok,
+        message: ok ? null : 'Sidik jari tidak dikenali atau dibatalkan. Masukkan PIN.'
+      );
     } on PlatformException catch (e) {
       final message = switch (e.code) {
-        'NotAvailable' => 'Biometrik tidak tersedia di perangkat ini.',
-        'NotEnrolled' => 'Belum ada sidik jari atau biometrik yang terdaftar di perangkat.',
+        'NotAvailable' =>
+          'Sidik jari tidak tersedia di perangkat ini. Daftarkan sidik jari di Pengaturan perangkat lalu coba lagi.',
+        'NotEnrolled' =>
+          'Belum ada sidik jari yang terdaftar di perangkat. Daftarkan sidik jari di Pengaturan perangkat.',
         'LockedOut' || 'PermanentlyLockedOut' =>
-          'Biometrik terkunci sementara. Coba lagi nanti atau gunakan PIN.',
+          'Sidik jari terkunci sementara. Coba lagi nanti atau gunakan PIN.',
         'PasscodeNotSet' => 'Kunci layar perangkat belum diatur.',
-        _ => 'Biometrik gagal: ${e.message ?? e.code}.',
+        _ => 'Sidik jari gagal: ${e.message ?? e.code}. Gunakan PIN sebagai alternatif.',
       };
-      return (ok: false, message: message);
+      if (e.code == 'NotAvailable' || e.code == 'NotEnrolled') {
+        try {
+          final fallback = await auth.authenticate(
+            localizedReason: 'Buka RF Uangku dengan kunci layar',
+            options: const AuthenticationOptions(
+              biometricOnly: false,
+              stickyAuth: true,
+              useErrorDialogs: false,
+            ),
+          );
+          if (fallback) return (ok: true, message: null);
+        } catch (_) {}
+      }
+      return (ok: false, message: '$message Gunakan PIN sebagai alternatif.');
     } catch (_) {
-      return (ok: false, message: 'Biometrik tidak tersedia di perangkat ini.');
+      return (
+        ok: false,
+        message: 'Biometrik tidak tersedia di perangkat ini. Gunakan PIN sebagai alternatif.'
+      );
     }
   }
 
@@ -503,7 +546,8 @@ class AppState extends ChangeNotifier {
       await syncNow();
       return null;
     } catch (e) {
-      _syncError = e.toString();
+      _syncError = friendlyNetworkError(e,
+          host: config == null ? null : Uri.tryParse(config!.url)?.host);
       notifyListeners();
       return _syncError;
     }
@@ -530,7 +574,8 @@ class AppState extends ChangeNotifier {
       await store.setSetting(lastSyncSetting, _lastSyncAt);
       await _pushWidgetData();
     } catch (e) {
-      _syncError = e.toString();
+      _syncError = friendlyNetworkError(e,
+          host: config == null ? null : Uri.tryParse(config!.url)?.host);
     } finally {
       _syncing = false;
       notifyListeners();

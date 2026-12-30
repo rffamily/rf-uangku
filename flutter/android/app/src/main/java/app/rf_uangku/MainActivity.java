@@ -9,11 +9,14 @@ import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.provider.Settings;
 import androidx.core.content.ContextCompat;
+import androidx.core.content.FileProvider;
 import io.flutter.embedding.android.FlutterFragmentActivity;
 import io.flutter.embedding.engine.FlutterEngine;
 import io.flutter.plugin.common.MethodCall;
 import io.flutter.plugin.common.MethodChannel;
+import java.io.File;
 import java.util.Iterator;
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -22,6 +25,7 @@ import org.json.JSONObject;
 public class MainActivity extends FlutterFragmentActivity {
     private static final String NATIVE_CHANNEL = "app.rf_uangku/native";
     private static final String LINK_CHANNEL = "app.rf_uangku/link";
+    private static final String UPDATE_CHANNEL = "app.rf_uangku/update";
     private static final int PERM_NOTIF = 7102;
     private static final String[] WIDGET_KEYS = {
         "balance", "income", "expense", "budget", "updated", "accounts", "dues", "insights"
@@ -39,6 +43,46 @@ public class MainActivity extends FlutterFragmentActivity {
             .setMethodCallHandler(this::handleNativeCall);
         new MethodChannel(flutterEngine.getDartExecutor().getBinaryMessenger(), LINK_CHANNEL)
             .setMethodCallHandler(this::handleLinkCall);
+        new MethodChannel(flutterEngine.getDartExecutor().getBinaryMessenger(), UPDATE_CHANNEL)
+            .setMethodCallHandler(this::handleUpdateCall);
+    }
+
+    private void handleUpdateCall(MethodCall call, MethodChannel.Result result) {
+        switch (call.method) {
+            case "getAbi":
+                String[] abis = Build.SUPPORTED_ABIS;
+                result.success(abis.length > 0 ? abis[0] : "universal");
+                return;
+            case "installApk":
+                try {
+                    String path = call.argument("path");
+                    File file = new File(path);
+                    if (!file.exists()) {
+                        result.error("FILE_MISSING", "Berkas APK tidak ditemukan.", null);
+                        return;
+                    }
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
+                        && !getPackageManager().canRequestPackageInstalls()) {
+                        Intent settings = new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                            Uri.parse("package:" + getPackageName()));
+                        startActivity(settings);
+                        result.error("INSTALL_PERMISSION", "Izin pemasangan belum diberikan.", null);
+                        return;
+                    }
+                    Uri uri = FileProvider.getUriForFile(
+                        this, getPackageName() + ".fileprovider", file);
+                    Intent intent = new Intent(Intent.ACTION_VIEW);
+                    intent.setDataAndType(uri, "application/vnd.android.package-archive");
+                    intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
+                    startActivity(intent);
+                    result.success(true);
+                } catch (Exception e) {
+                    result.error("INSTALL_FAILED", e.getMessage(), null);
+                }
+                return;
+            default:
+                result.notImplemented();
+        }
     }
 
     @Override
