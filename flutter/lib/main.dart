@@ -88,9 +88,9 @@ Future<void> main() async {
 }
 
 Future<void> _checkUpdateAtStartup(AppState state) async {
-  final last = await state.getSetting('lastUpdateCheck', 0);
+  final last = await state.getSetting<int>('lastUpdateCheck', 0);
   final now = DateTime.now().millisecondsSinceEpoch;
-  if (last is int && now - last < const Duration(hours: 6).inMilliseconds) return;
+  if (now - last < const Duration(hours: 6).inMilliseconds) return;
   await state.setSetting('lastUpdateCheck', now);
   try {
     final release = await const UpdateService().check(

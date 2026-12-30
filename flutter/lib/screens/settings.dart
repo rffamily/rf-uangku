@@ -958,15 +958,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
 }
 
 class _UpdateCard extends StatefulWidget {
-  const _UpdateCard({required this.state, this.service = const UpdateService()});
+  const _UpdateCard({required this.state});
   final AppState state;
-  final UpdateService service;
 
   @override
   State<_UpdateCard> createState() => _UpdateCardState();
 }
 
 class _UpdateCardState extends State<_UpdateCard> {
+  static const _service = UpdateService();
+
   bool _checking = false;
   bool _downloading = false;
   int _received = 0;
@@ -980,7 +981,7 @@ class _UpdateCardState extends State<_UpdateCard> {
       _error = null;
     });
     try {
-      final release = await widget.service.check(
+      final release = await _service.check(
         currentVersion: widget.state.appVersionNumber,
       );
       widget.state.setUpdateInfo(release);
@@ -1005,7 +1006,7 @@ class _UpdateCardState extends State<_UpdateCard> {
       _total = 0;
     });
     try {
-      final path = await widget.service.downloadAndVerify(release,
+      final path = await _service.downloadAndVerify(release,
           onProgress: (received, total) {
         if (!mounted) return;
         if (received - _received >= 512 * 1024 || received == total) {
@@ -1031,7 +1032,7 @@ class _UpdateCardState extends State<_UpdateCard> {
     if (path == null) return;
     setState(() => _error = null);
     try {
-      await widget.service.install(path);
+      await _service.install(path);
     } catch (e) {
       if (mounted) {
         setState(() => _error = e.toString().replaceAll('Exception: ', ''));
