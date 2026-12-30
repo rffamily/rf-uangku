@@ -18,7 +18,7 @@ export function TransactionTable({ transactions, onEdit, onDelete }: Transaction
     <div className="hidden overflow-x-auto md:block">
       <table className="w-full min-w-[720px] text-left text-sm">
         <thead>
-          <tr className="border-b border-slate-100 text-[11px] uppercase tracking-wide text-slate-400 dark:border-slate-800 dark:text-slate-500">
+          <tr className="border-b border-slate-100 text-[11px] uppercase tracking-wide text-slate-500 dark:border-slate-800 dark:text-slate-500">
             <th className="px-4 py-3 font-semibold">Tanggal</th>
             <th className="px-4 py-3 font-semibold">Kategori</th>
             <th className="px-4 py-3 font-semibold">Rekening</th>
@@ -103,7 +103,7 @@ export function TransactionTable({ transactions, onEdit, onDelete }: Transaction
                   <button
                     type="button"
                     onClick={() => onEdit(transaction)}
-                    className="rounded-lg p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+                    className="rounded-lg p-2 text-slate-500 dark:text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
                     aria-label="Edit transaksi"
                     title="Edit"
                   >
@@ -112,7 +112,7 @@ export function TransactionTable({ transactions, onEdit, onDelete }: Transaction
                   <button
                     type="button"
                     onClick={() => onDelete(transaction)}
-                    className="rounded-lg p-2 text-slate-400 transition hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/50 dark:hover:text-rose-400"
+                    className="rounded-lg p-2 text-slate-500 dark:text-slate-400 transition hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/50 dark:hover:text-rose-400"
                     aria-label="Hapus transaksi"
                     title="Hapus"
                   >

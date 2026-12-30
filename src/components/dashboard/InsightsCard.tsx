@@ -1,6 +1,12 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ChevronDown, Lightbulb, RefreshCw, Sparkles, TrendingDown, TrendingUp } from 'lucide-react'
+import {
+  ChevronDown,
+  Lightbulb,
+  RefreshCw,
+  TrendingDown,
+  TrendingUp,
+} from 'lucide-react'
 import type { Category, Transaction } from '../../types'
 import { setSetting } from '../../db/db'
 import { useSetting } from '../../hooks/useSetting'
@@ -67,7 +73,7 @@ export function InsightsCard({ transactions, categories, monthLabel }: InsightsC
   }
 
   return (
-    <section className="min-w-0 rounded-3xl glass tone-violet p-4 sm:p-5">
+    <section className="min-w-0 rounded-2xl glass tone-violet p-4 sm:p-5">
       <button
         type="button"
         onClick={() => setOpen((value) => !value)}
@@ -86,7 +92,7 @@ export function InsightsCard({ transactions, categories, monthLabel }: InsightsC
           )}
         </span>
         <ChevronDown
-          className={cn('h-4 w-4 shrink-0 text-slate-400 transition', open && 'rotate-180')}
+          className={cn('h-4 w-4 shrink-0 text-slate-500 dark:text-slate-400 transition', open && 'rotate-180')}
         />
       </button>
 
@@ -117,13 +123,13 @@ export function InsightsCard({ transactions, categories, monthLabel }: InsightsC
       <div className="mt-4 border-t border-slate-100 pt-3 dark:border-slate-800">
         {summary && (
           <p className="mb-3 flex items-start gap-2 rounded-xl bg-violet-50 p-3 text-sm leading-relaxed text-violet-900 dark:bg-violet-950/40 dark:text-violet-100">
-            <Sparkles className="mt-0.5 h-4 w-4 shrink-0" />
+            <Lightbulb className="mt-0.5 h-4 w-4 shrink-0" />
             {summary}
           </p>
         )}
         {apiKey ? (
           <Button variant="outline" size="sm" onClick={() => void generate()} loading={loading}>
-            {summary ? <RefreshCw className="h-4 w-4" /> : <Sparkles className="h-4 w-4" />}
+            {summary ? <RefreshCw className="h-4 w-4" /> : <Lightbulb className="h-4 w-4" />}
             {summary ? 'Perbarui ringkasan AI' : 'Ringkasan AI'}
           </Button>
         ) : (
@@ -136,7 +142,7 @@ export function InsightsCard({ transactions, categories, monthLabel }: InsightsC
           </p>
         )}
         {apiKey && (
-          <p className="mt-2 text-[11px] text-slate-400 dark:text-slate-500">
+          <p className="mt-2 text-[11px] text-slate-500 dark:text-slate-500">
             Hanya total dan nama kategori yang dikirim ke Groq, tanpa catatan transaksi.
           </p>
         )}

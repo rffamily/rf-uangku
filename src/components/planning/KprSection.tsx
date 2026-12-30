@@ -174,7 +174,7 @@ export function KprSection() {
 
   return (
     <div className="space-y-4">
-      <section className="rounded-3xl glass tone-violet p-4 sm:p-5">
+      <section className="rounded-2xl glass tone-violet p-4 sm:p-5">
         <div className="mb-3 flex items-center gap-2">
           <Calculator className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
           <h3 className="font-bold text-slate-900 dark:text-slate-100">Simulasi KPR</h3>
@@ -280,12 +280,12 @@ export function KprSection() {
             </Button>
           </div>
 
-          <section className="rounded-3xl glass p-4 sm:p-5">
+          <section className="rounded-2xl glass p-4 sm:p-5">
             <h3 className="mb-3 font-bold text-slate-900 dark:text-slate-100">Pokok dan bunga per tahun</h3>
             <KprChart data={yearly} />
           </section>
 
-          <section className="rounded-3xl glass p-4 sm:p-5">
+          <section className="rounded-2xl glass p-4 sm:p-5">
             <h3 className="mb-3 font-bold text-slate-900 dark:text-slate-100">
               Jadwal cicilan ({totalMonths(input)} bulan)
             </h3>
@@ -304,12 +304,12 @@ export function KprSection() {
                   {shownRows.map((row) => (
                     <tr
                       key={row.month}
-                      className={`border-t border-slate-100 dark:border-slate-800 ${row.month <= paid ? 'bg-slate-50 text-slate-400 dark:bg-slate-900/60' : ''}`}
+                      className={`border-t border-slate-100 dark:border-slate-800 ${row.month <= paid ? 'bg-slate-50 text-slate-500 dark:text-slate-400 dark:bg-slate-900/60' : ''}`}
                     >
                       <td className="px-2 py-1.5 text-left">
                         {row.month}
                         {row.month <= paid && <span className="ml-1 text-[10px] font-semibold text-emerald-600">lunas</span>}
-                        <span className="ml-1 text-[10px] text-slate-400">
+                        <span className="ml-1 text-[10px] text-slate-500 dark:text-slate-400">
                           {formatDate(monthDate(startMonth, row.month), 'MMM yy')}
                         </span>
                       </td>
@@ -341,7 +341,7 @@ export function KprSection() {
         />
       )}
 
-      <section className="rounded-3xl glass p-4 sm:p-5">
+      <section className="rounded-2xl glass p-4 sm:p-5">
         <h3 className="mb-3 font-bold text-slate-900 dark:text-slate-100">Simulasi tersimpan</h3>
         {saved.length === 0 ? (
           <p className="text-sm text-slate-500 dark:text-slate-400">Belum ada simulasi tersimpan.</p>
@@ -362,7 +362,7 @@ export function KprSection() {
                   type="button"
                   aria-label="Hapus simulasi"
                   onClick={() => setDeleting(item)}
-                  className="rounded-lg p-2 text-slate-400 hover:text-rose-600"
+                  className="rounded-lg p-2 text-slate-500 dark:text-slate-400 hover:text-rose-600"
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>

@@ -45,7 +45,7 @@ export function UpdatePrompt({ enabled = true }: UpdatePromptProps) {
         <button
           type="button"
           onClick={() => setNeedRefresh(false)}
-          className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
+          className="rounded-lg p-1 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
           aria-label="Tutup"
         >
           <X className="h-4 w-4" />

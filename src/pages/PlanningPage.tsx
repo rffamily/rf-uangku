@@ -45,7 +45,7 @@ export function PlanningPage() {
         </p>
       </div>
 
-      <div className="grid grid-cols-5 gap-1 rounded-3xl glass p-1">
+      <div className="grid grid-cols-5 gap-1 rounded-2xl glass p-1">
         {TABS.map(({ id, label, icon: Icon }) => (
           <button
             key={id}

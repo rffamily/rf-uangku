@@ -107,7 +107,7 @@ export function BudgetSection() {
 
   return (
     <div className="space-y-4">
-      <section className="rounded-3xl glass tone-rose p-4 sm:p-5">
+      <section className="rounded-2xl glass tone-rose p-4 sm:p-5">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <div className="flex items-center gap-1">
@@ -159,7 +159,7 @@ export function BudgetSection() {
 
         <div className="mt-4 grid grid-cols-3 gap-2">
           <div className="rounded-xl bg-slate-50 px-3 py-2.5 dark:bg-slate-800/60">
-            <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400 dark:text-slate-500">
+            <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-500">
               Terpakai
             </p>
             <p className="mt-0.5 text-sm font-bold text-slate-800 dark:text-slate-100">
@@ -167,7 +167,7 @@ export function BudgetSection() {
             </p>
           </div>
           <div className="rounded-xl bg-slate-50 px-3 py-2.5 dark:bg-slate-800/60">
-            <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400 dark:text-slate-500">
+            <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-500">
               Sisa
             </p>
             <p
@@ -181,7 +181,7 @@ export function BudgetSection() {
             </p>
           </div>
           <div className="rounded-xl bg-slate-50 px-3 py-2.5 dark:bg-slate-800/60">
-            <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400 dark:text-slate-500">
+            <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-500">
               Terpakai
             </p>
             <p className="mt-0.5 text-sm font-bold text-slate-800 dark:text-slate-100">
@@ -220,7 +220,7 @@ export function BudgetSection() {
       </section>
 
       {progress.length === 0 ? (
-        <section className="rounded-3xl glass">
+        <section className="rounded-2xl glass">
           <EmptyState
             icon={<Target className="h-7 w-7" />}
             title={`Belum ada budget di ${month.label}`}
@@ -301,7 +301,7 @@ function BudgetRow({
   onDelete: () => void
 }) {
   return (
-    <div className="rounded-3xl glass p-4">
+    <div className="rounded-2xl glass p-4">
       <div className="flex items-start gap-3">
         <EntityIcon
           icon={item.categoryIcon}
@@ -331,7 +331,7 @@ function BudgetRow({
           <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
             {formatRupiah(item.spent)} dari {formatRupiah(item.limit)}
             {item.effectiveFrom !== BUDGET_LEGACY_MONTH && (
-              <span className="text-slate-400 dark:text-slate-500">
+              <span className="text-slate-500 dark:text-slate-500">
                 {' '}
                 · sejak {formatDate(`${item.effectiveFrom}-01`, 'MMM yyyy')}
               </span>
@@ -342,7 +342,7 @@ function BudgetRow({
           <button
             type="button"
             onClick={onEdit}
-            className="rounded-lg p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+            className="rounded-lg p-2 text-slate-500 dark:text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
             aria-label="Edit budget"
             title="Edit"
           >
@@ -351,7 +351,7 @@ function BudgetRow({
           <button
             type="button"
             onClick={onDelete}
-            className="rounded-lg p-2 text-slate-400 transition hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/50 dark:hover:text-rose-400"
+            className="rounded-lg p-2 text-slate-500 dark:text-slate-400 transition hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/50 dark:hover:text-rose-400"
             aria-label="Hentikan budget"
             title="Hentikan mulai bulan ini"
           >

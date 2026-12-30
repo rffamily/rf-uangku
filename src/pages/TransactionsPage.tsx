@@ -301,18 +301,18 @@ export function TransactionsPage() {
         <span className="font-semibold text-slate-600 dark:text-slate-300">
           {filtered.length} hasil
         </span>
-        <span className="text-slate-300 dark:text-slate-700">|</span>
+        <span className="text-slate-500 dark:text-slate-700">|</span>
         <span className="text-emerald-600 dark:text-emerald-400">
           Masuk {formatRupiah(summary.income)}
         </span>
-        <span className="text-slate-300 dark:text-slate-700">|</span>
+        <span className="text-slate-500 dark:text-slate-700">|</span>
         <span className="text-rose-600 dark:text-rose-400">
           Keluar {formatRupiah(summary.expense)}
         </span>
       </div>
 
       {transactions.length === 0 ? (
-        <div className="rounded-3xl glass">
+        <div className="rounded-2xl glass">
           <EmptyState
             title="Belum ada transaksi"
             description="Mulai catat pemasukan atau pengeluaran pertama. Bisa juga pakai isi cepat AI."
@@ -331,7 +331,7 @@ export function TransactionsPage() {
           />
         </div>
       ) : filtered.length === 0 ? (
-        <div className="rounded-3xl glass">
+        <div className="rounded-2xl glass">
           <EmptyState
             icon={<SearchX className="h-7 w-7" />}
             title="Tidak ada transaksi yang cocok"
@@ -344,7 +344,7 @@ export function TransactionsPage() {
           />
         </div>
       ) : (
-        <div className="overflow-hidden rounded-3xl glass">
+        <div className="overflow-hidden rounded-2xl glass">
           <TransactionTable transactions={paged} onEdit={openEdit} onDelete={setDeleting} />
           <div className="divide-y divide-slate-100 dark:divide-slate-800 md:hidden">
             {paged.map((transaction) => (

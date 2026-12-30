@@ -114,7 +114,7 @@ export function BudgetAlertSettings() {
                     .catch((caught) => toast(errorMessage(caught), 'error'))
                 }
               }}
-              className="h-10 rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-900 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+              className="h-10 rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-900 outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/50 dark:focus:border-emerald-400 dark:focus:ring-emerald-400/50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
             />
           </label>
         )}

@@ -284,7 +284,7 @@ export function RecurringForm({ rule, onSaved, onCancel }: RecurringFormProps) {
       )}
 
       <div className="rounded-2xl border border-slate-200 p-3 dark:border-slate-700">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-slate-400 dark:text-slate-500">
+        <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-500">
           Jadwal berulang
         </p>
         <div className="grid gap-3 sm:grid-cols-2">

@@ -16,7 +16,7 @@ export function CategoryDonut({ data, totalExpense, periodLabel }: CategoryDonut
   const isDark = resolvedTheme === 'dark'
 
   return (
-    <div className="rounded-3xl glass tone-rose p-4 sm:p-5">
+    <div className="rounded-2xl glass tone-rose p-4 sm:p-5">
       <div>
         <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">
           Pengeluaran per Kategori
@@ -63,7 +63,7 @@ export function CategoryDonut({ data, totalExpense, periodLabel }: CategoryDonut
               </PieChart>
             </ResponsiveContainer>
             <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-              <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">
+              <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
                 Total
               </p>
               <p className="mt-0.5 max-w-[130px] text-center text-sm font-extrabold leading-tight text-slate-900 dark:text-slate-100">
@@ -88,7 +88,7 @@ export function CategoryDonut({ data, totalExpense, periodLabel }: CategoryDonut
                       {formatPercent(item.percentage)}
                     </p>
                   </div>
-                  <p className="text-[11px] text-slate-400 dark:text-slate-500">
+                  <p className="text-[11px] text-slate-500 dark:text-slate-500">
                     {formatRupiah(item.total)}
                   </p>
                 </div>

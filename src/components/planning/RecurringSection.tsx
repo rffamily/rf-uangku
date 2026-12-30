@@ -117,7 +117,7 @@ export function RecurringSection() {
 
   return (
     <div className="space-y-4">
-      <section className="rounded-3xl glass tone-amber p-4 sm:p-5">
+      <section className="rounded-2xl glass tone-amber p-4 sm:p-5">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wide text-emerald-600 dark:text-emerald-400">
@@ -144,7 +144,7 @@ export function RecurringSection() {
       </section>
 
       {rules.length === 0 ? (
-        <section className="rounded-3xl glass">
+        <section className="rounded-2xl glass">
           <EmptyState
             icon={<Repeat className="h-7 w-7" />}
             title="Belum ada transaksi berulang"
@@ -176,7 +176,7 @@ export function RecurringSection() {
             return (
               <div
                 key={rule.id}
-                className="rounded-3xl glass p-4"
+                className="rounded-2xl glass p-4"
               >
                 <div className="flex items-start gap-3">
                   <div
@@ -222,7 +222,7 @@ export function RecurringSection() {
                     <p className="mt-1 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
                       {recurrenceDescription(rule)}
                     </p>
-                    <p className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px] text-slate-400 dark:text-slate-500">
+                    <p className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-500">
                       <CalendarClock className="h-3.5 w-3.5" />
                       Berikutnya {formatDate(rule.nextRunAt)}
                       {rule.lastRunAt ? ` · terakhir ${formatDate(rule.lastRunAt)}` : ''}
@@ -232,7 +232,7 @@ export function RecurringSection() {
                     <button
                       type="button"
                       onClick={() => void handleToggle(rule)}
-                      className="rounded-lg p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+                      className="rounded-lg p-2 text-slate-500 dark:text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
                       aria-label={rule.active ? 'Jeda aturan' : 'Aktifkan aturan'}
                       title={rule.active ? 'Jeda' : 'Aktifkan'}
                     >
@@ -242,7 +242,7 @@ export function RecurringSection() {
                       <button
                         type="button"
                         onClick={() => void handleSkip(rule)}
-                        className="rounded-lg p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+                        className="rounded-lg p-2 text-slate-500 dark:text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
                         aria-label="Lewati jatuh tempo berikutnya"
                         title="Sudah dibayar / lewati sekali"
                       >
@@ -252,7 +252,7 @@ export function RecurringSection() {
                     <button
                       type="button"
                       onClick={() => openEdit(rule)}
-                      className="rounded-lg p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+                      className="rounded-lg p-2 text-slate-500 dark:text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
                       aria-label="Edit aturan"
                       title="Edit"
                     >
@@ -261,7 +261,7 @@ export function RecurringSection() {
                     <button
                       type="button"
                       onClick={() => setDeletingRule(rule)}
-                      className="rounded-lg p-2 text-slate-400 transition hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/50 dark:hover:text-rose-400"
+                      className="rounded-lg p-2 text-slate-500 dark:text-slate-400 transition hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/50 dark:hover:text-rose-400"
                       aria-label="Hapus aturan"
                       title="Hapus"
                     >

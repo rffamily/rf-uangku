@@ -26,7 +26,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
             ref={ref}
             id={selectId}
             className={cn(
-              'h-11 w-full appearance-none rounded-xl border border-slate-200 bg-white/60 backdrop-blur-md px-3 pr-9 text-sm text-slate-900 shadow-sm outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100',
+              'h-11 w-full appearance-none rounded-xl border border-slate-200 bg-white/60 px-3 pr-9 text-sm text-slate-900 shadow-sm outline-none transition focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/50 dark:focus:border-emerald-400 dark:focus:ring-emerald-400/50 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100',
               error && 'border-rose-500 focus:border-rose-500 focus:ring-rose-500/20',
               className,
             )}
@@ -34,7 +34,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
           >
             {children}
           </select>
-          <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500 dark:text-slate-400" />
         </div>
         {error && <p className="text-xs text-rose-600 dark:text-rose-400">{error}</p>}
       </div>

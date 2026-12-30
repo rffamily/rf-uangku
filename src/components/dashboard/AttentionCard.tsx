@@ -120,7 +120,7 @@ export function AttentionCard({ backupOld, lastBackupLabel }: AttentionCardProps
   if (rows.length === 0) return null
 
   return (
-    <section className="rounded-3xl glass tone-amber">
+    <section className="rounded-2xl glass tone-amber">
       <p className="px-4 pt-3 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
         Perlu perhatian
       </p>
@@ -133,7 +133,7 @@ export function AttentionCard({ backupOld, lastBackupLabel }: AttentionCardProps
             >
               <span className={cn('shrink-0', toneClass[row.tone])}>{row.icon}</span>
               <span className="min-w-0 flex-1 truncate">{row.text}</span>
-              <ArrowRight className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+              <ArrowRight className="h-3.5 w-3.5 shrink-0 text-slate-500 dark:text-slate-400" />
             </Link>
           </li>
         ))}

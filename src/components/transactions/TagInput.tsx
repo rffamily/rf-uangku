@@ -74,7 +74,7 @@ export function TagInput({ value, onChange, suggestions }: TagInputProps) {
           onKeyDown={handleKeyDown}
           onBlur={() => commit(draft)}
           placeholder={full ? 'Batas tag tercapai' : value.length === 0 ? 'liburan, kantor...' : ''}
-          className="min-w-[7rem] flex-1 bg-transparent py-1 text-sm text-slate-900 outline-none placeholder:text-slate-400 dark:text-slate-100"
+          className="min-w-[7rem] flex-1 bg-transparent py-1 text-sm text-slate-900 outline-none placeholder:text-slate-500 dark:placeholder:text-slate-400 dark:text-slate-100"
         />
       </div>
       {available.length > 0 && !full && (
@@ -91,7 +91,7 @@ export function TagInput({ value, onChange, suggestions }: TagInputProps) {
           ))}
         </div>
       )}
-      <p className="text-[11px] text-slate-400 dark:text-slate-500">
+      <p className="text-[11px] text-slate-500 dark:text-slate-500">
         Pisahkan dengan koma atau Enter. Maksimal {TAGS_MAX_PER_TRANSACTION} tag.
       </p>
     </div>

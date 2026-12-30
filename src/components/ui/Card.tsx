@@ -5,7 +5,7 @@ export function Card({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
   return (
     <div
       className={cn(
-        'glass rounded-3xl',
+        'glass rounded-2xl',
         className,
       )}
       {...props}

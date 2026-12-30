@@ -1,6 +1,9 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Sparkles, Wand2 } from 'lucide-react'
+import {
+  Pencil,
+  Receipt,
+} from 'lucide-react'
 import type { Account, Category, TxType } from '../../types'
 import { useSetting } from '../../hooks/useSetting'
 import { DEFAULT_GROQ_MODEL } from '../../lib/constants'
@@ -45,7 +48,7 @@ export function AiQuickAdd({ accounts, categories, onApply, onApplyTransfer }: A
     return (
       <div className="rounded-xl border border-dashed border-emerald-300 bg-emerald-50/60 p-3 dark:border-emerald-900 dark:bg-emerald-950/30">
         <div className="flex items-start gap-2.5">
-          <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
+          <Receipt className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
           <div className="text-xs leading-relaxed text-emerald-900 dark:text-emerald-200">
             <p className="font-semibold">Isi cepat dengan AI</p>
             <p className="mt-0.5 text-emerald-800/80 dark:text-emerald-300/80">
@@ -113,7 +116,7 @@ export function AiQuickAdd({ accounts, categories, onApply, onApplyTransfer }: A
     <div className="rounded-xl border border-emerald-200 bg-emerald-50/50 p-3 dark:border-emerald-900 dark:bg-emerald-950/20">
       <div className="flex items-center gap-2">
         <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-600 text-white">
-          <Sparkles className="h-4 w-4" />
+          <Receipt className="h-4 w-4" />
         </span>
         <div>
           <p className="text-xs font-bold text-emerald-900 dark:text-emerald-200">
@@ -137,7 +140,7 @@ export function AiQuickAdd({ accounts, categories, onApply, onApplyTransfer }: A
           }}
           placeholder="Contoh: makan siang 25rb pakai Gopay"
           aria-label="Deskripsi transaksi untuk AI"
-          className="h-10 flex-1 rounded-xl border border-emerald-200 bg-white px-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 dark:border-emerald-900 dark:bg-slate-950 dark:text-slate-100"
+          className="h-10 flex-1 rounded-xl border border-emerald-200 bg-white px-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-500 dark:placeholder:text-slate-400 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/50 dark:focus:border-emerald-400 dark:focus:ring-emerald-400/50 dark:border-emerald-900 dark:bg-slate-950 dark:text-slate-100"
         />
         <Button
           type="button"
@@ -146,7 +149,7 @@ export function AiQuickAdd({ accounts, categories, onApply, onApplyTransfer }: A
           loading={loading}
           className="shrink-0"
         >
-          <Wand2 className="h-4 w-4" />
+          <Pencil className="h-4 w-4" />
           Isi form
         </Button>
       </div>

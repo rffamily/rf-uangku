@@ -11,7 +11,7 @@ export default defineConfig({
       registerType: 'prompt',
       includeAssets: ['logo.svg', 'icons/apple-touch-180.png'],
       manifest: {
-        name: 'RF Uangku — Manajemen Keuangan Pribadi',
+        name: 'RF Uangku: Manajemen Keuangan Pribadi',
         short_name: 'RF Uangku',
         description:
           'Catat pemasukan, pengeluaran, dan laporan keuangan pribadi. Bekerja offline, data tersimpan di perangkat.',

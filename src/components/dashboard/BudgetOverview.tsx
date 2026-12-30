@@ -42,7 +42,7 @@ export function BudgetOverview({ progress, summary }: BudgetOverviewProps) {
   }
 
   return (
-    <section className="min-w-0 rounded-3xl glass tone-rose p-4 sm:p-5">
+    <section className="min-w-0 rounded-2xl glass tone-rose p-4 sm:p-5">
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="text-xs font-semibold uppercase tracking-wide text-emerald-600 dark:text-emerald-400">
@@ -50,7 +50,7 @@ export function BudgetOverview({ progress, summary }: BudgetOverviewProps) {
           </p>
           <p className="mt-1 text-lg font-extrabold tracking-tight text-slate-900 dark:text-slate-100">
             {formatRupiah(summary.spent)}{' '}
-            <span className="text-sm font-semibold text-slate-400 dark:text-slate-500">
+            <span className="text-sm font-semibold text-slate-500 dark:text-slate-500">
               / {formatRupiah(summary.limit)}
             </span>
           </p>

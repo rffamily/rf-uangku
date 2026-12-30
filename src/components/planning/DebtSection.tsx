@@ -127,7 +127,7 @@ export function DebtSection() {
 
   return (
     <div className="space-y-4">
-      <section className="rounded-3xl glass tone-rose p-4 sm:p-5">
+      <section className="rounded-2xl glass tone-rose p-4 sm:p-5">
         <div className="flex items-start justify-between gap-3">
           <p className="text-xs font-semibold uppercase tracking-wide text-emerald-600 dark:text-emerald-400">
             Hutang &amp; piutang
@@ -169,7 +169,7 @@ export function DebtSection() {
         )}
       </section>
 
-      <div className="grid grid-cols-3 gap-1 rounded-3xl glass p-1">
+      <div className="grid grid-cols-3 gap-1 rounded-2xl glass p-1">
         {FILTERS.map((item) => (
           <button
             key={item.value}
@@ -188,7 +188,7 @@ export function DebtSection() {
       </div>
 
       {visible.length === 0 ? (
-        <section className="rounded-3xl glass">
+        <section className="rounded-2xl glass">
           <EmptyState
             icon={<HandCoins className="h-7 w-7" />}
             title="Belum ada catatan"
@@ -218,7 +218,7 @@ export function DebtSection() {
               <div
                 key={debt.id}
                 className={cn(
-                  'rounded-3xl glass p-4',
+                  'rounded-2xl glass p-4',
                   item.status === 'paid' && 'opacity-70',
                 )}
               >
@@ -248,7 +248,7 @@ export function DebtSection() {
                       {debt.dueDate ? ` · jatuh tempo ${formatDate(debt.dueDate)}` : ''}
                     </p>
                     {debt.note && (
-                      <p className="mt-0.5 truncate text-[11px] text-slate-400 dark:text-slate-500">
+                      <p className="mt-0.5 truncate text-[11px] text-slate-500 dark:text-slate-500">
                         {debt.note}
                       </p>
                     )}
@@ -261,7 +261,7 @@ export function DebtSection() {
                         setFormOpen(true)
                       }}
                       aria-label="Ubah catatan"
-                      className="rounded-lg p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+                      className="rounded-lg p-2 text-slate-500 dark:text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
                     >
                       <Pencil className="h-4 w-4" />
                     </button>
@@ -269,7 +269,7 @@ export function DebtSection() {
                       type="button"
                       onClick={() => setDeleting(debt)}
                       aria-label="Hapus catatan"
-                      className="rounded-lg p-2 text-slate-400 transition hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/50 dark:hover:text-rose-400"
+                      className="rounded-lg p-2 text-slate-500 dark:text-slate-400 transition hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/50 dark:hover:text-rose-400"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
@@ -345,7 +345,7 @@ export function DebtSection() {
                             type="button"
                             onClick={() => void handleDeletePayment(row.id)}
                             aria-label="Hapus pembayaran"
-                            className="rounded-lg p-1.5 text-slate-400 transition hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/50 dark:hover:text-rose-400"
+                            className="rounded-lg p-1.5 text-slate-500 dark:text-slate-400 transition hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/50 dark:hover:text-rose-400"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                           </button>
