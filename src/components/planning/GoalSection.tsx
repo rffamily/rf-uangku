@@ -106,7 +106,7 @@ export function GoalSection() {
 
   return (
     <div className="space-y-4">
-      <section className="rounded-3xl glass p-4 sm:p-5">
+      <section className="rounded-3xl glass tone-violet p-4 sm:p-5">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wide text-emerald-600 dark:text-emerald-400">

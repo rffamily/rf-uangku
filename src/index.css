@@ -123,6 +123,52 @@
 }
 
 @layer components {
+  /* Warna fungsi (pengecualian palet disetujui pemilik): hijau = pemasukan/saldo, rose = pengeluaran/anggaran/utang,
+     sky = rekening/laporan arus kas, amber = tagihan/peringatan, violet = target/KPR/insight.
+     Teks tetap slate gelap/terang; hanya latar kaca dan garis tepi yang bernuansa. */
+  .glass.tone-emerald {
+    background: linear-gradient(135deg, rgb(16 185 129 / 0.2), rgb(16 185 129 / 0.06) 70%), linear-gradient(135deg, rgb(255 255 255 / 0.72), rgb(255 255 255 / 0.5));
+    border-color: rgb(16 185 129 / 0.38);
+  }
+  .dark .glass.tone-emerald {
+    background: linear-gradient(135deg, rgb(16 185 129 / 0.26), rgb(16 185 129 / 0.07) 70%), linear-gradient(135deg, rgb(255 255 255 / 0.08), rgb(255 255 255 / 0.03));
+    border-color: rgb(16 185 129 / 0.42);
+  }
+  .glass.tone-rose {
+    background: linear-gradient(135deg, rgb(244 63 94 / 0.2), rgb(244 63 94 / 0.06) 70%), linear-gradient(135deg, rgb(255 255 255 / 0.72), rgb(255 255 255 / 0.5));
+    border-color: rgb(244 63 94 / 0.38);
+  }
+  .dark .glass.tone-rose {
+    background: linear-gradient(135deg, rgb(244 63 94 / 0.26), rgb(244 63 94 / 0.07) 70%), linear-gradient(135deg, rgb(255 255 255 / 0.08), rgb(255 255 255 / 0.03));
+    border-color: rgb(244 63 94 / 0.42);
+  }
+  .glass.tone-sky {
+    background: linear-gradient(135deg, rgb(14 165 233 / 0.2), rgb(14 165 233 / 0.06) 70%), linear-gradient(135deg, rgb(255 255 255 / 0.72), rgb(255 255 255 / 0.5));
+    border-color: rgb(14 165 233 / 0.38);
+  }
+  .dark .glass.tone-sky {
+    background: linear-gradient(135deg, rgb(14 165 233 / 0.26), rgb(14 165 233 / 0.07) 70%), linear-gradient(135deg, rgb(255 255 255 / 0.08), rgb(255 255 255 / 0.03));
+    border-color: rgb(14 165 233 / 0.42);
+  }
+  .glass.tone-amber {
+    background: linear-gradient(135deg, rgb(245 158 11 / 0.2), rgb(245 158 11 / 0.06) 70%), linear-gradient(135deg, rgb(255 255 255 / 0.72), rgb(255 255 255 / 0.5));
+    border-color: rgb(245 158 11 / 0.38);
+  }
+  .dark .glass.tone-amber {
+    background: linear-gradient(135deg, rgb(245 158 11 / 0.26), rgb(245 158 11 / 0.07) 70%), linear-gradient(135deg, rgb(255 255 255 / 0.08), rgb(255 255 255 / 0.03));
+    border-color: rgb(245 158 11 / 0.42);
+  }
+  .glass.tone-violet {
+    background: linear-gradient(135deg, rgb(139 92 246 / 0.2), rgb(139 92 246 / 0.06) 70%), linear-gradient(135deg, rgb(255 255 255 / 0.72), rgb(255 255 255 / 0.5));
+    border-color: rgb(139 92 246 / 0.38);
+  }
+  .dark .glass.tone-violet {
+    background: linear-gradient(135deg, rgb(139 92 246 / 0.26), rgb(139 92 246 / 0.07) 70%), linear-gradient(135deg, rgb(255 255 255 / 0.08), rgb(255 255 255 / 0.03));
+    border-color: rgb(139 92 246 / 0.42);
+  }
+}
+
+@layer components {
   /* Selimut tipis di belakang ikon status bar: menyatu dengan warna latar, tetap terbaca saat konten bergulir. */
   .status-scrim {
     position: fixed;
