@@ -40,9 +40,10 @@ export function SummaryCards({
         </p>
 
         <div className="mt-3 grid grid-cols-3 gap-2 border-t border-white/15 pt-3">
-          <Stat label="Masuk" value={formatRupiah(income)} icon={<ArrowDownLeft className="h-3.5 w-3.5" />} />
-          <Stat label="Keluar" value={formatRupiah(expense)} icon={<ArrowUpRight className="h-3.5 w-3.5" />} />
+          <Stat tone="bg-emerald-300/20" label="Masuk" value={formatRupiah(income)} icon={<ArrowDownLeft className="h-3.5 w-3.5" />} />
+          <Stat tone="bg-rose-300/25" label="Keluar" value={formatRupiah(expense)} icon={<ArrowUpRight className="h-3.5 w-3.5" />} />
           <Stat
+            tone="bg-sky-300/25"
             label="Selisih"
             value={`${net >= 0 ? '+' : '−'}${formatRupiah(Math.abs(net))}`}
             icon={<Scale className="h-3.5 w-3.5" />}
@@ -54,9 +55,19 @@ export function SummaryCards({
   )
 }
 
-function Stat({ label, value, icon }: { label: string; value: string; icon: React.ReactNode }) {
+function Stat({
+  label,
+  value,
+  icon,
+  tone,
+}: {
+  label: string
+  value: string
+  icon: React.ReactNode
+  tone: string
+}) {
   return (
-    <div className="min-w-0">
+    <div className={`min-w-0 rounded-xl px-2.5 py-2 ${tone}`}>
       <p className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wide text-emerald-50">
         {icon}
         {label}

@@ -1,6 +1,7 @@
 import { Link, NavLink } from 'react-router-dom'
 import { MessageCircle, Plus } from 'lucide-react'
 import { NAV_ITEMS } from './nav'
+import { SECTION_ACTIVE, SECTION_ICON } from './navTone'
 import { assetUrl, cn } from '../../lib/utils'
 import { APP_TAGLINE } from '../../lib/constants'
 
@@ -44,13 +45,17 @@ export function Sidebar() {
                 cn(
                   'flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition',
                   isActive
-                    ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'
+                    ? SECTION_ACTIVE[item.tone]
                     : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100',
                 )
               }
             >
-              <Icon className="h-5 w-5" />
-              {item.label}
+              {({ isActive }: { isActive: boolean }) => (
+                <>
+                  <Icon className={cn('h-5 w-5', !isActive && SECTION_ICON[item.tone])} aria-hidden="true" />
+                  {item.label}
+                </>
+              )}
             </NavLink>
           )
         })}
