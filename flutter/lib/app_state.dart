@@ -380,20 +380,39 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<bool> authenticateBiometric() async {
+  Future<({bool ok, String? message})> authenticateBiometricDetailed() async {
     try {
       final auth = LocalAuthentication();
       final supported = await auth.isDeviceSupported();
-      if (!supported) return false;
-      return await auth.authenticate(
+      if (!supported) {
+        return (ok: false, message: 'Perangkat tidak mendukung biometrik.');
+      }
+      final ok = await auth.authenticate(
         localizedReason: 'Buka RF Uangku',
         options: const AuthenticationOptions(
-            biometricOnly: true, stickyAuth: true),
+          biometricOnly: true,
+          stickyAuth: true,
+          useErrorDialogs: true,
+        ),
       );
+      return (ok: ok, message: ok ? null : 'Autentikasi biometrik dibatalkan atau tidak cocok.');
+    } on PlatformException catch (e) {
+      final message = switch (e.code) {
+        'NotAvailable' => 'Biometrik tidak tersedia di perangkat ini.',
+        'NotEnrolled' => 'Belum ada sidik jari atau biometrik yang terdaftar di perangkat.',
+        'LockedOut' || 'PermanentlyLockedOut' =>
+          'Biometrik terkunci sementara. Coba lagi nanti atau gunakan PIN.',
+        'PasscodeNotSet' => 'Kunci layar perangkat belum diatur.',
+        _ => 'Biometrik gagal: ${e.message ?? e.code}.',
+      };
+      return (ok: false, message: message);
     } catch (_) {
-      return false;
+      return (ok: false, message: 'Biometrik tidak tersedia di perangkat ini.');
     }
   }
+
+  Future<bool> authenticateBiometric() async =>
+      (await authenticateBiometricDetailed()).ok;
 
   Future<void> unlock() async {
     _locked = false;
@@ -471,11 +490,23 @@ class AppState extends ChangeNotifier {
   }
 
   Future<String?> handleAuthLink(String url) async {
-    if (auth == null) return null;
-    final error = await auth!.consumeAuthUrl(url);
-    if (error == null) await syncNow();
-    notifyListeners();
-    return error;
+    if (auth == null) return 'Konfigurasi Supabase belum tersedia di APK ini.';
+    try {
+      final error = await auth!.consumeAuthUrl(url);
+      if (error != null) {
+        _syncError = error;
+        notifyListeners();
+        return error;
+      }
+      _syncError = null;
+      notifyListeners();
+      await syncNow();
+      return null;
+    } catch (e) {
+      _syncError = e.toString();
+      notifyListeners();
+      return _syncError;
+    }
   }
 
   Future<void> disconnectGoogle() async {

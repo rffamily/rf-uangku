@@ -33,33 +33,50 @@ class _LockScreenState extends State<LockScreen> {
       setState(() => _error = unavailable);
       return;
     }
-    final ok = await widget.state.authenticateBiometric();
+    final result = await widget.state.authenticateBiometricDetailed();
     if (!mounted) return;
-    if (ok) {
+    if (result.ok) {
       await widget.state.unlock();
     } else {
-      setState(() => _error = 'Sidik jari tidak dikenali atau dibatalkan. Masukkan PIN.');
+      setState(() => _error = result.message ?? 'Sidik jari tidak dikenali atau dibatalkan. Masukkan PIN.');
     }
   }
 
   Future<void> _digit(String digit) async {
     if (_checking || _pin.length >= 8) return;
+    final next = '${_pin.toString()}$digit';
     setState(() {
-      _pin.write(digit);
+      _pin
+        ..clear()
+        ..write(next);
       _error = null;
     });
-    if (_pin.length < 4) return;
-    _checking = true;
-    final ok = await widget.state.verifyPin(_pin.toString());
-    if (!mounted) return;
-    if (ok) {
-      await widget.state.unlock();
-    } else {
+    if (next.length < 4) return;
+    setState(() => _checking = true);
+    try {
+      final ok = await widget.state.verifyPin(next);
+      if (!mounted) return;
+      if (ok) {
+        await widget.state.unlock();
+        return;
+      }
+      if (!mounted) return;
+      setState(() {
+        _error = next.length >= 8
+            ? 'PIN salah. Coba lagi.'
+            : 'PIN salah. Jika PIN lebih panjang, lanjutkan memasukkan digit.';
+        if (next.length >= 8) _pin.clear();
+      });
+    } catch (_) {
+      if (!mounted) return;
       setState(() {
         _pin.clear();
-        _checking = false;
-        _error = 'PIN salah. Coba lagi.';
+        _error = 'Gagal memeriksa PIN. Coba lagi.';
       });
+    } finally {
+      if (mounted && _checking) {
+        setState(() => _checking = false);
+      }
     }
   }
 
@@ -69,6 +86,26 @@ class _LockScreenState extends State<LockScreen> {
     _pin.clear();
     _pin.write(current.substring(0, current.length - 1));
     setState(() => _error = null);
+  }
+
+  Future<void> _submit() async {
+    final value = _pin.toString();
+    if (_checking || value.length < 4) {
+      setState(() => _error = 'PIN minimal 4 digit.');
+      return;
+    }
+    setState(() => _checking = true);
+    final ok = await widget.state.verifyPin(value);
+    if (!mounted) return;
+    if (ok) {
+      await widget.state.unlock();
+      return;
+    }
+    setState(() {
+      _checking = false;
+      _pin.clear();
+      _error = 'PIN salah. Coba lagi.';
+    });
   }
 
   @override
@@ -97,7 +134,7 @@ class _LockScreenState extends State<LockScreen> {
                   const SizedBox(height: 28),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
-                    children: List.generate(4, (index) {
+                    children: List.generate(length < 4 ? 4 : (length < 8 ? length + 1 : 8), (index) {
                       final filled = index < length;
                       return Container(
                         margin: const EdgeInsets.symmetric(horizontal: 7),
@@ -142,6 +179,14 @@ class _LockScreenState extends State<LockScreen> {
                       _key('0'),
                       _iconKey(Icons.backspace_outlined, 'Hapus angka', _backspace),
                     ],
+                  ),
+                  const SizedBox(height: 16),
+                  SizedBox(
+                    width: double.infinity,
+                    child: FilledButton(
+                      onPressed: _checking ? null : _submit,
+                      child: const Text('Buka aplikasi'),
+                    ),
                   ),
                 ],
               ),

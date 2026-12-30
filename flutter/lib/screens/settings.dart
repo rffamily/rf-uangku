@@ -178,11 +178,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         showMessage(context, unavailable, error: true);
                         return;
                       }
-                      final ok = await widget.state.authenticateBiometric();
-                      if (!ok) {
-                        showMessage(context,
-                            'Biometrik gagal atau dibatalkan. Pastikan sidik jari sudah terdaftar di perangkat.',
-                            error: true);
+                      final result = await widget.state.authenticateBiometricDetailed();
+                      if (!result.ok) {
+                        showMessage(
+                          context,
+                          result.message ??
+                              'Biometrik gagal atau dibatalkan. Pastikan sidik jari sudah terdaftar di perangkat.',
+                          error: true,
+                        );
                         return;
                       }
                     }
@@ -614,7 +617,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   FilledButton.icon(
                     onPressed: widget.state.config == null
                         ? null
-                        : () => widget.state.signInGoogle(),
+                        : () async {
+                            try {
+                              await widget.state.signInGoogle();
+                              showMessage(context,
+                                  'Browser dibuka. Selesaikan login Google lalu kembali ke RF Uangku.');
+                            } catch (e) {
+                              showMessage(context, e.toString(), error: true);
+                            }
+                          },
                     icon: const Icon(Icons.login),
                     label: const Text('Masuk dengan Google'),
                   )

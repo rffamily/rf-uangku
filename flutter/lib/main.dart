@@ -34,7 +34,18 @@ Future<void> main() async {
     switch (call.method) {
       case 'onAuthLink':
         final url = call.arguments as String?;
-        if (url != null) await state.handleAuthLink(url);
+        if (url != null) {
+          final error = await state.handleAuthLink(url);
+          final messenger = RfUangkuApp.messengerKey.currentState;
+          if (messenger != null) {
+            messenger.clearSnackBars();
+            messenger.showSnackBar(SnackBar(
+              content: Text(error ?? 'Login Google berhasil. Sinkronisasi dimulai.'),
+              behavior: SnackBarBehavior.floating,
+              backgroundColor: error == null ? const Color(0xFF047857) : null,
+            ));
+          }
+        }
         return null;
       case 'onBankNotification':
         final raw = call.arguments as String?;
@@ -77,6 +88,7 @@ Future<void> main() async {
 class RfUangkuApp extends StatefulWidget {
   const RfUangkuApp({required this.state, super.key});
   final AppState state;
+  static final messengerKey = GlobalKey<ScaffoldMessengerState>();
 
   @override
   State<RfUangkuApp> createState() => _RfUangkuAppState();
@@ -136,6 +148,7 @@ class _RfUangkuAppState extends State<RfUangkuApp> with WidgetsBindingObserver {
     return MaterialApp(
       title: appName,
       debugShowCheckedModeBanner: false,
+      scaffoldMessengerKey: RfUangkuApp.messengerKey,
       theme: buildTheme(dark: false),
       darkTheme: buildTheme(dark: true),
       themeMode: _themeMode,

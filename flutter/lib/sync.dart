@@ -239,8 +239,9 @@ class SupabaseAuth {
     final url = Uri.parse(
         '${config.url}/auth/v1/authorize?provider=google&redirect_to='
         '${Uri.encodeComponent(nativeAuthRedirect)}');
-    if (await canLaunchUrl(url)) {
-      await launchUrl(url, mode: LaunchMode.externalApplication);
+    final opened = await launchUrl(url, mode: LaunchMode.externalApplication);
+    if (!opened) {
+      throw Exception('Tidak bisa membuka browser untuk login Google.');
     }
   }
 
@@ -284,21 +285,36 @@ class SupabaseAuth {
             ? url.substring(queryIndex + 1)
             : '';
     final params = Uri.splitQueryString(payload);
-    final errorText = params['error_description'];
+    final errorText = params['error_description'] ?? params['error'];
     if (errorText != null && errorText.isNotEmpty) {
-      return errorText.replaceAll('+', ' ');
+      return Uri.decodeComponent(errorText.replaceAll('+', ' '));
     }
     final access = params['access_token'];
     final refresh = params['refresh_token'];
     if (access == null || refresh == null) {
-      return 'Login Google tidak mengembalikan token.';
+      final code = params['code'];
+      if (code != null && code.isNotEmpty) {
+        return 'Login Google mengembalikan kode otorisasi, bukan token sesi. Periksa pengaturan Supabase untuk alur implicit pada aplikasi mobile.';
+      }
+      return 'Login Google tidak mengembalikan token. Coba lagi dan pastikan browser menyelesaikan proses masuk.';
     }
     final response = await http.get(
       Uri.parse('${config.url}/auth/v1/user'),
       headers: {'apikey': config.anonKey, 'Authorization': 'Bearer $access'},
     );
     if (response.statusCode != 200) {
-      return 'Login Google gagal diverifikasi (HTTP ${response.statusCode}). Coba lagi.';
+      String reason = '';
+      try {
+        final body = asMap(jsonDecode(response.body));
+        reason = str(body, 'msg').isNotEmpty
+            ? str(body, 'msg')
+            : str(body, 'message').isNotEmpty
+                ? str(body, 'message')
+                : str(body, 'error_description');
+      } catch (_) {}
+      return reason.isNotEmpty
+          ? 'Login Google gagal diverifikasi: $reason'
+          : 'Login Google gagal diverifikasi (HTTP ${response.statusCode}). Coba lagi.';
     }
     final user = asMap(jsonDecode(response.body));
     final now = DateTime.now().millisecondsSinceEpoch ~/ 1000;
