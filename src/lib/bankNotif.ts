@@ -82,9 +82,9 @@ function pickAmount(text: string): number | null {
 }
 
 /** Penanda tegas uang MASUK. "Terima kasih" sengaja tidak dihitung (sering ada di notifikasi uang keluar). */
-const INCOME_STRONG = /(menerima|diterima|terima (?:dana|uang|transfer|pembayaran|kiriman)|dana masuk|uang masuk|transfer masuk|saldo (?:anda |kamu )?(?:bertambah|masuk)|(?:transfer|kiriman|kirim(?:an)? uang|kirim(?:an)? dana) dari|dikirim oleh|masuk ke|pengembalian dana|refund)/i
+const INCOME_STRONG = /(menerima|diterima|terima (?:dana|uang|transfer|pembayaran|kiriman)|dana masuk|uang masuk|transfer masuk|saldo (?:\w+ ){0,2}(?:bertambah|masuk)|(?:transfer|kiriman|kirim(?:an)? uang|kirim(?:an)? dana) dari|dikirim oleh|masuk ke|pengembalian dana|refund)/i
 /** Penanda tegas uang KELUAR: arah "ke" tujuan, debit, tarik tunai. */
-const EXPENSE_STRONG = /(transfer (?:dana |uang )?ke|kirim(?:an)? (?:uang |dana )?ke|dikirim ke|pembayaran (?:ke|di|untuk)|bayar (?:ke|di|untuk)|debit|penarikan|tarik tunai|keluar)/i
+const EXPENSE_STRONG = /(transfer (?:dana |uang )?ke\b|kirim(?:an)? (?:uang |dana )?ke\b|dikirim ke\b|pembayaran (?:ke|di|untuk)\b|bayar (?:ke|di|untuk)\b|debit|penarikan|tarik tunai|keluar)/i
 /** Kata umum: hanya dipakai bila tidak ada penanda tegas. */
 const EXPENSE_WEAK = /(bayar|pembayaran|pembelian|belanja|transfer berhasil|checkout|qris|transaksi (?:di|pada|berhasil))/i
 const INCOME_WEAK = /(kredit|gaji)/i
