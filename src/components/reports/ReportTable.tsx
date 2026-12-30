@@ -14,7 +14,7 @@ export function ReportTable({ transactions }: ReportTableProps) {
       <div className="hidden overflow-x-auto md:block">
         <table className="w-full min-w-[700px] text-left text-sm">
           <thead>
-            <tr className="border-b border-slate-100 text-[11px] uppercase tracking-wide text-slate-400 dark:border-slate-800 dark:text-slate-500">
+            <tr className="border-b border-slate-100 text-[11px] uppercase tracking-wide text-slate-500 dark:border-slate-800 dark:text-slate-500">
               <th className="px-4 py-3 font-semibold">Tanggal</th>
               <th className="px-4 py-3 font-semibold">Jenis</th>
               <th className="px-4 py-3 font-semibold">Kategori</th>
@@ -100,7 +100,7 @@ export function ReportTable({ transactions }: ReportTableProps) {
                   {formatSignedRupiah(transaction.amount, transaction.type)}
                 </p>
               </div>
-              <p className="mt-1 text-[10px] text-slate-400 dark:text-slate-500">
+              <p className="mt-1 text-[10px] text-slate-500 dark:text-slate-500">
                 {formatDate(transaction.occurredAt, 'dd MMM yyyy')}
                 {transaction.tags && transaction.tags.length > 0 && (
                   <span className="ml-2 font-semibold text-emerald-600 dark:text-emerald-400">

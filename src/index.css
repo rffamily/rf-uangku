@@ -28,6 +28,8 @@
     font-family: var(--font-sans);
     min-height: 100dvh;
     overscroll-behavior-y: none;
+    /* Nominal rupiah sejajar per digit saat berganti. */
+    font-variant-numeric: tabular-nums;
   }
 
   * {
@@ -51,6 +53,52 @@
   .dark * {
     scrollbar-color: rgb(51 65 85) transparent;
   }
+
+  /* Kontrol yang bisa dipakai terlihat bisa dipakai. */
+  a[href],
+  button,
+  summary,
+  select,
+  label[for],
+  [role="button"],
+  [role="tab"],
+  [role="switch"],
+  input[type="checkbox"],
+  input[type="radio"] {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  input:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  /* Penanda fokus keyboard yang jelas untuk semua kontrol; kontrol berkelas ring sendiri tetap menang. */
+  :focus-visible {
+    outline: 2px solid rgb(5 150 105);
+    outline-offset: 2px;
+  }
+
+  .dark :focus-visible {
+    outline-color: rgb(52 211 153);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
 }
 
 /* Tema "liquid glass": latar berwarna lembut + permukaan kaca buram transparan. */
@@ -61,24 +109,24 @@
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    background:
-      radial-gradient(60rem 40rem at 10% -5%, rgb(16 185 129 / 0.28), transparent 60%),
-      radial-gradient(50rem 36rem at 105% 15%, rgb(56 189 248 / 0.22), transparent 60%),
-      radial-gradient(46rem 36rem at 20% 105%, rgb(167 139 250 / 0.18), transparent 60%),
-      radial-gradient(40rem 30rem at 95% 100%, rgb(251 191 36 / 0.12), transparent 60%);
+    /* Satu aksen hijau (uang bertambah); warna lain hidup di kartu fungsi, bukan di latar. */
+    background: radial-gradient(60rem 40rem at 10% -5%, rgb(16 185 129 / 0.24), transparent 60%);
   }
 
   .dark body::before {
-    background:
-      radial-gradient(60rem 40rem at 10% -5%, rgb(16 185 129 / 0.26), transparent 60%),
-      radial-gradient(50rem 36rem at 105% 15%, rgb(59 130 246 / 0.24), transparent 60%),
-      radial-gradient(46rem 36rem at 20% 105%, rgb(139 92 246 / 0.22), transparent 60%),
-      radial-gradient(40rem 30rem at 95% 100%, rgb(20 184 166 / 0.14), transparent 60%);
+    background: radial-gradient(60rem 40rem at 10% -5%, rgb(16 185 129 / 0.22), transparent 60%);
   }
 }
 
 @layer components {
-  .glass,
+  /* Kartu data: permukaan datar tanpa blur dan tanpa bayangan jatuh (hanya garis tepi tipis).
+     Blur dan bayangan dipakai hanya untuk lapisan yang melayang: bilah atas, navigasi bawah, dialog. */
+  .glass {
+    background: rgb(255 255 255 / 0.88);
+    border: 1px solid rgb(226 232 240 / 0.9);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9);
+  }
+
   .glass-strong {
     background: linear-gradient(135deg, rgb(255 255 255 / 0.66), rgb(255 255 255 / 0.4));
     border: 1px solid rgb(255 255 255 / 0.75);
@@ -96,7 +144,12 @@
     backdrop-filter: blur(30px) saturate(200%);
   }
 
-  .dark .glass,
+  .dark .glass {
+    background: rgb(15 23 42 / 0.82);
+    border-color: rgb(255 255 255 / 0.1);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12);
+  }
+
   .dark .glass-strong {
     background: linear-gradient(135deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.04));
     border-color: rgb(255 255 255 / 0.14);
@@ -127,43 +180,43 @@
      sky = rekening/laporan arus kas, amber = tagihan/peringatan, violet = target/KPR/insight.
      Teks tetap slate gelap/terang; hanya latar kaca dan garis tepi yang bernuansa. */
   .glass.tone-emerald {
-    background: linear-gradient(135deg, rgb(16 185 129 / 0.2), rgb(16 185 129 / 0.06) 70%), linear-gradient(135deg, rgb(255 255 255 / 0.72), rgb(255 255 255 / 0.5));
+    background: linear-gradient(135deg, rgb(16 185 129 / 0.2), rgb(16 185 129 / 0.06) 70%), linear-gradient(135deg, rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.84));
     border-color: rgb(16 185 129 / 0.38);
   }
   .dark .glass.tone-emerald {
-    background: linear-gradient(135deg, rgb(16 185 129 / 0.26), rgb(16 185 129 / 0.07) 70%), linear-gradient(135deg, rgb(255 255 255 / 0.08), rgb(255 255 255 / 0.03));
+    background: linear-gradient(135deg, rgb(16 185 129 / 0.26), rgb(16 185 129 / 0.07) 70%), linear-gradient(135deg, rgb(15 23 42 / 0.84), rgb(15 23 42 / 0.8));
     border-color: rgb(16 185 129 / 0.42);
   }
   .glass.tone-rose {
-    background: linear-gradient(135deg, rgb(244 63 94 / 0.2), rgb(244 63 94 / 0.06) 70%), linear-gradient(135deg, rgb(255 255 255 / 0.72), rgb(255 255 255 / 0.5));
+    background: linear-gradient(135deg, rgb(244 63 94 / 0.2), rgb(244 63 94 / 0.06) 70%), linear-gradient(135deg, rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.84));
     border-color: rgb(244 63 94 / 0.38);
   }
   .dark .glass.tone-rose {
-    background: linear-gradient(135deg, rgb(244 63 94 / 0.26), rgb(244 63 94 / 0.07) 70%), linear-gradient(135deg, rgb(255 255 255 / 0.08), rgb(255 255 255 / 0.03));
+    background: linear-gradient(135deg, rgb(244 63 94 / 0.26), rgb(244 63 94 / 0.07) 70%), linear-gradient(135deg, rgb(15 23 42 / 0.84), rgb(15 23 42 / 0.8));
     border-color: rgb(244 63 94 / 0.42);
   }
   .glass.tone-sky {
-    background: linear-gradient(135deg, rgb(14 165 233 / 0.2), rgb(14 165 233 / 0.06) 70%), linear-gradient(135deg, rgb(255 255 255 / 0.72), rgb(255 255 255 / 0.5));
+    background: linear-gradient(135deg, rgb(14 165 233 / 0.2), rgb(14 165 233 / 0.06) 70%), linear-gradient(135deg, rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.84));
     border-color: rgb(14 165 233 / 0.38);
   }
   .dark .glass.tone-sky {
-    background: linear-gradient(135deg, rgb(14 165 233 / 0.26), rgb(14 165 233 / 0.07) 70%), linear-gradient(135deg, rgb(255 255 255 / 0.08), rgb(255 255 255 / 0.03));
+    background: linear-gradient(135deg, rgb(14 165 233 / 0.26), rgb(14 165 233 / 0.07) 70%), linear-gradient(135deg, rgb(15 23 42 / 0.84), rgb(15 23 42 / 0.8));
     border-color: rgb(14 165 233 / 0.42);
   }
   .glass.tone-amber {
-    background: linear-gradient(135deg, rgb(245 158 11 / 0.2), rgb(245 158 11 / 0.06) 70%), linear-gradient(135deg, rgb(255 255 255 / 0.72), rgb(255 255 255 / 0.5));
+    background: linear-gradient(135deg, rgb(245 158 11 / 0.2), rgb(245 158 11 / 0.06) 70%), linear-gradient(135deg, rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.84));
     border-color: rgb(245 158 11 / 0.38);
   }
   .dark .glass.tone-amber {
-    background: linear-gradient(135deg, rgb(245 158 11 / 0.26), rgb(245 158 11 / 0.07) 70%), linear-gradient(135deg, rgb(255 255 255 / 0.08), rgb(255 255 255 / 0.03));
+    background: linear-gradient(135deg, rgb(245 158 11 / 0.26), rgb(245 158 11 / 0.07) 70%), linear-gradient(135deg, rgb(15 23 42 / 0.84), rgb(15 23 42 / 0.8));
     border-color: rgb(245 158 11 / 0.42);
   }
   .glass.tone-violet {
-    background: linear-gradient(135deg, rgb(139 92 246 / 0.2), rgb(139 92 246 / 0.06) 70%), linear-gradient(135deg, rgb(255 255 255 / 0.72), rgb(255 255 255 / 0.5));
+    background: linear-gradient(135deg, rgb(139 92 246 / 0.2), rgb(139 92 246 / 0.06) 70%), linear-gradient(135deg, rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.84));
     border-color: rgb(139 92 246 / 0.38);
   }
   .dark .glass.tone-violet {
-    background: linear-gradient(135deg, rgb(139 92 246 / 0.26), rgb(139 92 246 / 0.07) 70%), linear-gradient(135deg, rgb(255 255 255 / 0.08), rgb(255 255 255 / 0.03));
+    background: linear-gradient(135deg, rgb(139 92 246 / 0.26), rgb(139 92 246 / 0.07) 70%), linear-gradient(135deg, rgb(15 23 42 / 0.84), rgb(15 23 42 / 0.8));
     border-color: rgb(139 92 246 / 0.42);
   }
 }

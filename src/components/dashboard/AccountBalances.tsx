@@ -24,7 +24,7 @@ export function AccountBalances({ accounts }: AccountBalancesProps) {
   const rows = showAll ? accounts : accounts.slice(0, VISIBLE)
 
   return (
-    <div className="rounded-3xl glass tone-sky">
+    <div className="rounded-2xl glass tone-sky">
       <div className="border-b border-slate-100 px-4 py-3.5 dark:border-slate-800 sm:px-5">
         <div className="flex items-center justify-between gap-3">
           <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">Saldo Rekening</h2>
@@ -54,7 +54,7 @@ export function AccountBalances({ accounts }: AccountBalancesProps) {
                   {account.name}
                 </p>
               </div>
-              <p className="text-[10px] font-medium text-slate-400 dark:text-slate-500">
+              <p className="text-[10px] font-medium text-slate-500 dark:text-slate-500">
                 {kindLabel[account.kind]}
               </p>
             </div>

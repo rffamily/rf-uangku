@@ -76,14 +76,14 @@ export function SplitEditor({ total, parts, categories, onChange, error }: Split
                 update(part.key, { amountInput: formatNumberInput(event.target.value) })
               }
               placeholder="0"
-              className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-right text-sm text-slate-900 shadow-sm outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+              className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-right text-sm text-slate-900 shadow-sm outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/50 dark:focus:border-emerald-400 dark:focus:ring-emerald-400/50 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
             />
             <button
               type="button"
               disabled={parts.length <= 2}
               onClick={() => onChange(parts.filter((other) => other.key !== part.key))}
               aria-label={`Hapus pecahan ${index + 1}`}
-              className="h-11 rounded-xl px-2 text-slate-400 transition hover:bg-rose-50 hover:text-rose-600 disabled:opacity-30 dark:hover:bg-rose-950/50"
+              className="h-11 rounded-xl px-2 text-slate-500 dark:text-slate-400 transition hover:bg-rose-50 hover:text-rose-600 disabled:opacity-30 dark:hover:bg-rose-950/50"
             >
               <Trash2 className="h-4 w-4" />
             </button>

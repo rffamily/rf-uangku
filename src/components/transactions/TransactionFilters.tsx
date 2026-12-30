@@ -55,7 +55,7 @@ export function TransactionFilters({
   }
 
   return (
-    <div className="rounded-3xl glass p-3.5 sm:p-4">
+    <div className="rounded-2xl glass p-3.5 sm:p-4">
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
         <div className="lg:col-span-2">
           <Input
@@ -137,7 +137,7 @@ export function TransactionFilters({
         </div>
       </div>
       <div className="mt-3 flex items-center justify-between">
-        <p className="text-[11px] text-slate-400 dark:text-slate-500">
+        <p className="text-[11px] text-slate-500 dark:text-slate-500">
           Filter tanggal memakai format tanggal transaksi.
         </p>
         <Button type="button" variant="ghost" size="sm" onClick={reset}>

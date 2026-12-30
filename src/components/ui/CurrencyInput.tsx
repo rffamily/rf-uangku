@@ -42,14 +42,14 @@ export function CurrencyInput({
           onChange={(event) => onChange(formatNumberInput(event.target.value))}
           placeholder="0"
           className={cn(
-            'h-14 w-full rounded-xl border border-slate-200 bg-white/60 backdrop-blur-md pl-11 pr-12 text-2xl font-bold tracking-tight text-slate-900 shadow-sm outline-none transition placeholder:text-slate-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-600',
+            'h-14 w-full rounded-xl border border-slate-200 bg-white/60 pl-11 pr-12 text-2xl font-bold tracking-tight text-slate-900 shadow-sm outline-none transition placeholder:text-slate-500 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/50 dark:focus:border-emerald-400 dark:focus:ring-emerald-400/50 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-600',
             error && 'border-rose-500 focus:border-rose-500 focus:ring-rose-500/20',
           )}
         />
         <button
           type="button"
           onClick={() => setCalcOpen(true)}
-          className="absolute inset-y-0 right-2 my-auto flex h-10 w-10 items-center justify-center rounded-lg text-slate-400 transition hover:bg-slate-100 hover:text-emerald-600 dark:hover:bg-slate-800"
+          className="absolute inset-y-0 right-2 my-auto flex h-10 w-10 items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 transition hover:bg-slate-100 hover:text-emerald-600 dark:hover:bg-slate-800"
           aria-label="Buka kalkulator"
           title="Kalkulator"
         >

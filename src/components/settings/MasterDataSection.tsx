@@ -506,7 +506,7 @@ export function MasterDataSection() {
   }
 
   return (
-    <section className="rounded-3xl glass">
+    <section className="rounded-2xl glass">
       <div className="flex items-start gap-3 border-b border-slate-100 px-4 py-4 dark:border-slate-800 sm:px-5">
         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-300">
           <Landmark className="h-5 w-5" />
@@ -596,7 +596,7 @@ export function MasterDataSection() {
                         type="button"
                         onClick={() => void handleMove(account, 'up')}
                         disabled={activeIndex <= 0}
-                        className="rounded-lg p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 disabled:opacity-30 disabled:hover:bg-transparent dark:hover:bg-slate-800 dark:hover:text-slate-200"
+                        className="rounded-lg p-2 text-slate-500 dark:text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 disabled:opacity-30 disabled:hover:bg-transparent dark:hover:bg-slate-800 dark:hover:text-slate-200"
                         aria-label="Naikkan rekening"
                         title="Naikkan"
                       >
@@ -606,7 +606,7 @@ export function MasterDataSection() {
                         type="button"
                         onClick={() => void handleMove(account, 'down')}
                         disabled={activeIndex === activeAccounts.length - 1}
-                        className="rounded-lg p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 disabled:opacity-30 disabled:hover:bg-transparent dark:hover:bg-slate-800 dark:hover:text-slate-200"
+                        className="rounded-lg p-2 text-slate-500 dark:text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 disabled:opacity-30 disabled:hover:bg-transparent dark:hover:bg-slate-800 dark:hover:text-slate-200"
                         aria-label="Turunkan rekening"
                         title="Turunkan"
                       >
@@ -617,7 +617,7 @@ export function MasterDataSection() {
                   <button
                     type="button"
                     onClick={() => void toggleArchiveAccount(account)}
-                    className="rounded-lg p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+                    className="rounded-lg p-2 text-slate-500 dark:text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
                     aria-label={account.archived ? 'Aktifkan rekening' : 'Arsipkan rekening'}
                     title={account.archived ? 'Aktifkan' : 'Arsipkan'}
                   >
@@ -630,7 +630,7 @@ export function MasterDataSection() {
                   <button
                     type="button"
                     onClick={() => openAccountModal(account)}
-                    className="rounded-lg p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+                    className="rounded-lg p-2 text-slate-500 dark:text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
                     aria-label="Edit rekening"
                     title="Edit"
                   >
@@ -639,7 +639,7 @@ export function MasterDataSection() {
                   <button
                     type="button"
                     onClick={() => setDeletingAccount(account)}
-                    className="rounded-lg p-2 text-slate-400 transition hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/50 dark:hover:text-rose-400"
+                    className="rounded-lg p-2 text-slate-500 dark:text-slate-400 transition hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/50 dark:hover:text-rose-400"
                     aria-label="Hapus rekening"
                     title="Hapus"
                   >
@@ -698,7 +698,7 @@ export function MasterDataSection() {
                         type="button"
                         onClick={() => void handleMoveCategory(category, 'up')}
                         disabled={typeIndex <= 0}
-                        className="rounded-lg p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 disabled:opacity-30 disabled:hover:bg-transparent dark:hover:bg-slate-800 dark:hover:text-slate-200"
+                        className="rounded-lg p-2 text-slate-500 dark:text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 disabled:opacity-30 disabled:hover:bg-transparent dark:hover:bg-slate-800 dark:hover:text-slate-200"
                         aria-label="Naikkan kategori"
                         title="Naikkan"
                       >
@@ -708,7 +708,7 @@ export function MasterDataSection() {
                         type="button"
                         onClick={() => void handleMoveCategory(category, 'down')}
                         disabled={typeIndex === sameType.length - 1}
-                        className="rounded-lg p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 disabled:opacity-30 disabled:hover:bg-transparent dark:hover:bg-slate-800 dark:hover:text-slate-200"
+                        className="rounded-lg p-2 text-slate-500 dark:text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 disabled:opacity-30 disabled:hover:bg-transparent dark:hover:bg-slate-800 dark:hover:text-slate-200"
                         aria-label="Turunkan kategori"
                         title="Turunkan"
                       >
@@ -719,7 +719,7 @@ export function MasterDataSection() {
                   <button
                     type="button"
                     onClick={() => void toggleArchiveCategory(category)}
-                    className="rounded-lg p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+                    className="rounded-lg p-2 text-slate-500 dark:text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
                     aria-label={category.archived ? 'Aktifkan kategori' : 'Arsipkan kategori'}
                     title={category.archived ? 'Aktifkan' : 'Arsipkan'}
                   >
@@ -732,7 +732,7 @@ export function MasterDataSection() {
                   <button
                     type="button"
                     onClick={() => void openCategoryModal(category)}
-                    className="rounded-lg p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+                    className="rounded-lg p-2 text-slate-500 dark:text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
                     aria-label="Edit kategori"
                     title="Edit"
                   >
@@ -741,7 +741,7 @@ export function MasterDataSection() {
                   <button
                     type="button"
                     onClick={() => setDeletingCategory(category)}
-                    className="rounded-lg p-2 text-slate-400 transition hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/50 dark:hover:text-rose-400"
+                    className="rounded-lg p-2 text-slate-500 dark:text-slate-400 transition hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/50 dark:hover:text-rose-400"
                     aria-label="Hapus kategori"
                     title="Hapus"
                   >

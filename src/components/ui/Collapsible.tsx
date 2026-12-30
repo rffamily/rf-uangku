@@ -50,7 +50,7 @@ export function Collapsible({
           )}
         </span>
         <ChevronDown
-          className={cn('h-4 w-4 shrink-0 text-slate-400 transition', open && 'rotate-180')}
+          className={cn('h-4 w-4 shrink-0 text-slate-500 dark:text-slate-400 transition', open && 'rotate-180')}
         />
       </button>
       <div className={cn('space-y-3 border-t border-inherit px-3 py-3', !open && 'hidden')}>

@@ -21,20 +21,20 @@ export function SummaryCards({
   archivedCount = 0,
 }: SummaryCardsProps) {
   return (
-    <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-700 p-4 text-white shadow-sm sm:p-5">
+    <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-700 to-teal-800 p-5 text-white sm:p-6">
       <div className="absolute -right-6 -top-6 h-24 w-24 rounded-full bg-white/10" />
       <div className="absolute -bottom-8 -left-4 h-28 w-28 rounded-full bg-black/10" />
       <div className="relative">
         <div className="flex items-center justify-between">
-          <p className="text-xs font-semibold uppercase tracking-wide text-emerald-100">
+          <p className="text-xs font-semibold uppercase tracking-wide text-emerald-50">
             Total Saldo
           </p>
-          <Wallet className="h-5 w-5 text-emerald-200" />
+          <Wallet className="h-5 w-5 text-emerald-100" />
         </div>
-        <p className="mt-1.5 text-2xl font-extrabold tracking-tight sm:text-3xl">
+        <p className="mt-1.5 text-3xl font-extrabold tracking-tight sm:text-4xl">
           {formatRupiah(balance)}
         </p>
-        <p className="mt-0.5 text-[11px] font-medium text-emerald-100/80">
+        <p className="mt-0.5 text-[11px] font-medium text-emerald-50">
           Rekening aktif
           {archivedCount > 0 ? ` · belum termasuk ${archivedCount} rekening arsip` : ''}
         </p>
@@ -48,7 +48,7 @@ export function SummaryCards({
             icon={<Scale className="h-3.5 w-3.5" />}
           />
         </div>
-        <p className="mt-2 text-[10px] font-medium text-emerald-100/70">{monthLabel}</p>
+        <p className="mt-2 text-[10px] font-medium text-emerald-50/90">{monthLabel}</p>
       </div>
     </div>
   )
@@ -57,7 +57,7 @@ export function SummaryCards({
 function Stat({ label, value, icon }: { label: string; value: string; icon: React.ReactNode }) {
   return (
     <div className="min-w-0">
-      <p className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wide text-emerald-100/80">
+      <p className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wide text-emerald-50">
         {icon}
         {label}
       </p>

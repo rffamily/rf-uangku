@@ -61,7 +61,7 @@ export function TransactionCard({ transaction, onEdit, onDelete }: TransactionCa
           )}
           <div className="mt-2 flex items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-[11px] font-medium text-slate-400 dark:text-slate-500">
+              <span className="text-[11px] font-medium text-slate-500 dark:text-slate-500">
                 {formatDate(transaction.occurredAt, 'dd MMM yyyy')}
               </span>
               <Badge variant={isIncome ? 'income' : 'expense'}>
@@ -85,7 +85,7 @@ export function TransactionCard({ transaction, onEdit, onDelete }: TransactionCa
               <button
                 type="button"
                 onClick={() => onEdit(transaction)}
-                className="rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+                className="rounded-lg p-1.5 text-slate-500 dark:text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
                 aria-label="Edit transaksi"
               >
                 <Pencil className="h-4 w-4" />
@@ -93,7 +93,7 @@ export function TransactionCard({ transaction, onEdit, onDelete }: TransactionCa
               <button
                 type="button"
                 onClick={() => onDelete(transaction)}
-                className="rounded-lg p-1.5 text-slate-400 transition hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/50 dark:hover:text-rose-400"
+                className="rounded-lg p-1.5 text-slate-500 dark:text-slate-400 transition hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/50 dark:hover:text-rose-400"
                 aria-label="Hapus transaksi"
               >
                 <Trash2 className="h-4 w-4" />

@@ -24,7 +24,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
         )}
         <div className="relative">
           {leftIcon && (
-            <span className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-slate-400">
+            <span className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-slate-500 dark:text-slate-400">
               {leftIcon}
             </span>
           )}
@@ -32,7 +32,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             ref={ref}
             id={inputId}
             className={cn(
-              'h-11 w-full rounded-xl border border-slate-200 bg-white/60 backdrop-blur-md px-3 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100',
+              'h-11 w-full rounded-xl border border-slate-200 bg-white/60 px-3 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-500 dark:placeholder:text-slate-400 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/50 dark:focus:border-emerald-400 dark:focus:ring-emerald-400/50 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100',
               leftIcon && 'pl-10',
               error && 'border-rose-500 focus:border-rose-500 focus:ring-rose-500/20',
               className,

@@ -119,21 +119,21 @@ export function SettingsShell({ groups, targetId, top }: SettingsShellProps) {
       <div className={cn(mobileOpen && 'hidden md:block')}>{top}</div>
 
       <div className="relative">
-        <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+        <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500 dark:text-slate-400" />
         <input
           type="search"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           placeholder="Cari pengaturan (mis. PIN, backup, notifikasi)"
           aria-label="Cari pengaturan"
-          className="h-11 w-full rounded-xl border border-slate-200 bg-white pl-9 pr-9 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+          className="h-11 w-full rounded-xl border border-slate-200 bg-white pl-9 pr-9 text-sm text-slate-900 outline-none transition placeholder:text-slate-500 dark:placeholder:text-slate-400 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/50 dark:focus:border-emerald-400 dark:focus:ring-emerald-400/50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
         />
         {query && (
           <button
             type="button"
             onClick={() => setQuery('')}
             aria-label="Hapus pencarian"
-            className="absolute right-2 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
+            className="absolute right-2 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
           >
             <X className="h-4 w-4" />
           </button>
@@ -141,7 +141,7 @@ export function SettingsShell({ groups, targetId, top }: SettingsShellProps) {
       </div>
 
       {trimmed ? (
-        <div className="rounded-3xl glass">
+        <div className="rounded-2xl glass">
           {results.length === 0 ? (
             <p className="px-4 py-6 text-center text-sm text-slate-500 dark:text-slate-400">
               Tidak ada pengaturan yang cocok dengan “{query.trim()}”.
@@ -163,7 +163,7 @@ export function SettingsShell({ groups, targetId, top }: SettingsShellProps) {
                         {group.title} · {section.description}
                       </span>
                     </span>
-                    <ChevronRight className="h-4 w-4 shrink-0 text-slate-400" />
+                    <ChevronRight className="h-4 w-4 shrink-0 text-slate-500 dark:text-slate-400" />
                   </button>
                 </li>
               ))}
@@ -175,7 +175,7 @@ export function SettingsShell({ groups, targetId, top }: SettingsShellProps) {
           <nav
             aria-label="Grup pengaturan"
             className={cn(
-              'rounded-3xl glass p-1.5 md:sticky md:top-20',
+              'rounded-2xl glass p-1.5 md:sticky md:top-20',
               mobileOpen && 'hidden md:block',
             )}
           >
@@ -212,7 +212,7 @@ export function SettingsShell({ groups, targetId, top }: SettingsShellProps) {
                       {group.summary}
                     </span>
                   </span>
-                  <ChevronRight className="h-4 w-4 shrink-0 text-slate-400 md:hidden" />
+                  <ChevronRight className="h-4 w-4 shrink-0 text-slate-500 dark:text-slate-400 md:hidden" />
                 </button>
               )
             })}

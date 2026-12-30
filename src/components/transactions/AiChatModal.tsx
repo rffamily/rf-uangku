@@ -2,13 +2,12 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   AlertCircle,
-  Bot,
   Check,
+  MessageSquare,
+  Receipt,
   RotateCcw,
   Send,
-  Sparkles,
   User,
-  Wand2,
 } from 'lucide-react'
 import type { Account, Category } from '../../types'
 import { useSetting } from '../../hooks/useSetting'
@@ -225,7 +224,7 @@ export function AiChatModal({
           rows={1}
           placeholder="Tulis transaksi atau jawab pertanyaan AI..."
           aria-label="Pesan untuk AI"
-          className="max-h-28 min-h-[44px] flex-1 resize-none rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+          className="max-h-28 min-h-[44px] flex-1 resize-none rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-500 dark:placeholder:text-slate-400 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/50 dark:focus:border-emerald-400 dark:focus:ring-emerald-400/50 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
         />
         <Button
           type="button"
@@ -237,7 +236,7 @@ export function AiChatModal({
           {!loading && <Send className="h-4 w-4" />}
         </Button>
       </div>
-      <p className="mt-2 text-[11px] text-slate-400 dark:text-slate-500">
+      <p className="mt-2 text-[11px] text-slate-500 dark:text-slate-500">
         Enter untuk kirim, Shift+Enter untuk baris baru. AI bisa salah, periksa draft sebelum
         menyimpan.
       </p>
@@ -257,7 +256,7 @@ export function AiChatModal({
         <div className="rounded-2xl border border-dashed border-emerald-300 bg-emerald-50/70 p-5 dark:border-emerald-900 dark:bg-emerald-950/30">
           <div className="flex items-start gap-3">
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white">
-              <Sparkles className="h-5 w-5" />
+              <Receipt className="h-5 w-5" />
             </span>
             <div>
               <p className="font-bold text-emerald-950 dark:text-emerald-100">
@@ -280,7 +279,7 @@ export function AiChatModal({
       ) : (
         <div className="flex h-[48dvh] flex-col sm:h-[52dvh]">
           <div className="flex items-center justify-between gap-2">
-            <p className="text-xs font-semibold uppercase tracking-wide text-slate-400 dark:text-slate-500">
+            <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-500">
               Percakapan
             </p>
             <Button type="button" variant="ghost" size="sm" onClick={resetChat}>
@@ -299,7 +298,7 @@ export function AiChatModal({
                 >
                   {!isUser && (
                     <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
-                      <Bot className="h-4 w-4" />
+                      <MessageSquare className="h-4 w-4" />
                     </span>
                   )}
                   <div
@@ -342,7 +341,7 @@ export function AiChatModal({
             {loading && (
               <div className="flex items-start gap-2">
                 <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
-                  <Bot className="h-4 w-4" />
+                  <MessageSquare className="h-4 w-4" />
                 </span>
                 <div className="flex items-center gap-1 rounded-2xl rounded-tl-sm bg-slate-100 px-3.5 py-3 dark:bg-slate-800">
                   <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-slate-400 [animation-delay:-0.2s]" />
@@ -394,13 +393,13 @@ export function AiChatModal({
                   <div className="col-span-2">
                     <dt className="text-slate-500 dark:text-slate-400">Catatan</dt>
                     <dd className="font-semibold text-slate-800 dark:text-slate-200">
-                      {draft.note || '—'}
+                      {draft.note || 'Tanpa catatan'}
                     </dd>
                   </div>
                 </dl>
                 <div className="mt-3 flex flex-col gap-2 sm:flex-row">
                   <Button type="button" size="sm" onClick={handleApply} className="flex-1">
-                    <Wand2 className="h-4 w-4" />
+                    <Check className="h-4 w-4" />
                     Periksa di form
                   </Button>
                   <Button
@@ -461,13 +460,13 @@ export function AiChatModal({
                   <div>
                     <dt className="text-slate-500 dark:text-slate-400">Catatan</dt>
                     <dd className="font-semibold text-slate-800 dark:text-slate-200">
-                      {transferDraft.note || '—'}
+                      {transferDraft.note || 'Tanpa catatan'}
                     </dd>
                   </div>
                 </dl>
                 <div className="mt-3 flex flex-col gap-2 sm:flex-row">
                   <Button type="button" size="sm" onClick={handleApplyTransfer} className="flex-1">
-                    <Wand2 className="h-4 w-4" />
+                    <Check className="h-4 w-4" />
                     Periksa di form
                   </Button>
                   <Button

@@ -106,7 +106,7 @@ export function GoalSection() {
 
   return (
     <div className="space-y-4">
-      <section className="rounded-3xl glass tone-violet p-4 sm:p-5">
+      <section className="rounded-2xl glass tone-violet p-4 sm:p-5">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wide text-emerald-600 dark:text-emerald-400">
@@ -141,7 +141,7 @@ export function GoalSection() {
       </section>
 
       {progress.length === 0 ? (
-        <section className="rounded-3xl glass">
+        <section className="rounded-2xl glass">
           <EmptyState
             icon={<PiggyBank className="h-7 w-7" />}
             title="Belum ada target tabungan"
@@ -169,7 +169,7 @@ export function GoalSection() {
             return (
               <div
                 key={goal.id}
-                className="rounded-3xl glass p-4"
+                className="rounded-2xl glass p-4"
               >
                 <div className="flex items-start gap-3">
                   <span
@@ -196,7 +196,7 @@ export function GoalSection() {
                         setFormOpen(true)
                       }}
                       aria-label="Ubah target"
-                      className="rounded-lg p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+                      className="rounded-lg p-2 text-slate-500 dark:text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
                     >
                       <Pencil className="h-4 w-4" />
                     </button>
@@ -204,7 +204,7 @@ export function GoalSection() {
                       type="button"
                       onClick={() => setDeleting(goal)}
                       aria-label="Hapus target"
-                      className="rounded-lg p-2 text-slate-400 transition hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/50 dark:hover:text-rose-400"
+                      className="rounded-lg p-2 text-slate-500 dark:text-slate-400 transition hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/50 dark:hover:text-rose-400"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
@@ -318,7 +318,7 @@ export function GoalSection() {
                             type="button"
                             onClick={() => void handleDeleteContribution(row.id)}
                             aria-label="Hapus catatan"
-                            className="rounded-lg p-1.5 text-slate-400 transition hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/50 dark:hover:text-rose-400"
+                            className="rounded-lg p-1.5 text-slate-500 dark:text-slate-400 transition hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/50 dark:hover:text-rose-400"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                           </button>

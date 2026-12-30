@@ -87,7 +87,7 @@ export function TrashModal({ open, items, onClose }: TrashModalProps) {
                   <div className="min-w-0 flex-1">
                     <p className="flex items-center gap-1.5 truncate text-sm font-semibold text-slate-800 dark:text-slate-100">
                       {first.note || category?.name || 'Transaksi'}
-                      {isSplit && <Layers className="h-3.5 w-3.5 shrink-0 text-slate-400" />}
+                      {isSplit && <Layers className="h-3.5 w-3.5 shrink-0 text-slate-500 dark:text-slate-400" />}
                     </p>
                     <p className="truncate text-[11px] text-slate-500 dark:text-slate-400">
                       {first.type === 'income' ? '+' : '-'}
@@ -110,7 +110,7 @@ export function TrashModal({ open, items, onClose }: TrashModalProps) {
                     onClick={() => void handleDelete(item)}
                     aria-label="Hapus permanen"
                     title="Hapus permanen"
-                    className="rounded-lg p-2 text-slate-400 transition hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/50 dark:hover:text-rose-400"
+                    className="rounded-lg p-2 text-slate-500 dark:text-slate-400 transition hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/50 dark:hover:text-rose-400"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>

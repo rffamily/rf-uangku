@@ -258,7 +258,7 @@ export function LockPage() {
                     <Fingerprint className="h-4 w-4" />
                     Buka dengan sidik jari / wajah
                   </Button>
-                  <div className="flex items-center gap-3 text-[11px] font-medium uppercase tracking-wide text-slate-400 dark:text-slate-500">
+                  <div className="flex items-center gap-3 text-[11px] font-medium uppercase tracking-wide text-slate-500 dark:text-slate-500">
                     <span className="h-px flex-1 bg-slate-200 dark:bg-slate-700" />
                     atau PIN
                     <span className="h-px flex-1 bg-slate-200 dark:bg-slate-700" />
@@ -292,7 +292,7 @@ export function LockPage() {
                 <button
                   type="button"
                   onClick={() => setShowReset(true)}
-                  className="w-full text-center text-xs font-medium text-slate-400 transition hover:text-slate-600 dark:hover:text-slate-300"
+                  className="w-full text-center text-xs font-medium text-slate-500 dark:text-slate-400 transition hover:text-slate-600 dark:hover:text-slate-300"
                 >
                   Lupa PIN?
                 </button>
@@ -300,7 +300,7 @@ export function LockPage() {
             </div>
           )}
 
-          <p className="mt-4 text-center text-[10px] leading-relaxed text-slate-400 dark:text-slate-500">
+          <p className="mt-4 text-center text-[10px] leading-relaxed text-slate-500 dark:text-slate-500">
             Data disimpan lokal di perangkat ini. PIN dan sidik jari / wajah hanya mengunci tampilan,
             bukan enkripsi database.
           </p>
