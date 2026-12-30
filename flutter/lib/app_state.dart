@@ -1,9 +1,7 @@
 import 'dart:convert';
 
-import 'package:crypto/crypto.dart';
 import 'package:flutter/foundation.dart' hide Category;
 import 'package:flutter/services.dart';
-import 'package:local_auth/local_auth.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
 import 'logic.dart';
@@ -13,14 +11,38 @@ import 'store.dart';
 import 'sync.dart';
 import 'update.dart';
 
-const String _pinKey = 'pinHash';
-const String _biometricKey = 'biometric';
 const String _bankPendingKey = 'bankNotifPending';
 const String _bankEnabledKey = 'bankNotifEnabled';
 const String _themeKey = 'theme';
 
-String hashPin(String pin, String salt) =>
-    sha256.convert(utf8.encode('$salt:$pin')).toString();
+const Map<String, String> _defaultAccountColors = {
+  'Tunai': '#10b981',
+  'BCA': '#2563eb',
+  'BRI': '#1d4ed8',
+  'Seabank': '#f97316',
+  'Blue BCA': '#0ea5e9',
+  'Bank Jago': '#8b5cf6',
+  'Gopay': '#22c55e',
+  'Shopee Pay': '#f43f5e',
+  'Dana': '#3b82f6',
+};
+
+const Map<String, String> _defaultIncomeCategories = {
+  'Bagi Hasil / Jaga Toko': '#10b981',
+  'Pendapatan Ojol / Gojek': '#22c55e',
+  'Gaji Utama': '#14b8a6',
+  'Lain-lain': '#64748b',
+};
+
+const Map<String, String> _defaultExpenseCategories = {
+  'Makan / Minum Harian': '#f59e0b',
+  'Kebutuhan Keluarga dan Anak': '#f43f5e',
+  'Tagihan': '#ef4444',
+  'Renovasi Rumah': '#f97316',
+  'Hiburan Keluarga': '#8b5cf6',
+  'Sedekah': '#06b6d4',
+  'Lain-lain': '#64748b',
+};
 
 class AppState extends ChangeNotifier {
   AppState(this.store, {this.config, SyncRemote? remote, DateTime Function()? now})
@@ -46,11 +68,12 @@ class AppState extends ChangeNotifier {
   final DateTime Function() now;
   static const MethodChannel _native = MethodChannel('app.rf_uangku/native');
   final ValueNotifier<String?> deepLinkCommand = ValueNotifier<String?>(null);
+  final ValueNotifier<bool> syncConfirmPending = ValueNotifier<bool>(false);
 
   bool _syncing = false;
   String? _syncError;
   String? _lastSyncAt;
-  bool _locked = false;
+  bool _awaitingFirstSyncDecision = false;
   String? _bankError;
   String _appVersion = appVersion;
   String _appBuild = '';
@@ -59,10 +82,7 @@ class AppState extends ChangeNotifier {
   bool get syncing => _syncing;
   String? get syncError => _syncError;
   String? get lastSyncAt => _lastSyncAt;
-  bool get locked => _locked;
   String? get bankError => _bankError;
-  bool get hasPin => _pinHashCache != null;
-  String? _pinHashCache;
   String get versionLabel => _appBuild.isEmpty ? _appVersion : '$_appVersion+$_appBuild';
   String get appVersionNumber => _appVersion;
   AppRelease? get updateInfo => _updateInfo;
@@ -100,13 +120,92 @@ class AppState extends ChangeNotifier {
   Future<void> init() async {
     await loadPackageInfo();
     await _seedIfEmpty();
-    _pinHashCache = await store.getSetting(_pinKey, null) as String?;
     _lastSyncAt = await store.getSetting(lastSyncSetting, null) as String?;
     await _reloadPendingBankNotif();
     await _migrateSyncFormat();
-    if (_pinHashCache != null && _pinHashCache!.isNotEmpty) _locked = true;
     await _pushWidgetData();
     notifyListeners();
+  }
+
+  JsonMap? _defaultAccountRecord(String id) {
+    final name = _defaultAccountColors.keys
+        .cast<String>()
+        .firstWhere((e) => 'acc-${e.toLowerCase().replaceAll(' ', '-')}' == id,
+            orElse: () => '');
+    if (name.isEmpty) return null;
+    final kind = ['Tunai'].contains(name)
+        ? AccountKind.cash
+        : ['Gopay', 'Shopee Pay', 'Dana'].contains(name)
+            ? AccountKind.ewallet
+            : AccountKind.bank;
+    var order = 1;
+    for (final entry in _defaultAccountColors.entries) {
+      if (entry.key == name) break;
+      order++;
+    }
+    return Account(
+      id: id,
+      name: name,
+      kind: kind,
+      openingBalance: 0,
+      color: _defaultAccountColors[name]!,
+      sortOrder: order,
+      archived: false,
+      createdAt: '',
+    ).toJson();
+  }
+
+  JsonMap? _defaultCategoryRecord(String id) {
+    final isIncome = id.startsWith('cat-inc-');
+    final isExpense = id.startsWith('cat-exp-');
+    if (!isIncome && !isExpense) return null;
+    final source = isIncome ? _defaultIncomeCategories : _defaultExpenseCategories;
+    final index = int.tryParse(id.split('-').last);
+    if (index == null || index < 1 || index > source.length) return null;
+    final name = source.keys.elementAt(index - 1);
+    return Category(
+      id: id,
+      name: name,
+      type: isIncome ? TxType.income : TxType.expense,
+      color: source[name]!,
+      sortOrder: index,
+      archived: false,
+      createdAt: '',
+    ).toJson();
+  }
+
+  bool _matchesDefault(JsonMap record, JsonMap expected) {
+    for (final entry in expected.entries) {
+      if (entry.key == 'createdAt') continue;
+      if (record[entry.key] != entry.value) return false;
+    }
+    return true;
+  }
+
+  /// Data lokal dianggap kosong bila hanya berisi rekening dan kategori bawaan
+  /// yang belum diubah, serta belum pernah tersinkron.
+  Future<bool> hasLocalUserData() async {
+    if (await store.getSetting(syncCursorKey, null) != null) return true;
+    for (final table in syncTableNames) {
+      if (table == 'accounts' || table == 'categories') continue;
+      if ((await store.all(table)).isNotEmpty) return true;
+    }
+    final accounts = await store.all('accounts');
+    if (accounts.length != _defaultAccountColors.length) return true;
+    for (final record in accounts) {
+      final expected = _defaultAccountRecord(str(record, 'id'));
+      if (expected == null || !_matchesDefault(record, expected)) return true;
+    }
+    final categories = await store.all('categories');
+    if (categories.length !=
+        _defaultIncomeCategories.length + _defaultExpenseCategories.length) {
+      return true;
+    }
+    for (final record in categories) {
+      final expected = _defaultCategoryRecord(str(record, 'id'));
+      if (expected == null || !_matchesDefault(record, expected)) return true;
+    }
+    return false;
   }
 
   Future<void> _seedIfEmpty() async {
@@ -114,21 +213,10 @@ class AppState extends ChangeNotifier {
     final hasCategories = store.categories.isNotEmpty;
     if (hasAccounts && hasCategories) return;
     final createdAt = nowIso();
-    const accent = <String, String>{
-      'Tunai': '#10b981',
-      'BCA': '#2563eb',
-      'BRI': '#1d4ed8',
-      'Seabank': '#f97316',
-      'Blue BCA': '#0ea5e9',
-      'Bank Jago': '#8b5cf6',
-      'Gopay': '#22c55e',
-      'Shopee Pay': '#f43f5e',
-      'Dana': '#3b82f6',
-    };
-    final accountNames = accent.keys.toList();
     if (!hasAccounts) {
       var order = 1;
-      for (final name in accountNames) {
+      for (final entry in _defaultAccountColors.entries) {
+        final name = entry.key;
         final kind = ['Tunai'].contains(name)
             ? AccountKind.cash
             : ['Gopay', 'Shopee Pay', 'Dana'].contains(name)
@@ -139,7 +227,7 @@ class AppState extends ChangeNotifier {
           name: name,
           kind: kind,
           openingBalance: 0,
-          color: accent[name]!,
+          color: entry.value,
           sortOrder: order++,
           archived: false,
           createdAt: createdAt,
@@ -147,23 +235,8 @@ class AppState extends ChangeNotifier {
       }
     }
     if (!hasCategories) {
-      final income = <String, String>{
-        'Bagi Hasil / Jaga Toko': '#10b981',
-        'Pendapatan Ojol / Gojek': '#22c55e',
-        'Gaji Utama': '#14b8a6',
-        'Lain-lain': '#64748b',
-      };
-      final expense = <String, String>{
-        'Makan / Minum Harian': '#f59e0b',
-        'Kebutuhan Keluarga dan Anak': '#f43f5e',
-        'Tagihan': '#ef4444',
-        'Renovasi Rumah': '#f97316',
-        'Hiburan Keluarga': '#8b5cf6',
-        'Sedekah': '#06b6d4',
-        'Lain-lain': '#64748b',
-      };
       var order = 1;
-      for (final entry in income.entries) {
+      for (final entry in _defaultIncomeCategories.entries) {
         await put('categories', Category(
             id: 'cat-inc-${order}',
             name: entry.key,
@@ -174,7 +247,7 @@ class AppState extends ChangeNotifier {
             createdAt: createdAt).toJson());
       }
       order = 1;
-      for (final entry in expense.entries) {
+      for (final entry in _defaultExpenseCategories.entries) {
         await put('categories', Category(
             id: 'cat-exp-${order}',
             name: entry.key,
@@ -211,7 +284,10 @@ class AppState extends ChangeNotifier {
   Future<void> _afterDataChange() async {
     await store.notifyChanged();
     await _pushWidgetData();
-    if (auth != null && await auth!.loadSession() != null) {
+    if (auth != null &&
+        !_awaitingFirstSyncDecision &&
+        await auth!.loadSession() != null &&
+        await store.getSetting(syncCursorKey, null) != null) {
       await syncEngine.markLocalChanges();
       void syncNowUnawaited() async {
         await syncNow();
@@ -363,112 +439,6 @@ class AppState extends ChangeNotifier {
 
   Future<void> setThemeMode(String? mode) => setSetting(_themeKey, mode);
 
-  Future<bool> isBiometricEnabled() async =>
-      (await store.getSetting(_biometricKey, false)) == true;
-
-  Future<String?> biometricAvailability() async {
-    try {
-      final auth = LocalAuthentication();
-      if (!await auth.isDeviceSupported()) {
-        return 'Kunci layar atau biometrik belum diatur di perangkat.';
-      }
-      // Beberapa perangkat Android (misalnya Xiaomi/HyperOS) mengembalikan daftar
-      // biometrik kosong meski BiometricPrompt tetap tersedia, jadi jangan menolak
-      // hanya karena getAvailableBiometrics() kosong.
-      return null;
-    } catch (_) {
-      return 'Biometrik tidak tersedia di perangkat ini.';
-    }
-  }
-
-  Future<void> setPin(String pin) async {
-    final salt = uuidV4();
-    await store.setSetting(_pinKey, '$salt:${hashPin(pin, salt)}');
-    _pinHashCache = await store.getSetting(_pinKey, null) as String?;
-    notifyListeners();
-  }
-
-  Future<bool> verifyPin(String pin) async {
-    final stored = await store.getSetting(_pinKey, null) as String?;
-    if (stored == null || !stored.contains(':')) return false;
-    final parts = stored.split(':');
-    return hashPin(pin, parts.first) == parts.last;
-  }
-
-  Future<void> removePin() async {
-    await store.deleteSetting(_pinKey);
-    await store.setSetting(_biometricKey, false);
-    _pinHashCache = null;
-    _locked = false;
-    notifyListeners();
-  }
-
-  Future<({bool ok, String? message})> authenticateBiometricDetailed() async {
-    final auth = LocalAuthentication();
-    try {
-      if (!await auth.isDeviceSupported()) {
-        return (ok: false, message: 'Kunci layar atau biometrik belum diatur di perangkat.');
-      }
-      final ok = await auth.authenticate(
-        localizedReason: 'Buka RF Uangku',
-        options: const AuthenticationOptions(
-          biometricOnly: true,
-          stickyAuth: true,
-          useErrorDialogs: false,
-        ),
-      );
-      return (
-        ok: ok,
-        message: ok ? null : 'Sidik jari tidak dikenali atau dibatalkan. Masukkan PIN.'
-      );
-    } on PlatformException catch (e) {
-      final message = switch (e.code) {
-        'NotAvailable' =>
-          'Sidik jari tidak tersedia di perangkat ini. Daftarkan sidik jari di Pengaturan perangkat lalu coba lagi.',
-        'NotEnrolled' =>
-          'Belum ada sidik jari yang terdaftar di perangkat. Daftarkan sidik jari di Pengaturan perangkat.',
-        'LockedOut' || 'PermanentlyLockedOut' =>
-          'Sidik jari terkunci sementara. Coba lagi nanti atau gunakan PIN.',
-        'PasscodeNotSet' => 'Kunci layar perangkat belum diatur.',
-        _ => 'Sidik jari gagal: ${e.message ?? e.code}. Gunakan PIN sebagai alternatif.',
-      };
-      if (e.code == 'NotAvailable' || e.code == 'NotEnrolled') {
-        try {
-          final fallback = await auth.authenticate(
-            localizedReason: 'Buka RF Uangku dengan kunci layar',
-            options: const AuthenticationOptions(
-              biometricOnly: false,
-              stickyAuth: true,
-              useErrorDialogs: false,
-            ),
-          );
-          if (fallback) return (ok: true, message: null);
-        } catch (_) {}
-      }
-      return (ok: false, message: '$message Gunakan PIN sebagai alternatif.');
-    } catch (_) {
-      return (
-        ok: false,
-        message: 'Biometrik tidak tersedia di perangkat ini. Gunakan PIN sebagai alternatif.'
-      );
-    }
-  }
-
-  Future<bool> authenticateBiometric() async =>
-      (await authenticateBiometricDetailed()).ok;
-
-  Future<void> unlock() async {
-    _locked = false;
-    notifyListeners();
-  }
-
-  Future<void> lock() async {
-    if (hasPin) {
-      _locked = true;
-      notifyListeners();
-    }
-  }
-
   List<PendingNotifTx> _pendingBankNotif = const [];
   List<PendingNotifTx> get pendingBankNotif => _pendingBankNotif;
 
@@ -542,7 +512,12 @@ class AppState extends ChangeNotifier {
         return error;
       }
       _syncError = null;
-      notifyListeners();
+      if (await hasLocalUserData()) {
+        _awaitingFirstSyncDecision = true;
+        syncConfirmPending.value = true;
+        notifyListeners();
+        return 'Data lokal ditemukan. Pilih data cloud atau pertahankan data lokal.';
+      }
       await syncNow();
       return null;
     } catch (e) {
@@ -553,10 +528,24 @@ class AppState extends ChangeNotifier {
     }
   }
 
+  Future<void> acceptCloudSync() async {
+    _awaitingFirstSyncDecision = false;
+    syncConfirmPending.value = false;
+    await syncNow();
+  }
+
+  Future<void> keepLocalData() async {
+    _awaitingFirstSyncDecision = false;
+    syncConfirmPending.value = false;
+    notifyListeners();
+  }
+
   Future<void> disconnectGoogle() async {
     await auth?.signOut();
     await syncEngine.resetLocalState();
     await store.deleteSetting(lastSyncSetting);
+    _awaitingFirstSyncDecision = false;
+    syncConfirmPending.value = false;
     _lastSyncAt = null;
     notifyListeners();
   }

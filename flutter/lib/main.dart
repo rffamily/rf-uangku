@@ -9,7 +9,6 @@ import 'app_state.dart';
 import 'models.dart' hide ThemeMode;
 import 'notifications.dart';
 import 'screens/dashboard.dart';
-import 'screens/lock.dart';
 import 'screens/planning.dart';
 import 'screens/reports.dart';
 import 'screens/settings.dart';
@@ -116,6 +115,7 @@ class RfUangkuApp extends StatefulWidget {
   const RfUangkuApp({required this.state, super.key});
   final AppState state;
   static final messengerKey = GlobalKey<ScaffoldMessengerState>();
+  static final navigatorKey = GlobalKey<NavigatorState>();
 
   @override
   State<RfUangkuApp> createState() => _RfUangkuAppState();
@@ -125,20 +125,61 @@ class _RfUangkuAppState extends State<RfUangkuApp> with WidgetsBindingObserver {
   String? _themePreference;
   bool _reminderEnabled = true;
   String _reminderTime = '20:00';
+  bool _syncDialogOpen = false;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     widget.state.addListener(_onStateChanged);
+    widget.state.syncConfirmPending.addListener(_onSyncConfirmChanged);
     _loadPreferences();
+    _onSyncConfirmChanged();
   }
 
   @override
   void dispose() {
     widget.state.removeListener(_onStateChanged);
+    widget.state.syncConfirmPending.removeListener(_onSyncConfirmChanged);
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
+  }
+
+  void _onSyncConfirmChanged() {
+    if (!widget.state.syncConfirmPending.value || _syncDialogOpen) return;
+    _syncDialogOpen = true;
+    final context = RfUangkuApp.navigatorKey.currentContext;
+    if (context == null) {
+      _syncDialogOpen = false;
+      return;
+    }
+    showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Data lokal ditemukan'),
+        content: const Text(
+          'Perangkat ini sudah memiliki data. Sinkronisasi pertama akan mengambil data dari cloud '
+          'dan dapat menimpa data lokal. Simpan data lokal atau sinkronkan dari cloud?',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () {
+              Navigator.pop(dialogContext);
+              widget.state.keepLocalData();
+            },
+            child: const Text('Simpan data lokal'),
+          ),
+          FilledButton(
+            onPressed: () {
+              Navigator.pop(dialogContext);
+              widget.state.acceptCloudSync();
+            },
+            child: const Text('Sinkronkan dari cloud'),
+          ),
+        ],
+      ),
+    ).whenComplete(() => _syncDialogOpen = false);
   }
 
   @override
@@ -175,13 +216,12 @@ class _RfUangkuAppState extends State<RfUangkuApp> with WidgetsBindingObserver {
     return MaterialApp(
       title: appName,
       debugShowCheckedModeBanner: false,
+      navigatorKey: RfUangkuApp.navigatorKey,
       scaffoldMessengerKey: RfUangkuApp.messengerKey,
       theme: buildTheme(dark: false),
       darkTheme: buildTheme(dark: true),
       themeMode: _themeMode,
-      home: widget.state.locked
-          ? LockScreen(state: widget.state)
-          : HomeShell(state: widget.state),
+      home: HomeShell(state: widget.state),
     );
   }
 }
@@ -273,11 +313,6 @@ class _HomeShellState extends State<HomeShell> {
                 ),
               ),
             ),
-          IconButton(
-            tooltip: 'Kunci aplikasi',
-            onPressed: widget.state.hasPin ? widget.state.lock : null,
-            icon: const Icon(Icons.lock_outlined),
-          ),
         ],
       ),
       body: SafeArea(

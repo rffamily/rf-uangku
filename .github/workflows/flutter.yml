@@ -146,6 +146,6 @@ jobs:
           NOTES="Versi ${VERSION}+${BUILD} (rilis flutter-v${VERSION}-${GITHUB_RUN_NUMBER})"$'\n\n'"$NOTES"
           gh release create "flutter-v${VERSION}-${GITHUB_RUN_NUMBER}" \
             rf-uangku-flutter.apk rf-uangku-flutter-arm64.apk SHA256SUMS.txt \
-            --title "RF Uangku Flutter v${VERSION} (#${GITHUB_RUN_NUMBER})" \
+            --title "RF Uangku Flutter ${VERSION}+${BUILD} (#${GITHUB_RUN_NUMBER})" \
             --latest \
             --notes "$NOTES"

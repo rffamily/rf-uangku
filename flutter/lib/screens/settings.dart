@@ -37,12 +37,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
   @override
   Widget build(BuildContext context) {
     final groups = <String, List<Widget>>{
-      'Akun & Keamanan': [
+      'Profil & Tampilan': [
         _profileCard(),
-        _securityCard(),
-      ],
-      'Tampilan & Notifikasi': [
         _themeCard(),
+      ],
+      'Notifikasi & Otomatisasi': [
         _notificationCard(),
         _widgetCard(),
         _bankNotifCard(),
@@ -60,10 +59,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
       ],
     };
     final keywords = <String, List<String>>{
-      'Akun & Keamanan': ['profil', 'nama', 'keamanan', 'pin', 'biometrik', 'sidik jari', 'kunci'],
-      'Tampilan & Notifikasi': ['tema', 'tampilan', 'notifikasi', 'pengingat', 'widget', 'bank'],
-      'AI & Sinkronisasi': ['ai', 'groq', 'sinkron', 'supabase', 'google', 'cloud'],
-      'Data & Aplikasi': ['backup', 'cadangan', 'pulihkan', 'rekening', 'kategori', 'sampah', 'tentang', 'versi', 'ekspor', 'pembaruan', 'update', 'apk'],
+      'Profil & Tampilan': ['profil', 'nama', 'tampilan', 'tema', 'terang', 'gelap', 'sistem'],
+      'Notifikasi & Otomatisasi': ['notifikasi', 'pengingat', 'widget', 'bank', 'e-wallet', 'transaksi'],
+      'AI & Sinkronisasi': ['ai', 'groq', 'sinkron', 'supabase', 'google', 'cloud', 'struk'],
+      'Data & Aplikasi': ['pembaruan', 'update', 'apk', 'versi', 'backup', 'cadangan', 'pulihkan', 'rekening', 'kategori', 'favorit', 'sampah', 'tentang'],
     };
     final filtered = <String, List<Widget>>{};
     for (final entry in groups.entries) {
@@ -127,107 +126,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
       },
     );
   }
-
-  Widget _securityCard() => FutureBuilder<bool>(
-        future: widget.state.isBiometricEnabled(),
-        builder: (context, bio) => SectionCard(
-          title: 'Keamanan',
-          subtitle: widget.state.hasPin ? 'PIN aktif' : 'Belum ada PIN',
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                title: Text(widget.state.hasPin ? 'Ubah PIN' : 'Pasang PIN'),
-                subtitle: const Text('Kunci aplikasi saat dibuka'),
-                onTap: () async {
-                  final current = widget.state.hasPin
-                      ? await askText(context,
-                          title: 'PIN saat ini',
-                          label: 'PIN',
-                          obscure: true,
-                          numeric: true)
-                      : '';
-                  if (widget.state.hasPin && current == null) return;
-                  if (widget.state.hasPin && !await widget.state.verifyPin(current!)) {
-                    showMessage(context, 'PIN saat ini salah.', error: true);
-                    return;
-                  }
-                  final pin = await askText(context,
-                      title: 'PIN baru (minimal 4 angka, tanpa batas panjang)',
-                      label: 'PIN',
-                      obscure: true,
-                      numeric: true);
-                  if (pin == null) return;
-                  if (!RegExp(r'^\d{4,}$').hasMatch(pin)) {
-                    showMessage(context, 'PIN harus minimal 4 angka.', error: true);
-                    return;
-                  }
-                  final confirm = await askText(context,
-                      title: 'Ulangi PIN baru',
-                      label: 'PIN',
-                      obscure: true,
-                      numeric: true);
-                  if (confirm != pin) {
-                    showMessage(context, 'PIN tidak sama.', error: true);
-                    return;
-                  }
-                  await widget.state.setPin(pin);
-                  showMessage(context, 'PIN tersimpan.');
-                },
-              ),
-              if (widget.state.hasPin) ...[
-                SwitchListTile(
-                  contentPadding: EdgeInsets.zero,
-                  title: const Text('Buka dengan sidik jari'),
-                  subtitle: const Text('Gunakan biometrik perangkat'),
-                  value: bio.data == true,
-                  onChanged: (value) async {
-                    if (value) {
-                      final unavailable = await widget.state.biometricAvailability();
-                      if (unavailable != null) {
-                        showMessage(context, unavailable, error: true);
-                        return;
-                      }
-                      final result = await widget.state.authenticateBiometricDetailed();
-                      if (!result.ok) {
-                        showMessage(
-                          context,
-                          result.message ??
-                              'Biometrik gagal atau dibatalkan. Pastikan sidik jari sudah terdaftar di perangkat.',
-                          error: true,
-                        );
-                        return;
-                      }
-                    }
-                    await widget.state.setSetting('biometric', value);
-                    setState(() {});
-                  },
-                ),
-                OutlinedButton(
-                  onPressed: () => widget.state.lock(),
-                  child: const Text('Kunci sekarang'),
-                ),
-                const SizedBox(height: 8),
-                OutlinedButton(
-                  style: OutlinedButton.styleFrom(
-                      foregroundColor: Theme.of(context).colorScheme.error),
-                  onPressed: () async {
-                    if (await confirmAction(context,
-                        title: 'Hapus PIN?',
-                        message: 'Aplikasi tidak lagi dikunci saat dibuka.',
-                        dangerous: true)) {
-                      await widget.state.removePin();
-                      showMessage(context, 'PIN dihapus.');
-                    }
-                  },
-                  child: const Text('Hapus PIN'),
-                ),
-              ],
-            ],
-          ),
-        ),
-      );
 
   Widget _themeCard() => FutureBuilder<String?>(
         future: widget.state.themeMode,
@@ -644,7 +542,29 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   FilledButton.icon(
                     onPressed: widget.state.syncing
                         ? null
-                        : () => widget.state.syncNow(),
+                        : () async {
+                            final firstSync = await widget.state.store
+                                    .getSetting(syncCursorKey, null) ==
+                                null;
+                            final hasLocal = firstSync
+                                ? await widget.state.hasLocalUserData()
+                                : false;
+                            if (!context.mounted) return;
+                            if (firstSync) {
+                              if (hasLocal &&
+                                  !await confirmAction(
+                                    context,
+                                    title: 'Sinkronkan dari cloud?',
+                                    message:
+                                        'Sinkronisasi pertama akan mengambil data dari cloud dan dapat menimpa data lokal di perangkat ini.',
+                                    confirmLabel: 'Sinkronkan',
+                                    dangerous: true,
+                                  )) {
+                                return;
+                              }
+                            }
+                            await widget.state.syncNow();
+                          },
                     icon: const Icon(Icons.sync),
                     label: Text(widget.state.syncing
                         ? 'Menyinkronkan...'

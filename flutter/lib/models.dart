@@ -2,7 +2,7 @@ import 'dart:convert';
 
 const String appName = 'RF Uangku';
 const String appTagline = 'Kelola uang, tenang hidupmu.';
-const String appVersion = '1.4.5';
+const String appVersion = '1.4.6';
 const String budgetLegacyMonth = '0000-00';
 const String defaultProfileName = 'RF';
 const String defaultGroqModel = 'llama-3.3-70b-versatile';
