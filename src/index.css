@@ -12,7 +12,14 @@
     /* Tinggi status bar / navigation bar Android (aplikasi native); 0 di web. */
     --inset-top: 0px;
     --inset-bottom: 0px;
+    /* Aksen latar per bagian (kanal RGB); diganti lewat data-section di <html>. */
+    --accent: 16 185 129;
   }
+
+  html[data-section="transactions"] { --accent: 14 165 233; }
+  html[data-section="planning"] { --accent: 139 92 246; }
+  html[data-section="reports"] { --accent: 245 158 11; }
+  html[data-section="settings"] { --accent: 20 184 166; }
 
   body {
     padding-top: var(--inset-top);
@@ -109,12 +116,16 @@
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    /* Satu aksen hijau (uang bertambah); warna lain hidup di kartu fungsi, bukan di latar. */
-    background: radial-gradient(60rem 40rem at 10% -5%, rgb(16 185 129 / 0.24), transparent 60%);
+    /* Satu aksen per bagian aplikasi (hijau di Dashboard, biru Transaksi, ungu Rencana, kuning Laporan, teal Pengaturan): pengguna selalu tahu sedang di mana. */
+    background:
+      radial-gradient(60rem 40rem at 10% -5%, rgb(var(--accent) / 0.26), transparent 60%),
+      radial-gradient(44rem 30rem at 100% 100%, rgb(var(--accent) / 0.12), transparent 60%);
   }
 
   .dark body::before {
-    background: radial-gradient(60rem 40rem at 10% -5%, rgb(16 185 129 / 0.22), transparent 60%);
+    background:
+      radial-gradient(60rem 40rem at 10% -5%, rgb(var(--accent) / 0.24), transparent 60%),
+      radial-gradient(44rem 30rem at 100% 100%, rgb(var(--accent) / 0.1), transparent 60%);
   }
 }
 
@@ -218,6 +229,26 @@
   .dark .glass.tone-violet {
     background: linear-gradient(135deg, rgb(139 92 246 / 0.26), rgb(139 92 246 / 0.07) 70%), linear-gradient(135deg, rgb(15 23 42 / 0.84), rgb(15 23 42 / 0.8));
     border-color: rgb(139 92 246 / 0.42);
+  }
+}
+
+@layer components {
+  /* Tint lembut untuk baris daftar (transaksi): jenis uang terbaca sekilas tanpa menutupi teks. */
+  .glass.tint-emerald {
+    background: linear-gradient(135deg, rgb(16 185 129 / 0.1), rgb(16 185 129 / 0.03) 70%), linear-gradient(135deg, rgb(255 255 255 / 0.92), rgb(255 255 255 / 0.88));
+    border-color: rgb(16 185 129 / 0.24);
+  }
+  .dark .glass.tint-emerald {
+    background: linear-gradient(135deg, rgb(16 185 129 / 0.16), rgb(16 185 129 / 0.04) 70%), linear-gradient(135deg, rgb(15 23 42 / 0.86), rgb(15 23 42 / 0.82));
+    border-color: rgb(16 185 129 / 0.3);
+  }
+  .glass.tint-rose {
+    background: linear-gradient(135deg, rgb(244 63 94 / 0.1), rgb(244 63 94 / 0.03) 70%), linear-gradient(135deg, rgb(255 255 255 / 0.92), rgb(255 255 255 / 0.88));
+    border-color: rgb(244 63 94 / 0.24);
+  }
+  .dark .glass.tint-rose {
+    background: linear-gradient(135deg, rgb(244 63 94 / 0.16), rgb(244 63 94 / 0.04) 70%), linear-gradient(135deg, rgb(15 23 42 / 0.86), rgb(15 23 42 / 0.82));
+    border-color: rgb(244 63 94 / 0.3);
   }
 }
 

@@ -1,6 +1,7 @@
 import { NavLink } from 'react-router-dom'
 import { NAV_ITEMS } from './nav'
 import { cn } from '../../lib/utils'
+import { SECTION_ACTIVE, SECTION_ICON } from './navTone'
 
 /** Bilah navigasi mengambang berbentuk kapsul dengan efek kaca. */
 export function BottomNav() {
@@ -17,13 +18,17 @@ export function BottomNav() {
                 cn(
                   'flex flex-col items-center gap-0.5 rounded-full px-1 py-2 text-[10px] font-semibold transition',
                   isActive
-                    ? 'bg-emerald-500/20 text-emerald-700 shadow-[inset_0_1px_0_rgb(255_255_255/0.5)] dark:bg-emerald-400/20 dark:text-emerald-300'
-                    : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200',
+                    ? SECTION_ACTIVE[item.tone]
+                    : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200',
                 )
               }
             >
-              <Icon className="h-5 w-5" />
-              {item.shortLabel}
+              {({ isActive }: { isActive: boolean }) => (
+                <>
+                  <Icon className={cn('h-5 w-5', !isActive && SECTION_ICON[item.tone])} aria-hidden="true" />
+                  {item.shortLabel}
+                </>
+              )}
             </NavLink>
           )
         })}

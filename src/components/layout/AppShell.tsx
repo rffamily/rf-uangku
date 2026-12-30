@@ -1,9 +1,10 @@
 import { Suspense, useEffect } from 'react'
-import { Link, Outlet } from 'react-router-dom'
+import { Link, Outlet, useLocation } from 'react-router-dom'
 import { Plus } from 'lucide-react'
 import { Sidebar } from './Sidebar'
 import { BottomNav } from './BottomNav'
 import { Topbar } from './Topbar'
+import { sectionOf } from './nav'
 import { PageLoader } from '../ui/PageLoader'
 import { OfflineBanner } from '../pwa/OfflineBanner'
 import { useRecurringRunner } from '../../hooks/useRecurringRunner'
@@ -18,10 +19,15 @@ import { startAutoSync } from '../../lib/sync/controller'
 import { purgeExpiredTrash } from '../../db/transactions'
 
 export function AppShell() {
+  const { pathname } = useLocation()
   useRecurringRunner()
   useBudgetAlerts()
   useBillReminders()
   useDailyReminder()
+  // Aksen latar mengikuti bagian yang sedang dibuka (lihat --accent di index.css).
+  useEffect(() => {
+    document.documentElement.dataset.section = sectionOf(pathname)
+  }, [pathname])
   useEffect(() => {
     void startAutoSync()
     void purgeExpiredTrash().catch(() => undefined)

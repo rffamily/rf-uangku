@@ -28,6 +28,16 @@ interface SettingsShellProps {
   top?: ReactNode
 }
 
+/** Satu warna per grup pengaturan (berulang bila grup lebih banyak): memudahkan menemukan grup dengan sekali lihat. */
+const GROUP_TONES = [
+  { row: 'md:bg-emerald-50 md:dark:bg-emerald-950/50', on: 'bg-emerald-600 text-white', off: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300' },
+  { row: 'md:bg-sky-50 md:dark:bg-sky-950/50', on: 'bg-sky-600 text-white', off: 'bg-sky-100 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300' },
+  { row: 'md:bg-violet-50 md:dark:bg-violet-950/50', on: 'bg-violet-600 text-white', off: 'bg-violet-100 text-violet-700 dark:bg-violet-950/60 dark:text-violet-300' },
+  { row: 'md:bg-amber-50 md:dark:bg-amber-950/50', on: 'bg-amber-600 text-white', off: 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300' },
+  { row: 'md:bg-rose-50 md:dark:bg-rose-950/50', on: 'bg-rose-600 text-white', off: 'bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300' },
+  { row: 'md:bg-teal-50 md:dark:bg-teal-950/50', on: 'bg-teal-600 text-white', off: 'bg-teal-100 text-teal-700 dark:bg-teal-950/60 dark:text-teal-300' },
+] as const
+
 const LAST_GROUP_KEY = 'rf-uangku:settings-group'
 
 function readLastGroup(): string | null {
@@ -179,8 +189,9 @@ export function SettingsShell({ groups, targetId, top }: SettingsShellProps) {
               mobileOpen && 'hidden md:block',
             )}
           >
-            {groups.map((group) => {
+            {groups.map((group, index) => {
               const isActive = group.id === active.id
+              const tone = GROUP_TONES[index % GROUP_TONES.length]
               return (
                 <button
                   key={group.id}
@@ -190,16 +201,14 @@ export function SettingsShell({ groups, targetId, top }: SettingsShellProps) {
                   className={cn(
                     'flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left transition',
                     isActive
-                      ? 'md:bg-emerald-50 md:dark:bg-emerald-950/50'
+                      ? tone.row
                       : 'hover:bg-slate-50 dark:hover:bg-slate-800/60',
                   )}
                 >
                   <span
                     className={cn(
                       'flex h-10 w-10 shrink-0 items-center justify-center rounded-xl',
-                      isActive
-                        ? 'bg-emerald-600 text-white md:bg-emerald-600'
-                        : 'bg-emerald-50 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-300',
+                      isActive ? tone.on : tone.off,
                     )}
                   >
                     {group.icon}

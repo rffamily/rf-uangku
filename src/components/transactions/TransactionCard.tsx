@@ -18,7 +18,7 @@ export function TransactionCard({ transaction, onEdit, onDelete }: TransactionCa
   const isIncome = transaction.type === 'income'
 
   return (
-    <div className="rounded-xl glass p-3.5">
+    <div className={cn('rounded-xl glass p-3.5', isIncome ? 'tint-emerald' : 'tint-rose')}>
       <div className="flex items-start gap-3">
         <EntityIcon
           icon={transaction.categoryIcon}
@@ -38,10 +38,10 @@ export function TransactionCard({ transaction, onEdit, onDelete }: TransactionCa
             </div>
             <p
               className={cn(
-                'shrink-0 text-sm font-bold',
+                'shrink-0 rounded-lg px-2 py-0.5 text-sm font-bold',
                 isIncome
-                  ? 'text-emerald-600 dark:text-emerald-400'
-                  : 'text-rose-600 dark:text-rose-400',
+                  ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-200'
+                  : 'bg-rose-100 text-rose-800 dark:bg-rose-950/70 dark:text-rose-200',
               )}
             >
               {formatSignedRupiah(transaction.amount, transaction.type)}
