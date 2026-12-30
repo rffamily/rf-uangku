@@ -54,7 +54,7 @@ export function SyncIndicator() {
       aria-label={label}
       title={label}
       className={cn(
-        'flex h-9 w-9 items-center justify-center rounded-xl transition hover:bg-slate-100 dark:hover:bg-slate-800',
+        'hit-44 flex h-9 w-9 items-center justify-center rounded-xl transition hover:bg-slate-100 dark:hover:bg-slate-800',
         toneClass[tone],
       )}
     >

@@ -152,7 +152,7 @@ export function ReportsPage() {
               onClick={() => setPreset(option.value)}
               className={`rounded-xl px-3 py-2 text-xs font-semibold transition ${
                 preset === option.value
-                  ? 'bg-emerald-600 text-white shadow-sm'
+                  ? 'btn-accent shadow-sm'
                   : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700'
               }`}
             >
@@ -320,7 +320,7 @@ const toneClasses: Record<ReportStatProps['tone'], string> = {
 function ReportStat({ label, value, tone, prefix = '', isCount }: ReportStatProps) {
   return (
     <div className="rounded-2xl glass p-3.5">
-      <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-500">
+      <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-500">
         {label}
       </p>
       <p className={`mt-1.5 text-base font-extrabold tracking-tight sm:text-lg ${toneClasses[tone]}`}>

@@ -20,7 +20,7 @@ export function Sidebar() {
 
       <Link
         to="/transactions?new=1"
-        className="mt-6 flex h-11 items-center justify-center gap-2 rounded-xl bg-emerald-600 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700"
+        className="mt-6 flex h-11 items-center justify-center gap-2 rounded-xl btn-accent text-sm font-semibold shadow-sm transition"
       >
         <Plus className="h-4 w-4" />
         Tambah Transaksi

@@ -13,7 +13,7 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variants: Record<Variant, string> = {
   primary:
-    'bg-emerald-600 text-white shadow-sm hover:bg-emerald-700 active:bg-emerald-800 dark:bg-emerald-500 dark:hover:bg-emerald-600',
+    'btn-accent shadow-sm',
   secondary:
     'bg-slate-100 text-slate-900 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700',
   outline:
@@ -25,10 +25,10 @@ const variants: Record<Variant, string> = {
 }
 
 const sizes: Record<Size, string> = {
-  sm: 'h-9 px-3 text-sm',
+  sm: 'h-10 px-3 text-sm',
   md: 'h-11 px-4 text-sm',
   lg: 'h-12 px-5 text-base',
-  icon: 'h-10 w-10',
+  icon: 'h-11 w-11',
 }
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(

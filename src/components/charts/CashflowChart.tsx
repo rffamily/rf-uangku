@@ -15,6 +15,7 @@ import { CHART_COLORS } from '../../lib/constants'
 import { formatCompactRupiah, formatRupiah } from '../../lib/format'
 import { cn } from '../../lib/utils'
 import { EmptyState } from '../ui/EmptyState'
+import { chartTooltipStyle } from '../../lib/chartTheme'
 
 interface CashflowChartProps {
   data: TrendPoint[]
@@ -112,14 +113,7 @@ export function CashflowChart({
                     formatRupiah(Number(value)),
                     seriesNames[String(name)] ?? String(name),
                   ]}
-                  contentStyle={{
-                    borderRadius: 12,
-                    border: `1px solid ${isDark ? '#1e293b' : '#e2e8f0'}`,
-                    background: isDark ? '#0f172a' : '#ffffff',
-                    color: isDark ? '#f1f5f9' : '#0f172a',
-                    fontSize: 12,
-                    boxShadow: '0 10px 25px rgba(15,23,42,0.12)',
-                  }}
+                  contentStyle={chartTooltipStyle(isDark)}
                   labelStyle={{ fontWeight: 700, marginBottom: 4 }}
                 />
                 <Bar

@@ -308,8 +308,8 @@ export function KprSection() {
                     >
                       <td className="px-2 py-1.5 text-left">
                         {row.month}
-                        {row.month <= paid && <span className="ml-1 text-[10px] font-semibold text-emerald-600">lunas</span>}
-                        <span className="ml-1 text-[10px] text-slate-500 dark:text-slate-400">
+                        {row.month <= paid && <span className="ml-1 text-[11px] font-semibold text-emerald-600">lunas</span>}
+                        <span className="ml-1 text-[11px] text-slate-500 dark:text-slate-400">
                           {formatDate(monthDate(startMonth, row.month), 'MMM yy')}
                         </span>
                       </td>

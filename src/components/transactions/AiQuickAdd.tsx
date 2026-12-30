@@ -160,7 +160,7 @@ export function AiQuickAdd({ accounts, categories, onApply, onApplyTransfer }: A
             key={example}
             type="button"
             onClick={() => setText(example)}
-            className="rounded-full bg-white px-2 py-1 text-[10px] font-medium text-emerald-700 ring-1 ring-emerald-200 transition hover:bg-emerald-50 dark:bg-slate-900 dark:text-emerald-300 dark:ring-emerald-900"
+            className="rounded-full bg-white px-2 py-1 text-[11px] font-medium text-emerald-700 ring-1 ring-emerald-200 transition hover:bg-emerald-50 dark:bg-slate-900 dark:text-emerald-300 dark:ring-emerald-900"
           >
             {example}
           </button>

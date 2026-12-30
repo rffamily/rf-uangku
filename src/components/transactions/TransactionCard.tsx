@@ -52,7 +52,7 @@ export function TransactionCard({ transaction, onEdit, onDelete }: TransactionCa
               {transaction.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-md bg-emerald-50 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300"
+                  className="rounded-md bg-emerald-50 px-1.5 py-0.5 text-[11px] font-semibold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300"
                 >
                   #{tag}
                 </span>

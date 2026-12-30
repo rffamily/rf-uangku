@@ -359,7 +359,7 @@ export function AiChatModal({
                   </p>
                   <span
                     className={cn(
-                      'rounded-full px-2 py-0.5 text-[10px] font-bold',
+                      'rounded-full px-2 py-0.5 text-[11px] font-bold',
                       draft.type === 'income'
                         ? 'bg-sky-100 text-sky-700 dark:bg-sky-950 dark:text-sky-300'
                         : 'bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300',
@@ -423,7 +423,7 @@ export function AiChatModal({
                   <p className="text-xs font-bold uppercase tracking-wide text-sky-700 dark:text-sky-300">
                     Draft transfer
                   </p>
-                  <span className="rounded-full bg-sky-100 px-2 py-0.5 text-[10px] font-bold text-sky-700 dark:bg-sky-950 dark:text-sky-300">
+                  <span className="rounded-full bg-sky-100 px-2 py-0.5 text-[11px] font-bold text-sky-700 dark:bg-sky-950 dark:text-sky-300">
                     Transfer
                   </span>
                 </div>

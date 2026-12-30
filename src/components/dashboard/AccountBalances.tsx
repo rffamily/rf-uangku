@@ -54,7 +54,7 @@ export function AccountBalances({ accounts }: AccountBalancesProps) {
                   {account.name}
                 </p>
               </div>
-              <p className="text-[10px] font-medium text-slate-500 dark:text-slate-500">
+              <p className="text-[11px] font-medium text-slate-500 dark:text-slate-500">
                 {kindLabel[account.kind]}
               </p>
             </div>

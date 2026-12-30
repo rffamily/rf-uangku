@@ -49,7 +49,7 @@ export function SummaryCards({
             icon={<Scale className="h-3.5 w-3.5" />}
           />
         </div>
-        <p className="mt-2 text-[10px] font-medium text-emerald-50/90">{monthLabel}</p>
+        <p className="mt-2 text-[11px] font-medium text-emerald-50/90">{monthLabel}</p>
       </div>
     </div>
   )
@@ -68,7 +68,7 @@ function Stat({
 }) {
   return (
     <div className={`min-w-0 rounded-xl px-2.5 py-2 ${tone}`}>
-      <p className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wide text-emerald-50">
+      <p className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wide text-emerald-50">
         {icon}
         {label}
       </p>

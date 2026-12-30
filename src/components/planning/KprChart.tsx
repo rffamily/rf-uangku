@@ -3,9 +3,10 @@ import { useTheme } from '../../contexts/ThemeContext'
 import { CHART_COLORS } from '../../lib/constants'
 import { formatCompactRupiah, formatRupiah } from '../../lib/format'
 import type { KprYear } from '../../lib/kpr'
+import { chartTooltipStyle } from '../../lib/chartTheme'
 
-const PRINCIPAL_COLOR = '#10b981'
-const INTEREST_COLOR = '#f43f5e'
+const PRINCIPAL_COLOR = CHART_COLORS.income
+const INTEREST_COLOR = CHART_COLORS.expense
 const names: Record<string, string> = { principal: 'Pokok', interest: 'Bunga' }
 
 /** Batang bertumpuk per tahun: bagian pokok dan bagian bunga dari total cicilan setahun. */
@@ -41,13 +42,7 @@ export function KprChart({ data }: { data: KprYear[] }) {
             <Tooltip
               cursor={{ fill: isDark ? 'rgba(148,163,184,0.08)' : 'rgba(100,116,139,0.06)' }}
               formatter={(value, name) => [formatRupiah(Number(value)), names[String(name)] ?? String(name)]}
-              contentStyle={{
-                borderRadius: 12,
-                border: `1px solid ${isDark ? '#1e293b' : '#e2e8f0'}`,
-                background: isDark ? '#0f172a' : '#ffffff',
-                color: isDark ? '#f1f5f9' : '#0f172a',
-                fontSize: 12,
-              }}
+              contentStyle={chartTooltipStyle(isDark)}
               labelStyle={{ fontWeight: 700, marginBottom: 4 }}
             />
             <Bar dataKey="principal" name="principal" stackId="kpr" fill={PRINCIPAL_COLOR} maxBarSize={22} />

@@ -16,6 +16,7 @@ import { todayISO } from '../../lib/dates'
 import { formatCompactRupiah, formatRupiah } from '../../lib/format'
 import { netWorthSeries, trimLeadingEmpty } from '../../lib/networth'
 import { cn } from '../../lib/utils'
+import { chartTooltipStyle } from '../../lib/chartTheme'
 
 interface NetWorthCardProps {
   accounts: Account[]
@@ -114,13 +115,7 @@ export function NetWorthCard({
             />
             <Tooltip
               formatter={(value) => [formatRupiah(Number(value)), 'Kekayaan bersih']}
-              contentStyle={{
-                borderRadius: 12,
-                border: `1px solid ${isDark ? '#1e293b' : '#e2e8f0'}`,
-                background: isDark ? '#0f172a' : '#ffffff',
-                color: isDark ? '#f1f5f9' : '#0f172a',
-                fontSize: 12,
-              }}
+              contentStyle={chartTooltipStyle(isDark)}
               labelStyle={{ fontWeight: 700, marginBottom: 4 }}
             />
             <Area

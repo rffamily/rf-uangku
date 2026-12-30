@@ -882,7 +882,7 @@ export function SettingsPage() {
                           <p className="truncate text-xs font-semibold text-slate-800 dark:text-slate-100">
                             {model.id}
                           </p>
-                          <p className="mt-0.5 text-[10px] text-slate-500 dark:text-slate-400">
+                          <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
                             {model.ownedBy ? `${model.ownedBy} · ` : ''}
                             {model.contextWindow
                               ? `${Math.round(model.contextWindow / 1000)}k context`
@@ -892,7 +892,7 @@ export function SettingsPage() {
                         {selected ? (
                           <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
                         ) : (
-                          <span className="shrink-0 text-[10px] font-bold text-emerald-600 dark:text-emerald-400">
+                          <span className="shrink-0 text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
                             Pakai
                           </span>
                         )}
@@ -1424,7 +1424,7 @@ function MiniStat({ label, value, icon }: MiniStatProps) {
         {icon}
       </span>
       <div>
-        <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-500">
+        <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-500">
           {label}
         </p>
         <p className="text-lg font-extrabold text-slate-800 dark:text-slate-100">{value}</p>
