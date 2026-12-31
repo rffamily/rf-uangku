@@ -1,10 +1,12 @@
-import { Search, X } from 'lucide-react'
+import { useState } from 'react'
+import { Search, SlidersHorizontal, X } from 'lucide-react'
 import type { Account, Category, ReportType } from '../../types'
 import type { TagCount } from '../../lib/tags'
 import { Input } from '../ui/Input'
 import { Select } from '../ui/Select'
 import { Button } from '../ui/Button'
 import { categoryLabel, groupIdSet } from '../../lib/categoryTree'
+import { cn } from '../../lib/utils'
 
 export interface TransactionFilterState {
   search: string
@@ -37,6 +39,17 @@ export function TransactionFilters({
       : categories.filter((category) => category.type === filters.type)
 
   const groups = groupIdSet(categories)
+  // Di HP hanya kolom cari yang selalu tampil; sisanya dilipat agar daftar transaksi tidak terdorong ke bawah.
+  const [open, setOpen] = useState(false)
+  const activeCount = [
+    filters.type !== 'all',
+    filters.accountId !== 'all',
+    filters.categoryId !== 'all',
+    filters.dateFrom !== '',
+    filters.dateTo !== '',
+    filters.tag !== 'all',
+  ].filter(Boolean).length
+  const showFooter = open || activeCount > 0 || filters.search !== ''
 
   function update(patch: Partial<TransactionFilterState>) {
     onChange({ ...filters, ...patch })
@@ -66,6 +79,21 @@ export function TransactionFilters({
             leftIcon={<Search className="h-4 w-4" />}
           />
         </div>
+        <div className="sm:hidden">
+          <Button
+            type="button"
+            variant="outline"
+            className="w-full"
+            aria-expanded={open}
+            aria-controls="filter-lanjutan"
+            onClick={() => setOpen((value) => !value)}
+          >
+            <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
+            {open ? 'Sembunyikan filter' : 'Filter lainnya'}
+            {activeCount > 0 ? ` (${activeCount} aktif)` : ''}
+          </Button>
+        </div>
+        <div id="filter-lanjutan" className={cn('sm:contents', open ? 'contents' : 'hidden')}>
         <Select
           label="Jenis"
           value={filters.type}
@@ -135,8 +163,9 @@ export function TransactionFilters({
             onChange={(event) => update({ dateTo: event.target.value })}
           />
         </div>
+        </div>
       </div>
-      <div className="mt-3 flex items-center justify-between">
+      <div className={cn('mt-3 items-center justify-between', showFooter ? 'flex' : 'hidden sm:flex')}>
         <p className="text-[11px] text-slate-500 dark:text-slate-500">
           Filter tanggal memakai format tanggal transaksi.
         </p>

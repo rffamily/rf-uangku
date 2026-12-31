@@ -107,7 +107,7 @@ export function BudgetSection() {
 
   return (
     <div className="space-y-4">
-      <section className="rounded-2xl glass tone-rose p-4 sm:p-5">
+      <section className="rounded-2xl glass tone-violet p-4 sm:p-5">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <div className="flex items-center gap-1">
@@ -120,7 +120,7 @@ export function BudgetSection() {
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
-              <p className="min-w-32 text-center text-xs font-semibold uppercase tracking-wide text-emerald-600 dark:text-emerald-400">
+              <p className="min-w-32 text-center text-xs font-semibold uppercase tracking-wide text-accent">
                 Budget {month.label}
               </p>
               <button

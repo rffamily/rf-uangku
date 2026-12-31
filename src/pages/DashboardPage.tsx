@@ -63,7 +63,7 @@ export function DashboardPage() {
     <div className="space-y-3 sm:space-y-4">
       <div className="flex items-end justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-xs font-semibold uppercase tracking-wide text-emerald-600 dark:text-emerald-400">
+          <p className="text-xs font-semibold uppercase tracking-wide text-accent">
             {month.label}
           </p>
           <h2 className="mt-0.5 truncate text-xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 sm:text-2xl">

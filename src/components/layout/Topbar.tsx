@@ -1,8 +1,8 @@
-import { Link, useLocation } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { format } from 'date-fns'
 import { id as localeId } from 'date-fns/locale'
 import { Calculator, Lock, Moon, Sun } from 'lucide-react'
-import { pageTitle } from './nav'
+import { APP_NAME } from '../../lib/constants'
 import { useTheme } from '../../contexts/ThemeContext'
 import { useLock } from '../../contexts/LockContext'
 import { useProfile } from '../../hooks/useProfile'
@@ -11,11 +11,9 @@ import { assetUrl } from '../../lib/utils'
 import { SyncIndicator } from './SyncIndicator'
 
 export function Topbar() {
-  const location = useLocation()
   const { resolvedTheme, toggleTheme } = useTheme()
   const { lock, hasPinConfigured } = useLock()
   const { name: profileName, photo: profilePhoto } = useProfile()
-  const title = pageTitle(location.pathname)
   const today = format(new Date(), 'EEEE, d MMMM yyyy', { locale: localeId })
 
   return (
@@ -28,9 +26,7 @@ export function Topbar() {
             className="h-9 w-9 shrink-0 rounded-xl shadow-sm lg:hidden"
           />
           <div className="min-w-0">
-            <h1 className="truncate text-lg font-extrabold tracking-tight text-[rgb(var(--accent-700))] dark:text-[rgb(var(--accent-300))]">
-              {title}
-            </h1>
+            <p className="truncate text-lg font-extrabold tracking-tight text-accent">{APP_NAME}</p>
             <p className="truncate text-[11px] font-medium text-slate-500 dark:text-slate-400">
               {today}
             </p>

@@ -3,6 +3,8 @@ import { formatDate } from '../../lib/dates'
 import { formatSignedRupiah } from '../../lib/format'
 import { tagsLabel } from '../../lib/tags'
 import { Badge } from '../ui/Badge'
+import { EntityIcon } from '../ui/EntityIcon'
+import { defaultCategoryIconKey } from '../../lib/icons'
 
 interface ReportTableProps {
   transactions: TransactionWithRefs[]
@@ -76,9 +78,12 @@ export function ReportTable({ transactions }: ReportTableProps) {
       <div className="divide-y divide-slate-100 dark:divide-slate-800 md:hidden">
         {transactions.map((transaction) => (
           <div key={transaction.id} className="flex items-start gap-3 px-4 py-3">
-            <span
-              className="mt-1 h-8 w-8 shrink-0 rounded-lg"
-              style={{ backgroundColor: transaction.categoryColor }}
+            <EntityIcon
+              icon={transaction.categoryIcon}
+              fallback={defaultCategoryIconKey(transaction.categoryName, transaction.type)}
+              color={transaction.categoryColor}
+              size="sm"
+              className="mt-0.5"
             />
             <div className="min-w-0 flex-1">
               <div className="flex items-start justify-between gap-2">
