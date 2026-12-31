@@ -22,8 +22,6 @@ export function SummaryCards({
 }: SummaryCardsProps) {
   return (
     <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-700 to-teal-800 p-5 text-white sm:p-6">
-      <div className="absolute -right-6 -top-6 h-24 w-24 rounded-full bg-white/10" />
-      <div className="absolute -bottom-8 -left-4 h-28 w-28 rounded-full bg-black/10" />
       <div className="relative">
         <div className="flex items-center justify-between">
           <p className="text-xs font-semibold uppercase tracking-wide text-emerald-50">
@@ -40,10 +38,10 @@ export function SummaryCards({
         </p>
 
         <div className="mt-3 grid grid-cols-3 gap-2 border-t border-white/15 pt-3">
-          <Stat tone="bg-emerald-300/20" label="Masuk" value={formatRupiah(income)} icon={<ArrowDownLeft className="h-3.5 w-3.5" />} />
-          <Stat tone="bg-rose-300/25" label="Keluar" value={formatRupiah(expense)} icon={<ArrowUpRight className="h-3.5 w-3.5" />} />
+          <Stat tone="text-emerald-200" label="Masuk" value={formatRupiah(income)} icon={<ArrowDownLeft className="h-3.5 w-3.5" />} />
+          <Stat tone="text-rose-200" label="Keluar" value={formatRupiah(expense)} icon={<ArrowUpRight className="h-3.5 w-3.5" />} />
           <Stat
-            tone="bg-sky-300/25"
+            tone="text-sky-200"
             label="Selisih"
             value={`${net >= 0 ? '+' : '−'}${formatRupiah(Math.abs(net))}`}
             icon={<Scale className="h-3.5 w-3.5" />}
@@ -67,8 +65,8 @@ function Stat({
   tone: string
 }) {
   return (
-    <div className={`min-w-0 rounded-xl px-2.5 py-2 ${tone}`}>
-      <p className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wide text-emerald-50">
+    <div className="min-w-0 rounded-xl bg-black/15 px-2.5 py-2">
+      <p className={`flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wide ${tone}`}>
         {icon}
         {label}
       </p>

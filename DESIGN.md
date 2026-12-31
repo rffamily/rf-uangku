@@ -33,3 +33,14 @@ Design Read: aplikasi keuangan pribadi untuk keluarga sendiri, gaya permukaan da
 - **Teks kecil.** Ukuran terkecil 11px (tidak ada lagi 10px). Teks bermakna yang lebih kecil dari itu tidak dipakai.
 - **Area sentuh.** Tombol ikon 36px diperluas ke 44px dengan area sentuh tak terlihat (`hit-44`); tombol kecil lain dibesarkan.
 - **Grafik.** Gaya tooltip satu sumber (`chartTheme.ts`); warna grafik KPR memakai warna masuk/keluar yang sama dengan arus kas.
+
+## Perbaikan audit 002
+
+- **Tombol tambah mengambang** menepi saat menggulir ke bawah dan muncul lagi saat menggulir ke atas atau di dekat puncak halaman, supaya tidak menutupi nominal dan tombol ubah.
+- **Filter Transaksi di HP** dilipat: hanya Cari yang selalu tampil, sisanya di balik tombol "Filter lainnya" dengan jumlah filter aktif; di layar lebar tetap terbuka.
+- **Bilah atas** menampilkan nama aplikasi (berwarna bagian) dan tanggal; judul halaman hanya satu, di dalam halaman.
+- **Label kecil di atas judul** mengikuti warna bagian.
+- **Budget** memakai warna bagian Rencana (ungu): rose hanya untuk pengeluaran dan utang, supaya anggaran kosong tidak terbaca sebagai peringatan.
+- **Kartu saldo.** Chip Masuk/Keluar/Selisih berlatar gelap transparan dengan label berwarna terang (hijau, rose, biru muda); dekorasi lingkaran dihapus karena tidak melayani fungsi.
+- **Pengaturan.** Ikon kartu statistik berwarna per jenis.
+- **Laporan.** Ikon kategori pada rincian versi HP, dan kartu ringkasan bertint (hijau, rose, biru).
