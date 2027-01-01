@@ -67,7 +67,7 @@ export function DashboardPage() {
             {month.label}
           </p>
           <h2 className="mt-0.5 truncate text-xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 sm:text-2xl">
-            Halo, {profileName} 👋
+            Halo, {profileName}
           </h2>
         </div>
         <div className="flex shrink-0 gap-2">

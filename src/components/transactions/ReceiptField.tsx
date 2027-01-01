@@ -115,7 +115,7 @@ export function ReceiptField({ receiptId, newDataUrl, onChange, onExtract }: Rec
         </Button>
       )}
       {error && <p className="text-xs text-rose-600 dark:text-rose-400">{error}</p>}
-      <p className="text-[11px] text-slate-500 dark:text-slate-500">
+      <p className="text-[11px] text-slate-500 dark:text-slate-400">
         Foto dikecilkan dan disimpan di perangkat ini, ikut dalam backup JSON.
         {onExtract ? ' Tombol Baca dengan AI mengirim foto ini ke Groq.' : ''}
       </p>

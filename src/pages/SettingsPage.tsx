@@ -545,7 +545,7 @@ export function SettingsPage() {
                 <Save className="h-3.5 w-3.5" />
                 Simpan profil
               </Button>
-              <span className="text-[11px] text-slate-500 dark:text-slate-500">
+              <span className="text-[11px] text-slate-500 dark:text-slate-400">
                 {profilePhotoInput ? 'Foto siap disimpan.' : 'Belum ada foto profil.'}
               </span>
             </div>
@@ -801,7 +801,7 @@ export function SettingsPage() {
             </Button>
             </div>
 
-          <p className="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-500">
+          <p className="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400">
             <WifiOff className="h-3.5 w-3.5" />
             Pencarian model membutuhkan koneksi internet. Daftar diambil langsung dari Groq.
           </p>
@@ -961,7 +961,7 @@ export function SettingsPage() {
               {lastBackupLabel}
             </span>
           </span>
-          <span className="text-[11px] text-slate-500 dark:text-slate-500">
+          <span className="text-[11px] text-slate-500 dark:text-slate-400">
             {transactions.length} transaksi · {allAccounts.length} rekening · {allCategories.length} kategori
           </span>
         </div>
@@ -1072,7 +1072,7 @@ export function SettingsPage() {
                 Pasang aplikasi
               </Button>
             ) : (
-              <span className="text-[11px] text-slate-500 dark:text-slate-500">
+              <span className="text-[11px] text-slate-500 dark:text-slate-400">
                 Gunakan menu browser
               </span>
             )}
@@ -1124,7 +1124,7 @@ export function SettingsPage() {
             ))}
           </div>
 
-          <div className="border-t border-slate-100 pt-3 text-center text-[11px] text-slate-500 dark:border-slate-800 dark:text-slate-500">
+          <div className="border-t border-slate-100 pt-3 text-center text-[11px] text-slate-500 dark:border-slate-800 dark:text-slate-400">
             <p className="font-semibold text-slate-600 dark:text-slate-300">
               Copyright © rf_family
             </p>
@@ -1426,7 +1426,7 @@ function MiniStat({ label, value, icon, tone }: MiniStatProps) {
         {icon}
       </span>
       <div>
-        <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-500">
+        <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
           {label}
         </p>
         <p className="text-lg font-extrabold text-slate-800 dark:text-slate-100">{value}</p>

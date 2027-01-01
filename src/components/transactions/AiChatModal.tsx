@@ -236,7 +236,7 @@ export function AiChatModal({
           {!loading && <Send className="h-4 w-4" />}
         </Button>
       </div>
-      <p className="mt-2 text-[11px] text-slate-500 dark:text-slate-500">
+      <p className="mt-2 text-[11px] text-slate-500 dark:text-slate-400">
         Enter untuk kirim, Shift+Enter untuk baris baru. AI bisa salah, periksa draft sebelum
         menyimpan.
       </p>
@@ -279,7 +279,7 @@ export function AiChatModal({
       ) : (
         <div className="flex h-[48dvh] flex-col sm:h-[52dvh]">
           <div className="flex items-center justify-between gap-2">
-            <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-500">
+            <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
               Percakapan
             </p>
             <Button type="button" variant="ghost" size="sm" onClick={resetChat}>

@@ -248,7 +248,7 @@ export function DebtSection() {
                       {debt.dueDate ? ` · jatuh tempo ${formatDate(debt.dueDate)}` : ''}
                     </p>
                     {debt.note && (
-                      <p className="mt-0.5 truncate text-[11px] text-slate-500 dark:text-slate-500">
+                      <p className="mt-0.5 truncate text-[11px] text-slate-500 dark:text-slate-400">
                         {debt.note}
                       </p>
                     )}

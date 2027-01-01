@@ -166,7 +166,7 @@ export function TransactionFilters({
         </div>
       </div>
       <div className={cn('mt-3 items-center justify-between', showFooter ? 'flex' : 'hidden sm:flex')}>
-        <p className="text-[11px] text-slate-500 dark:text-slate-500">
+        <p className="text-[11px] text-slate-500 dark:text-slate-400">
           Filter tanggal memakai format tanggal transaksi.
         </p>
         <Button type="button" variant="ghost" size="sm" onClick={reset}>

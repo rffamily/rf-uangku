@@ -222,7 +222,7 @@ export function RecurringSection() {
                     <p className="mt-1 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
                       {recurrenceDescription(rule)}
                     </p>
-                    <p className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-500">
+                    <p className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400">
                       <CalendarClock className="h-3.5 w-3.5" />
                       Berikutnya {formatDate(rule.nextRunAt)}
                       {rule.lastRunAt ? ` · terakhir ${formatDate(rule.lastRunAt)}` : ''}
