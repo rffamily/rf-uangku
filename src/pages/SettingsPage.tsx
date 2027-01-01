@@ -545,7 +545,7 @@ export function SettingsPage() {
                 <Save className="h-3.5 w-3.5" />
                 Simpan profil
               </Button>
-              <span className="text-[11px] text-slate-500 dark:text-slate-500">
+              <span className="text-[11px] text-slate-500 dark:text-slate-400">
                 {profilePhotoInput ? 'Foto siap disimpan.' : 'Belum ada foto profil.'}
               </span>
             </div>
@@ -801,7 +801,7 @@ export function SettingsPage() {
             </Button>
             </div>
 
-          <p className="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-500">
+          <p className="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400">
             <WifiOff className="h-3.5 w-3.5" />
             Pencarian model membutuhkan koneksi internet. Daftar diambil langsung dari Groq.
           </p>
@@ -961,7 +961,7 @@ export function SettingsPage() {
               {lastBackupLabel}
             </span>
           </span>
-          <span className="text-[11px] text-slate-500 dark:text-slate-500">
+          <span className="text-[11px] text-slate-500 dark:text-slate-400">
             {transactions.length} transaksi · {allAccounts.length} rekening · {allCategories.length} kategori
           </span>
         </div>
@@ -1072,7 +1072,7 @@ export function SettingsPage() {
                 Pasang aplikasi
               </Button>
             ) : (
-              <span className="text-[11px] text-slate-500 dark:text-slate-500">
+              <span className="text-[11px] text-slate-500 dark:text-slate-400">
                 Gunakan menu browser
               </span>
             )}
@@ -1124,7 +1124,7 @@ export function SettingsPage() {
             ))}
           </div>
 
-          <div className="border-t border-slate-100 pt-3 text-center text-[11px] text-slate-500 dark:border-slate-800 dark:text-slate-500">
+          <div className="border-t border-slate-100 pt-3 text-center text-[11px] text-slate-500 dark:border-slate-800 dark:text-slate-400">
             <p className="font-semibold text-slate-600 dark:text-slate-300">
               Copyright © rf_family
             </p>
@@ -1227,7 +1227,7 @@ export function SettingsPage() {
         top={
           <div className="space-y-4">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wide text-emerald-600 dark:text-emerald-400">
+              <p className="text-xs font-semibold uppercase tracking-wide text-accent">
                 Preferensi & Data
               </p>
               <h2 className="mt-1 text-xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 sm:text-2xl">
@@ -1239,9 +1239,9 @@ export function SettingsPage() {
             </div>
 
             <div className="grid gap-3 sm:grid-cols-3">
-              <MiniStat label="Transaksi" value={String(transactions.length)} icon={<HardDrive className="h-4 w-4" />} />
-              <MiniStat label="Rekening aktif" value={String(accounts.length)} icon={<DatabaseBackup className="h-4 w-4" />} />
-              <MiniStat label="Kategori aktif" value={String(categories.length)} icon={<Tag className="h-4 w-4" />} />
+              <MiniStat tone="bg-sky-100 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300" label="Transaksi" value={String(transactions.length)} icon={<HardDrive className="h-4 w-4" />} />
+              <MiniStat tone="bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300" label="Rekening aktif" value={String(accounts.length)} icon={<DatabaseBackup className="h-4 w-4" />} />
+              <MiniStat tone="bg-violet-100 text-violet-700 dark:bg-violet-950/60 dark:text-violet-300" label="Kategori aktif" value={String(categories.length)} icon={<Tag className="h-4 w-4" />} />
             </div>
 
           </div>
@@ -1415,16 +1415,18 @@ interface MiniStatProps {
   label: string
   value: string
   icon: ReactNode
+  /** Kelas warna kotak ikon. */
+  tone: string
 }
 
-function MiniStat({ label, value, icon }: MiniStatProps) {
+function MiniStat({ label, value, icon, tone }: MiniStatProps) {
   return (
     <div className="flex items-center gap-3 rounded-2xl glass p-3.5">
-      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400">
+      <span className={`flex h-9 w-9 items-center justify-center rounded-xl ${tone}`}>
         {icon}
       </span>
       <div>
-        <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-500">
+        <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
           {label}
         </p>
         <p className="text-lg font-extrabold text-slate-800 dark:text-slate-100">{value}</p>

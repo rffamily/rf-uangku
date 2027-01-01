@@ -91,7 +91,7 @@ export function TagInput({ value, onChange, suggestions }: TagInputProps) {
           ))}
         </div>
       )}
-      <p className="text-[11px] text-slate-500 dark:text-slate-500">
+      <p className="text-[11px] text-slate-500 dark:text-slate-400">
         Pisahkan dengan koma atau Enter. Maksimal {TAGS_MAX_PER_TRANSACTION} tag.
       </p>
     </div>

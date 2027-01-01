@@ -82,7 +82,7 @@ export function CategoryDonut({ data, totalExpense, periodLabel }: CategoryDonut
                       {formatPercent(item.percentage)}
                     </p>
                   </div>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-500">
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400">
                     {formatRupiah(item.total)}
                   </p>
                 </div>

@@ -34,7 +34,7 @@ export function PlanningPage() {
   return (
     <div className="space-y-4">
       <div>
-        <p className="text-xs font-semibold uppercase tracking-wide text-emerald-600 dark:text-emerald-400">
+        <p className="text-xs font-semibold uppercase tracking-wide text-accent">
           Perencanaan
         </p>
         <h2 className="mt-1 text-xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 sm:text-2xl">

@@ -142,7 +142,7 @@ export function InsightsCard({ transactions, categories, monthLabel }: InsightsC
           </p>
         )}
         {apiKey && (
-          <p className="mt-2 text-[11px] text-slate-500 dark:text-slate-500">
+          <p className="mt-2 text-[11px] text-slate-500 dark:text-slate-400">
             Hanya total dan nama kategori yang dikirim ke Groq, tanpa catatan transaksi.
           </p>
         )}

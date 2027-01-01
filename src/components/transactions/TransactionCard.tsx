@@ -61,7 +61,7 @@ export function TransactionCard({ transaction, onEdit, onDelete }: TransactionCa
           )}
           <div className="mt-2 flex items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-[11px] font-medium text-slate-500 dark:text-slate-500">
+              <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
                 {formatDate(transaction.occurredAt, 'dd MMM yyyy')}
               </span>
               <Badge variant={isIncome ? 'income' : 'expense'}>

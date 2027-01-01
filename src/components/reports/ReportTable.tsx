@@ -3,6 +3,8 @@ import { formatDate } from '../../lib/dates'
 import { formatSignedRupiah } from '../../lib/format'
 import { tagsLabel } from '../../lib/tags'
 import { Badge } from '../ui/Badge'
+import { EntityIcon } from '../ui/EntityIcon'
+import { defaultCategoryIconKey } from '../../lib/icons'
 
 interface ReportTableProps {
   transactions: TransactionWithRefs[]
@@ -14,7 +16,7 @@ export function ReportTable({ transactions }: ReportTableProps) {
       <div className="hidden overflow-x-auto md:block">
         <table className="w-full min-w-[700px] text-left text-sm">
           <thead>
-            <tr className="border-b border-slate-100 text-[11px] uppercase tracking-wide text-slate-500 dark:border-slate-800 dark:text-slate-500">
+            <tr className="border-b border-slate-100 text-[11px] uppercase tracking-wide text-slate-500 dark:border-slate-800 dark:text-slate-400">
               <th className="px-4 py-3 font-semibold">Tanggal</th>
               <th className="px-4 py-3 font-semibold">Jenis</th>
               <th className="px-4 py-3 font-semibold">Kategori</th>
@@ -76,9 +78,12 @@ export function ReportTable({ transactions }: ReportTableProps) {
       <div className="divide-y divide-slate-100 dark:divide-slate-800 md:hidden">
         {transactions.map((transaction) => (
           <div key={transaction.id} className="flex items-start gap-3 px-4 py-3">
-            <span
-              className="mt-1 h-8 w-8 shrink-0 rounded-lg"
-              style={{ backgroundColor: transaction.categoryColor }}
+            <EntityIcon
+              icon={transaction.categoryIcon}
+              fallback={defaultCategoryIconKey(transaction.categoryName, transaction.type)}
+              color={transaction.categoryColor}
+              size="sm"
+              className="mt-0.5"
             />
             <div className="min-w-0 flex-1">
               <div className="flex items-start justify-between gap-2">
@@ -100,7 +105,7 @@ export function ReportTable({ transactions }: ReportTableProps) {
                   {formatSignedRupiah(transaction.amount, transaction.type)}
                 </p>
               </div>
-              <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-500">
+              <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
                 {formatDate(transaction.occurredAt, 'dd MMM yyyy')}
                 {transaction.tags && transaction.tags.length > 0 && (
                   <span className="ml-2 font-semibold text-emerald-600 dark:text-emerald-400">

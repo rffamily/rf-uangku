@@ -50,7 +50,7 @@ export function BudgetOverview({ progress, summary }: BudgetOverviewProps) {
           </p>
           <p className="mt-1 text-lg font-extrabold tracking-tight text-slate-900 dark:text-slate-100">
             {formatRupiah(summary.spent)}{' '}
-            <span className="text-sm font-semibold text-slate-500 dark:text-slate-500">
+            <span className="text-sm font-semibold text-slate-500 dark:text-slate-400">
               / {formatRupiah(summary.limit)}
             </span>
           </p>
