@@ -260,9 +260,9 @@ export function TransactionsPage() {
           <p className="text-xs font-semibold uppercase tracking-wide text-accent">
             Riwayat Keuangan
           </p>
-          <h2 className="mt-1 text-xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 sm:text-2xl">
+          <h1 className="mt-1 text-xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 sm:text-2xl">
             Transaksi
-          </h2>
+          </h1>
           <p className="mt-0.5 text-sm text-slate-500 dark:text-slate-400">
             {transactions.length} transaksi tersimpan di perangkat.
           </p>
@@ -302,7 +302,7 @@ export function TransactionsPage() {
           {filtered.length} hasil
         </span>
         <span className="text-slate-500 dark:text-slate-700">|</span>
-        <span className="text-emerald-600 dark:text-emerald-400">
+        <span className="text-emerald-700 dark:text-emerald-400">
           Masuk {formatRupiah(summary.income)}
         </span>
         <span className="text-slate-500 dark:text-slate-700">|</span>

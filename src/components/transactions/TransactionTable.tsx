@@ -92,7 +92,7 @@ export function TransactionTable({ transactions, onEdit, onDelete }: Transaction
               <td
                 className={`whitespace-nowrap px-4 py-3 text-right text-sm font-bold ${
                   transaction.type === 'income'
-                    ? 'text-emerald-600 dark:text-emerald-400'
+                    ? 'text-emerald-700 dark:text-emerald-400'
                     : 'text-rose-600 dark:text-rose-400'
                 }`}
               >

@@ -55,7 +55,7 @@ export function ReportTable({ transactions }: ReportTableProps) {
                     {transaction.note || '-'}
                   </p>
                   {transaction.tags && transaction.tags.length > 0 && (
-                    <p className="max-w-[220px] truncate text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
+                    <p className="max-w-[220px] truncate text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
                       {tagsLabel(transaction.tags)}
                     </p>
                   )}
@@ -63,7 +63,7 @@ export function ReportTable({ transactions }: ReportTableProps) {
                 <td
                   className={`whitespace-nowrap px-4 py-2.5 text-right text-sm font-bold ${
                     transaction.type === 'income'
-                      ? 'text-emerald-600 dark:text-emerald-400'
+                      ? 'text-emerald-700 dark:text-emerald-400'
                       : 'text-rose-600 dark:text-rose-400'
                   }`}
                 >
@@ -98,7 +98,7 @@ export function ReportTable({ transactions }: ReportTableProps) {
                 <p
                   className={`shrink-0 text-xs font-bold ${
                     transaction.type === 'income'
-                      ? 'text-emerald-600 dark:text-emerald-400'
+                      ? 'text-emerald-700 dark:text-emerald-400'
                       : 'text-rose-600 dark:text-rose-400'
                   }`}
                 >
@@ -108,7 +108,7 @@ export function ReportTable({ transactions }: ReportTableProps) {
               <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
                 {formatDate(transaction.occurredAt, 'dd MMM yyyy')}
                 {transaction.tags && transaction.tags.length > 0 && (
-                  <span className="ml-2 font-semibold text-emerald-600 dark:text-emerald-400">
+                  <span className="ml-2 font-semibold text-emerald-700 dark:text-emerald-400">
                     {tagsLabel(transaction.tags)}
                   </span>
                 )}

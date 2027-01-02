@@ -9,9 +9,9 @@ type Tone = 'muted' | 'ok' | 'busy' | 'warn' | 'error'
 
 const toneClass: Record<Tone, string> = {
   muted: 'text-slate-500 dark:text-slate-400',
-  ok: 'text-emerald-600 dark:text-emerald-400',
-  busy: 'text-sky-600 dark:text-sky-400',
-  warn: 'text-amber-600 dark:text-amber-400',
+  ok: 'text-emerald-700 dark:text-emerald-400',
+  busy: 'text-sky-700 dark:text-sky-400',
+  warn: 'text-amber-700 dark:text-amber-400',
   error: 'text-rose-600 dark:text-rose-400',
 }
 

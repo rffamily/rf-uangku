@@ -101,7 +101,7 @@ export function TrashModal({ open, items, onClose }: TrashModalProps) {
                     onClick={() => void handleRestore(item)}
                     aria-label="Pulihkan"
                     title="Pulihkan"
-                    className="rounded-lg p-2 text-emerald-600 transition hover:bg-emerald-50 disabled:opacity-50 dark:text-emerald-400 dark:hover:bg-emerald-950/50"
+                    className="rounded-lg p-2 text-emerald-700 transition hover:bg-emerald-50 disabled:opacity-50 dark:text-emerald-400 dark:hover:bg-emerald-950/50"
                   >
                     <RotateCcw className="h-4 w-4" />
                   </button>

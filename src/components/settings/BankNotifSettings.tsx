@@ -64,7 +64,7 @@ export function BankNotifSettings() {
           type="checkbox"
           checked={enabled}
           onChange={(event) => void toggle(event.target.checked)}
-          className="h-5 w-5 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500"
+          className="h-5 w-5 rounded border-slate-300 text-emerald-700 dark:text-emerald-400 focus:ring-emerald-500"
         />
       </label>
 
@@ -112,7 +112,7 @@ export function BankNotifSettings() {
             <div key={item.id} className="glass flex items-center justify-between gap-3 rounded-2xl p-3">
               <div className="min-w-0">
                 <p
-                  className={`text-sm font-bold ${item.type === 'income' ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`}
+                  className={`text-sm font-bold ${item.type === 'income' ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`}
                 >
                   {item.type === 'income' ? '+' : '−'}
                   {formatRupiah(item.amount)}

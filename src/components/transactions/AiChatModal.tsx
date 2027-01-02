@@ -213,6 +213,7 @@ export function AiChatModal({
       <div className="flex items-end gap-2">
         <textarea
           ref={inputRef}
+          aria-label="Pesan untuk asisten"
           value={input}
           onChange={(event) => setInput(event.target.value)}
           onKeyDown={(event) => {

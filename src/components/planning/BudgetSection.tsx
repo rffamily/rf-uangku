@@ -136,7 +136,7 @@ export function BudgetSection() {
                 <button
                   type="button"
                   onClick={() => setSelectedKey(currentKey)}
-                  className="ml-1 rounded-lg px-2 py-1 text-[11px] font-semibold text-emerald-600 transition hover:bg-emerald-50 dark:text-emerald-400 dark:hover:bg-emerald-950/40"
+                  className="ml-1 rounded-lg px-2 py-1 text-[11px] font-semibold text-emerald-700 transition hover:bg-emerald-50 dark:text-emerald-400 dark:hover:bg-emerald-950/40"
                 >
                   Bulan ini
                 </button>

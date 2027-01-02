@@ -80,7 +80,7 @@ export function NativeUpdateRow() {
           type="checkbox"
           checked={notify}
           onChange={(event) => void toggleNotify(event.target.checked)}
-          className="h-5 w-5 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500"
+          className="h-5 w-5 rounded border-slate-300 text-emerald-700 dark:text-emerald-400 focus:ring-emerald-500"
         />
       </label>
     )}

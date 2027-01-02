@@ -66,9 +66,9 @@ export function DashboardPage() {
           <p className="text-xs font-semibold uppercase tracking-wide text-accent">
             {month.label}
           </p>
-          <h2 className="mt-0.5 truncate text-xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 sm:text-2xl">
+          <h1 className="mt-0.5 truncate text-xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 sm:text-2xl">
             Halo, {profileName}
-          </h2>
+          </h1>
         </div>
         <div className="flex shrink-0 gap-2">
           <Link

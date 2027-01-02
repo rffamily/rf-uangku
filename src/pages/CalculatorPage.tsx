@@ -15,8 +15,8 @@ export function CalculatorPage() {
     <div className="mx-auto max-w-md space-y-4">
       <section className="rounded-2xl glass p-4 sm:p-5">
         <div className="mb-3 flex items-center gap-2">
-          <Calculator className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
-          <h2 className="font-bold text-slate-900 dark:text-slate-100">Kalkulator</h2>
+          <Calculator className="h-5 w-5 text-emerald-700 dark:text-emerald-400" />
+          <h1 className="font-bold text-slate-900 dark:text-slate-100">Kalkulator</h1>
         </div>
         <CalculatorPad
           onResult={(expression, result) => setHistory((items) => [{ expression, result }, ...items].slice(0, 8))}

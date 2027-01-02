@@ -419,7 +419,7 @@ export function TransactionForm({
           type="checkbox"
           checked={splitMode}
           onChange={(event) => toggleSplit(event.target.checked)}
-          className="h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500"
+          className="h-4 w-4 rounded border-slate-300 text-emerald-700 dark:text-emerald-400 focus:ring-emerald-500"
         />
         Pecah ke beberapa kategori (satu struk)
       </label>
@@ -470,7 +470,7 @@ export function TransactionForm({
             type="checkbox"
             checked={saveAsFavorite}
             onChange={(event) => setSaveAsFavorite(event.target.checked)}
-            className="h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500"
+            className="h-4 w-4 rounded border-slate-300 text-emerald-700 dark:text-emerald-400 focus:ring-emerald-500"
           />
           Simpan juga sebagai favorit
         </label>

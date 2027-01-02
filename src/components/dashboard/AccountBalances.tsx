@@ -30,7 +30,7 @@ export function AccountBalances({ accounts }: AccountBalancesProps) {
           <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">Saldo Rekening</h2>
           <Link
             to="/settings#master"
-            className="text-xs font-semibold text-emerald-600 hover:text-emerald-700 dark:text-emerald-400"
+            className="text-xs font-semibold text-emerald-700 hover:text-emerald-700 dark:text-emerald-400"
           >
             Atur urutan
           </Link>
@@ -74,7 +74,7 @@ export function AccountBalances({ accounts }: AccountBalancesProps) {
           <button
             type="button"
             onClick={() => setShowAll((value) => !value)}
-            className="rounded-xl py-1.5 text-xs font-semibold text-emerald-600 hover:bg-emerald-50 dark:text-emerald-400 dark:hover:bg-emerald-950/40"
+            className="rounded-xl py-1.5 text-xs font-semibold text-emerald-700 hover:bg-emerald-50 dark:text-emerald-400 dark:hover:bg-emerald-950/40"
           >
             {showAll ? 'Tampilkan lebih sedikit' : `Lihat semua (${accounts.length})`}
           </button>

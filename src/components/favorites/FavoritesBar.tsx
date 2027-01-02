@@ -122,7 +122,7 @@ export function FavoritesBar({ onOpenInForm }: FavoritesBarProps) {
         <button
           type="button"
           onClick={() => setManageOpen(true)}
-          className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-600 transition hover:text-emerald-700 dark:text-emerald-400"
+          className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 transition hover:text-emerald-700 dark:text-emerald-400"
         >
           <Settings2 className="h-3.5 w-3.5" />
           Kelola
@@ -174,7 +174,7 @@ export function FavoritesBar({ onOpenInForm }: FavoritesBarProps) {
                     className={cn(
                       'block text-[11px] font-medium',
                       favorite.type === 'income'
-                        ? 'text-emerald-600 dark:text-emerald-400'
+                        ? 'text-emerald-700 dark:text-emerald-400'
                         : 'text-slate-500 dark:text-slate-400',
                     )}
                   >

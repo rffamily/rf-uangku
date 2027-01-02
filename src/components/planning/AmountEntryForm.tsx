@@ -102,7 +102,7 @@ export function AmountEntryForm({
         <button
           type="button"
           onClick={() => setAmountInput(formatNumberInput(String(maxAmount)))}
-          className="-mt-2 text-xs font-semibold text-emerald-600 transition hover:text-emerald-700 dark:text-emerald-400"
+          className="-mt-2 text-xs font-semibold text-emerald-700 transition hover:text-emerald-700 dark:text-emerald-400"
         >
           Isi semua ({formatRupiah(maxAmount)})
         </button>

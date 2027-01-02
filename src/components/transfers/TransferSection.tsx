@@ -104,7 +104,7 @@ export function TransferSection() {
         <div className="divide-y divide-slate-100 dark:divide-slate-800">
           {rows.map((transfer) => (
             <div key={transfer.id} className="flex items-center gap-3 px-4 py-3 sm:px-5">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-50 text-sky-600 dark:bg-sky-950/60 dark:text-sky-300">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-50 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300">
                 <ArrowLeftRight className="h-5 w-5" />
               </div>
               <div className="min-w-0 flex-1">
@@ -151,7 +151,7 @@ export function TransferSection() {
               <button
                 type="button"
                 onClick={() => setShowAll((value) => !value)}
-                className="text-xs font-semibold text-emerald-600 transition hover:text-emerald-700 dark:text-emerald-400"
+                className="text-xs font-semibold text-emerald-700 transition hover:text-emerald-700 dark:text-emerald-400"
               >
                 {showAll ? 'Tampilkan lebih sedikit' : `Lihat semua (${transfers.length})`}
               </button>

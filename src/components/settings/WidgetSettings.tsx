@@ -37,7 +37,7 @@ export function WidgetSettings() {
           type="checkbox"
           checked={hidden}
           onChange={(event) => void toggle(event.target.checked)}
-          className="h-5 w-5 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500"
+          className="h-5 w-5 rounded border-slate-300 text-emerald-700 dark:text-emerald-400 focus:ring-emerald-500"
         />
       </label>
       <p className="text-xs text-slate-500 dark:text-slate-400">
