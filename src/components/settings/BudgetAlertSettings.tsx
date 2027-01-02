@@ -73,7 +73,7 @@ export function BudgetAlertSettings() {
           type="checkbox"
           checked={enabled}
           onChange={(event) => void toggle(event.target.checked)}
-          className="h-5 w-5 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500"
+          className="h-5 w-5 rounded border-slate-300 text-emerald-700 dark:text-emerald-400 focus:ring-emerald-500"
         />
       </label>
 
@@ -85,7 +85,7 @@ export function BudgetAlertSettings() {
           type="checkbox"
           checked={billsEnabled}
           onChange={(event) => void toggle(event.target.checked, BILL_REMINDERS_ENABLED_KEY)}
-          className="h-5 w-5 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500"
+          className="h-5 w-5 rounded border-slate-300 text-emerald-700 dark:text-emerald-400 focus:ring-emerald-500"
         />
       </label>
 
@@ -98,7 +98,7 @@ export function BudgetAlertSettings() {
             type="checkbox"
             checked={dailyEnabled}
             onChange={(event) => void toggle(event.target.checked, DAILY_REMINDER_ENABLED_KEY)}
-            className="h-5 w-5 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500"
+            className="h-5 w-5 rounded border-slate-300 text-emerald-700 dark:text-emerald-400 focus:ring-emerald-500"
           />
         </label>
         {dailyEnabled && (

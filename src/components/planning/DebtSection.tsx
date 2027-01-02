@@ -129,7 +129,7 @@ export function DebtSection() {
     <div className="space-y-4">
       <section className="rounded-2xl glass tone-rose p-4 sm:p-5">
         <div className="flex items-start justify-between gap-3">
-          <p className="text-xs font-semibold uppercase tracking-wide text-emerald-600 dark:text-emerald-400">
+          <p className="text-xs font-semibold uppercase tracking-wide text-emerald-700 dark:text-emerald-400">
             Hutang &amp; piutang
           </p>
           <Button
@@ -153,7 +153,7 @@ export function DebtSection() {
             </p>
           </div>
           <div className="rounded-xl bg-emerald-50 px-3 py-2.5 dark:bg-emerald-950/30">
-            <p className="text-[11px] font-semibold uppercase tracking-wide text-emerald-600">
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-emerald-700 dark:text-emerald-400">
               Piutang
             </p>
             <p className="mt-0.5 text-sm font-bold text-emerald-700 dark:text-emerald-300">
@@ -228,7 +228,7 @@ export function DebtSection() {
                       'flex h-10 w-10 shrink-0 items-center justify-center rounded-xl',
                       owe
                         ? 'bg-rose-50 text-rose-600 dark:bg-rose-950/60 dark:text-rose-300'
-                        : 'bg-emerald-50 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-300',
+                        : 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300',
                     )}
                   >
                     {owe ? <ArrowUpRight className="h-5 w-5" /> : <ArrowDownLeft className="h-5 w-5" />}

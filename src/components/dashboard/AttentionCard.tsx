@@ -27,8 +27,8 @@ interface Row {
 
 const toneClass = {
   danger: 'text-rose-600 dark:text-rose-400',
-  warn: 'text-amber-600 dark:text-amber-400',
-  info: 'text-sky-600 dark:text-sky-400',
+  warn: 'text-amber-700 dark:text-amber-400',
+  info: 'text-sky-700 dark:text-sky-400',
 }
 
 /** Satu kartu untuk semua yang perlu perhatian: backup, hutang/piutang, tagihan. Hilang bila kosong. */

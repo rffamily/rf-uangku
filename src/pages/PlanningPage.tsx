@@ -37,9 +37,9 @@ export function PlanningPage() {
         <p className="text-xs font-semibold uppercase tracking-wide text-accent">
           Perencanaan
         </p>
-        <h2 className="mt-1 text-xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 sm:text-2xl">
+        <h1 className="mt-1 text-xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 sm:text-2xl">
           Rencana
-        </h2>
+        </h1>
         <p className="mt-0.5 text-sm text-slate-500 dark:text-slate-400">
           Atur budget, transaksi rutin, target tabungan, hutang dan piutang, serta simulasi KPR.
         </p>

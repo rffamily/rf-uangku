@@ -292,7 +292,7 @@ export function ImportCsvModal({ open, existing, onClose }: ImportCsvModalProps)
                   type="checkbox"
                   checked={positiveIsExpense}
                   onChange={(event) => setPositiveIsExpense(event.target.checked)}
-                  className="h-4 w-4 rounded border-slate-300 text-emerald-600"
+                  className="h-4 w-4 rounded border-slate-300 text-emerald-700 dark:text-emerald-400"
                 />
                 Nominal positif berarti pengeluaran
               </label>
@@ -345,7 +345,7 @@ export function ImportCsvModal({ open, existing, onClose }: ImportCsvModalProps)
             <span className="font-semibold text-slate-700 dark:text-slate-200">
               {selected.length} dari {rows.length} dipilih
             </span>
-            <span className="text-emerald-600 dark:text-emerald-400">
+            <span className="text-emerald-700 dark:text-emerald-400">
               Masuk {formatRupiah(totals.income)}
             </span>
             <span className="text-rose-600 dark:text-rose-400">
@@ -353,7 +353,7 @@ export function ImportCsvModal({ open, existing, onClose }: ImportCsvModalProps)
             </span>
             <button
               type="button"
-              className="ml-auto font-semibold text-emerald-600 dark:text-emerald-400"
+              className="ml-auto font-semibold text-emerald-700 dark:text-emerald-400"
               onClick={() =>
                 setIncluded(
                   selected.length === rows.length ? new Set() : new Set(rows.map((row) => row.line)),
@@ -385,7 +385,7 @@ export function ImportCsvModal({ open, existing, onClose }: ImportCsvModalProps)
                         return next
                       })
                     }
-                    className="mt-1 h-4 w-4 rounded border-slate-300 text-emerald-600"
+                    className="mt-1 h-4 w-4 rounded border-slate-300 text-emerald-700 dark:text-emerald-400"
                   />
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-sm font-semibold text-slate-800 dark:text-slate-100">
@@ -400,7 +400,7 @@ export function ImportCsvModal({ open, existing, onClose }: ImportCsvModalProps)
                     className={cn(
                       'shrink-0 text-sm font-bold',
                       row.type === 'income'
-                        ? 'text-emerald-600 dark:text-emerald-400'
+                        ? 'text-emerald-700 dark:text-emerald-400'
                         : 'text-rose-600 dark:text-rose-400',
                     )}
                   >

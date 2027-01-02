@@ -33,9 +33,9 @@ const SUMMARY_KEY = 'insightAiSummary'
 
 const toneStyle: Record<InsightTone, string> = {
   up: 'bg-rose-50 text-rose-600 dark:bg-rose-950/50 dark:text-rose-300',
-  good: 'bg-emerald-50 text-emerald-600 dark:bg-emerald-950/50 dark:text-emerald-300',
-  info: 'bg-sky-50 text-sky-600 dark:bg-sky-950/50 dark:text-sky-300',
-  down: 'bg-emerald-50 text-emerald-600 dark:bg-emerald-950/50 dark:text-emerald-300',
+  good: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300',
+  info: 'bg-sky-50 text-sky-700 dark:bg-sky-950/50 dark:text-sky-300',
+  down: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300',
 }
 
 export function InsightsCard({ transactions, categories, monthLabel }: InsightsCardProps) {
@@ -135,7 +135,7 @@ export function InsightsCard({ transactions, categories, monthLabel }: InsightsC
         ) : (
           <p className="text-xs text-slate-500 dark:text-slate-400">
             Isi API key Groq di{' '}
-            <Link to="/settings" className="font-semibold text-emerald-600 dark:text-emerald-400">
+            <Link to="/settings" className="font-semibold text-emerald-700 dark:text-emerald-400">
               Pengaturan
             </Link>{' '}
             untuk ringkasan AI.

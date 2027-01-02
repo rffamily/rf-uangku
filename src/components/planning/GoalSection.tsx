@@ -109,7 +109,7 @@ export function GoalSection() {
       <section className="rounded-2xl glass tone-violet p-4 sm:p-5">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wide text-emerald-600 dark:text-emerald-400">
+            <p className="text-xs font-semibold uppercase tracking-wide text-emerald-700 dark:text-emerald-400">
               Target tabungan
             </p>
             <p className="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100">
@@ -307,7 +307,7 @@ export function GoalSection() {
                             className={cn(
                               'shrink-0 text-xs font-bold',
                               row.kind === 'deposit'
-                                ? 'text-emerald-600 dark:text-emerald-400'
+                                ? 'text-emerald-700 dark:text-emerald-400'
                                 : 'text-rose-600 dark:text-rose-400',
                             )}
                           >

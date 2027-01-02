@@ -562,7 +562,7 @@ export function SettingsPage() {
       >
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-300">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
               <KeyRound className="h-5 w-5" />
             </div>
             <div>
@@ -583,7 +583,7 @@ export function SettingsPage() {
         </div>
         <div className="mt-3 flex flex-col gap-3 border-t border-slate-100 pt-3 dark:border-slate-800 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-50 text-sky-600 dark:bg-sky-950/60 dark:text-sky-300">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-50 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300">
               <Fingerprint className="h-5 w-5" />
             </div>
             <div>
@@ -890,9 +890,9 @@ export function SettingsPage() {
                           </p>
                         </div>
                         {selected ? (
-                          <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                          <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-400" />
                         ) : (
-                          <span className="shrink-0 text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
+                          <span className="shrink-0 text-[11px] font-bold text-emerald-700 dark:text-emerald-400">
                             Pakai
                           </span>
                         )}
@@ -933,7 +933,7 @@ export function SettingsPage() {
                 href="https://console.groq.com/keys"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1 font-semibold text-emerald-600 underline underline-offset-2 dark:text-emerald-400"
+                className="inline-flex items-center gap-1 font-semibold text-emerald-700 underline underline-offset-2 dark:text-emerald-400"
               >
                 console.groq.com/keys
                 <ExternalLink className="h-3 w-3" />
@@ -1230,9 +1230,9 @@ export function SettingsPage() {
               <p className="text-xs font-semibold uppercase tracking-wide text-accent">
                 Preferensi & Data
               </p>
-              <h2 className="mt-1 text-xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 sm:text-2xl">
+              <h1 className="mt-1 text-xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 sm:text-2xl">
                 Pengaturan
-              </h2>
+              </h1>
               <p className="mt-0.5 text-sm text-slate-500 dark:text-slate-400">
                 Semua pengaturan dan data disimpan di perangkat ini.
               </p>
@@ -1370,7 +1370,7 @@ function Section({ id, icon, title, description, children }: SectionProps) {
       className="rounded-2xl glass"
     >
       <div className="flex items-start gap-3 border-b border-slate-100 px-4 py-4 dark:border-slate-800 sm:px-5">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-300">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
           {icon}
         </div>
         <div>

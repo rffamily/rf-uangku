@@ -119,9 +119,9 @@ export function ReportsPage() {
           <p className="text-xs font-semibold uppercase tracking-wide text-accent">
             Analisis Keuangan
           </p>
-          <h2 className="mt-1 text-xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 sm:text-2xl">
+          <h1 className="mt-1 text-xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 sm:text-2xl">
             Laporan
-          </h2>
+          </h1>
           <p className="mt-0.5 text-sm text-slate-500 dark:text-slate-400">
             Pilih periode, lalu unduh PDF atau CSV.
           </p>
@@ -140,7 +140,7 @@ export function ReportsPage() {
 
       <div className="rounded-2xl glass p-4 sm:p-5">
         <div className="flex items-center gap-2">
-          <CalendarDays className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+          <CalendarDays className="h-4 w-4 text-emerald-700 dark:text-emerald-400" />
           <h3 className="text-sm font-bold text-slate-800 dark:text-slate-100">Periode Laporan</h3>
         </div>
 
@@ -252,7 +252,7 @@ export function ReportsPage() {
                     <p className="text-rose-600 dark:text-rose-400">-{formatRupiah(row.expense)}</p>
                   )}
                   {row.income > 0 && (
-                    <p className="text-emerald-600 dark:text-emerald-400">+{formatRupiah(row.income)}</p>
+                    <p className="text-emerald-700 dark:text-emerald-400">+{formatRupiah(row.income)}</p>
                   )}
                 </div>
               </div>
@@ -288,7 +288,7 @@ export function ReportsPage() {
             <p
               className={`text-sm font-extrabold ${
                 totals.net >= 0
-                  ? 'text-emerald-600 dark:text-emerald-400'
+                  ? 'text-emerald-700 dark:text-emerald-400'
                   : 'text-rose-600 dark:text-rose-400'
               }`}
             >
@@ -318,9 +318,9 @@ const tintClasses: Record<ReportStatProps['tone'], string> = {
 }
 
 const toneClasses: Record<ReportStatProps['tone'], string> = {
-  income: 'text-emerald-600 dark:text-emerald-400',
+  income: 'text-emerald-700 dark:text-emerald-400',
   expense: 'text-rose-600 dark:text-rose-400',
-  net: 'text-sky-600 dark:text-sky-400',
+  net: 'text-sky-700 dark:text-sky-400',
   neutral: 'text-slate-700 dark:text-slate-200',
 }
 

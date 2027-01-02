@@ -37,7 +37,7 @@ function Stat({ label, value, tone }: { label: string; value: string; tone?: 'ro
     tone === 'rose'
       ? 'text-rose-600 dark:text-rose-400'
       : tone === 'emerald'
-        ? 'text-emerald-600 dark:text-emerald-400'
+        ? 'text-emerald-700 dark:text-emerald-400'
         : 'text-slate-900 dark:text-slate-100'
   return (
     <div className="rounded-2xl glass p-3">
@@ -176,7 +176,7 @@ export function KprSection() {
     <div className="space-y-4">
       <section className="rounded-2xl glass tone-violet p-4 sm:p-5">
         <div className="mb-3 flex items-center gap-2">
-          <Calculator className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
+          <Calculator className="h-5 w-5 text-emerald-700 dark:text-emerald-400" />
           <h3 className="font-bold text-slate-900 dark:text-slate-100">Simulasi KPR</h3>
         </div>
         <div className="grid gap-3 sm:grid-cols-2">
@@ -188,7 +188,7 @@ export function KprSection() {
               <button
                 type="button"
                 onClick={() => setDpMode(dpMode === 'percent' ? 'rupiah' : 'percent')}
-                className="text-xs font-semibold text-emerald-600 dark:text-emerald-400"
+                className="text-xs font-semibold text-emerald-700 dark:text-emerald-400"
               >
                 {dpMode === 'percent' ? 'Ganti ke Rp' : 'Ganti ke %'}
               </button>
@@ -308,13 +308,13 @@ export function KprSection() {
                     >
                       <td className="px-2 py-1.5 text-left">
                         {row.month}
-                        {row.month <= paid && <span className="ml-1 text-[11px] font-semibold text-emerald-600">lunas</span>}
+                        {row.month <= paid && <span className="ml-1 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">lunas</span>}
                         <span className="ml-1 text-[11px] text-slate-500 dark:text-slate-400">
                           {formatDate(monthDate(startMonth, row.month), 'MMM yy')}
                         </span>
                       </td>
                       <td className="px-2 py-1.5">{formatRupiah(row.payment)}</td>
-                      <td className="px-2 py-1.5 text-emerald-600 dark:text-emerald-400">{formatRupiah(row.principal)}</td>
+                      <td className="px-2 py-1.5 text-emerald-700 dark:text-emerald-400">{formatRupiah(row.principal)}</td>
                       <td className="px-2 py-1.5 text-rose-600 dark:text-rose-400">{formatRupiah(row.interest)}</td>
                       <td className="px-2 py-1.5">{formatRupiah(row.balance)}</td>
                     </tr>
@@ -326,7 +326,7 @@ export function KprSection() {
               <button
                 type="button"
                 onClick={() => setShowAll(!showAll)}
-                className="mt-3 text-sm font-semibold text-emerald-600 dark:text-emerald-400"
+                className="mt-3 text-sm font-semibold text-emerald-700 dark:text-emerald-400"
               >
                 {showAll ? (paid > 0 ? 'Tampilkan sekitar bulan berjalan' : 'Tampilkan 24 bulan pertama') : `Tampilkan semua ${rows.length} bulan`}
               </button>

@@ -18,7 +18,7 @@ function Row({ ok, label, action }: { ok: boolean; label: string; action?: { tex
     <div className="flex items-center justify-between gap-2 text-xs">
       <span className="flex items-center gap-1.5 text-slate-700 dark:text-slate-200">
         {ok ? (
-          <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
+          <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-400" />
         ) : (
           <XCircle className="h-4 w-4 shrink-0 text-rose-500" />
         )}

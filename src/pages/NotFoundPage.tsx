@@ -8,9 +8,9 @@ export function NotFoundPage() {
         <SearchX className="h-8 w-8" />
       </div>
       <div>
-        <h2 className="text-xl font-extrabold text-slate-900 dark:text-slate-100">
+        <h1 className="text-xl font-extrabold text-slate-900 dark:text-slate-100">
           Halaman tidak ditemukan
-        </h2>
+        </h1>
         <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
           Tautan yang Anda buka tidak tersedia di RF Uangku.
         </p>

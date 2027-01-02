@@ -24,7 +24,7 @@ export function RecentTransactions({ transactions }: RecentTransactionsProps) {
         </div>
         <Link
           to="/transactions"
-          className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-600 transition hover:text-emerald-700 dark:text-emerald-400"
+          className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 transition hover:text-emerald-700 dark:text-emerald-400"
         >
           Lihat semua
           <ChevronRight className="h-4 w-4" />
@@ -54,7 +54,7 @@ export function RecentTransactions({ transactions }: RecentTransactionsProps) {
                   className={cn(
                     'flex h-10 w-10 shrink-0 items-center justify-center rounded-xl',
                     isIncome
-                      ? 'bg-emerald-50 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-300'
+                      ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'
                       : 'bg-rose-50 text-rose-600 dark:bg-rose-950/60 dark:text-rose-300',
                   )}
                 >
@@ -77,7 +77,7 @@ export function RecentTransactions({ transactions }: RecentTransactionsProps) {
                   className={cn(
                     'shrink-0 text-sm font-bold',
                     isIncome
-                      ? 'text-emerald-600 dark:text-emerald-400'
+                      ? 'text-emerald-700 dark:text-emerald-400'
                       : 'text-rose-600 dark:text-rose-400',
                   )}
                 >

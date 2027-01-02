@@ -48,7 +48,7 @@ export function AiQuickAdd({ accounts, categories, onApply, onApplyTransfer }: A
     return (
       <div className="rounded-xl border border-dashed border-emerald-300 bg-emerald-50/60 p-3 dark:border-emerald-900 dark:bg-emerald-950/30">
         <div className="flex items-start gap-2.5">
-          <Receipt className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
+          <Receipt className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-400" />
           <div className="text-xs leading-relaxed text-emerald-900 dark:text-emerald-200">
             <p className="font-semibold">Isi cepat dengan AI</p>
             <p className="mt-0.5 text-emerald-800/80 dark:text-emerald-300/80">
